@@ -53,12 +53,12 @@ python -m pytest
 
 ## Current results (TinyDB 4.8.2, seed 7)
 
-- 204 stable tests in the target suite, 0 flaky.
+- 204 stable tests in the target suite, 0 flaky, 0 failing in the environment.
 - 50 candidate features found, 64 functions skipped (too small, untested or abstract).
 - **42 tasks accepted**, 8 dropped as core code (removing them breaks unrelated tests).
 - 21 easy, 19 medium, 2 hard, across 6 source files; 1 to 92 failing tests per task.
 - **Repeatable:** two independent runs produced byte-identical output
-  (manifest digest `e998b0c282053bb7...`).
+  (manifest digest `7c8e92c2a818a075...`).
 
 Sample output from that run is in [`samples/tinydb`](samples/tinydb).
 

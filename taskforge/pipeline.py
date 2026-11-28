@@ -47,7 +47,10 @@ def build(target_dir: str, out_dir: str, seed: int = 7, limit: int | None = None
 
     log("[3/5] Measuring the baseline (3 runs of the full suite) ...")
     base = Baseline.measure(target, runs=3)
-    log(f"      {len(base.stable_pass)} stable tests, {len(base.flaky)} flaky (excluded)")
+    log(f"      {len(base.stable_pass)} stable tests, {len(base.flaky)} flaky, "
+        f"{len(base.broken)} failing in this environment (both excluded)")
+    for t in sorted(base.broken):
+        log(f"      not passing here: {t} (check requirements.txt is installed)")
 
     log("[4/5] Removing and validating each feature ...")
     accepted, results = [], []
@@ -76,6 +79,7 @@ def build(target_dir: str, out_dir: str, seed: int = 7, limit: int | None = None
                    "sdist_sha256": target.meta.get("sdist_sha256")},
         "seed": seed, "limit": limit, "hide_docstrings": hide_docstrings,
         "baseline": {"stable_tests": len(base.stable_pass), "flaky_tests": sorted(base.flaky),
+                     "failing_in_environment": sorted(base.broken),
                      "runs": base.runs},
         "functions_skipped": rejected,
         "candidates_validated": results,

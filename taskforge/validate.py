@@ -18,7 +18,8 @@ def matches(nodeid: str, selectors: list[str]) -> bool:
 @dataclass
 class Baseline:
     stable_pass: set[str]
-    flaky: set[str]
+    flaky: set[str]          # outcome changed between runs
+    broken: set[str]         # failed or skipped every run (e.g. a missing optional dependency)
     runs: int
 
     @classmethod
@@ -28,8 +29,10 @@ class Baseline:
             for _ in range(runs):
                 results.append(run_tests(ws, [target.tests]))
         always = set.intersection(*(r.passed() for r in results))
-        ever = set.union(*(set(r.outcomes) for r in results))
-        return cls(stable_pass=always, flaky=ever - always, runs=runs)
+        ever_pass = set.union(*(r.passed() for r in results))
+        seen = set.union(*(set(r.outcomes) for r in results))
+        return cls(stable_pass=always, flaky=ever_pass - always,
+                   broken=seen - ever_pass, runs=runs)
 
 
 @dataclass

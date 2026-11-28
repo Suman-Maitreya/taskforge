@@ -1,2 +1,5 @@
 pytest>=7.0
 coverage>=7.0
+# Needed by TinyDB's own test suite (tests/test_storages.py::test_yaml).
+# Without it that test fails and the generated tasks differ slightly.
+pyyaml>=6.0
