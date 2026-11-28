@@ -210,7 +210,7 @@ def llm_requirement(llm, cand: Candidate, source: str, target_root: _Path, targe
         f"**Codebase:** {target_name} {target_version} · **File:** `{cand.file}` · "
         f"**Type:** implement feature · **Difficulty:** {level}", "",
         f"The {kind} `{cand.qualname}` currently raises `NotImplementedError`.", "",
-        "## Signature", "", "```python", cand.signature.strip("\n"), "```", "",
+        "## Signature", "", "```python", cand.signature.strip("\n"), "```", "", "",
     ]
     tail = ["", "## Acceptance criteria", "",
             f"These {len(fail_to_pass)} test(s) currently fail and must pass:", ""]
