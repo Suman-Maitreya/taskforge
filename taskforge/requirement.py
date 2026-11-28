@@ -202,7 +202,7 @@ def llm_requirement(llm, cand: Candidate, source: str, target_root: _Path, targe
         info["leak_check"] = f"rejected: {leak}"
         return template_requirement(cand, target_name, target_version, fail_to_pass,
                                     pass_to_pass_count, keep_docstring, level), info
-    info["requirement_source"] = "llm"
+    info["requirement_source"] = f"llm:{getattr(llm, 'model', 'unknown')}"
     info["leak_check"] = "passed"
     kind = "method" if cand.kind == "method" else "function"
     head = [

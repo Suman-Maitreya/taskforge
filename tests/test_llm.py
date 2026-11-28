@@ -43,7 +43,7 @@ def test_good_requirement_is_used(tmp_path):
     transport, _ = fake(GOOD)
     g = Gemini(model="m", cache_dir=tmp_path / "c", api_key="k", transport=transport)
     req, info = llm_requirement(g, cand, TOY, tmp_path, "toy", "1.0", ["tests/t.py::test_add"], 5, True, "easy")
-    assert info["requirement_source"] == "llm" and info["leak_check"] == "passed"
+    assert info["requirement_source"] == "llm:m" and info["leak_check"] == "passed"
     assert "never returning a negative" in req
     assert "`tests/t.py::test_add`" in req and "All other 5 tests" in req
 
@@ -97,3 +97,33 @@ def test_hard_errors_stop_further_calls(tmp_path):
         except LLMError:
             pass
     assert len(calls) == 1
+
+
+def test_overloaded_model_falls_back_to_next(monkeypatch, tmp_path):
+    import io
+    import urllib.error
+    import taskforge.llm as L
+
+    seen = []
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout=0):
+        seen.append(req.full_url)
+        if "busy-model" in req.full_url:
+            raise urllib.error.HTTPError(req.full_url, 503, "busy", {}, io.BytesIO(b'{"error":{"message":"high demand"}}'))
+        return Resp(json.dumps({"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}).encode())
+
+    monkeypatch.setattr(L.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(L.time, "sleep", lambda s: None)
+    g = Gemini(model="busy-model", cache_dir=tmp_path, api_key="k")
+    g._ranked = ["busy-model", "gemini-9-flash"]
+    assert g.generate("p") == "ok"
+    assert g.model == "gemini-9-flash"
+    assert sum("busy-model" in u for u in seen) == 5  # 1 try + 4 backoff retries
+    assert (tmp_path / "gemini-9-flash").is_dir()

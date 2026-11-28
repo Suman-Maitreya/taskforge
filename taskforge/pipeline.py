@@ -39,6 +39,7 @@ def build(target_dir: str, out_dir: str, seed: int = 7, limit: int | None = None
         llm = Gemini(model=model)
         if not llm.api_key:
             raise SystemExit("--requirements gemini needs GEMINI_API_KEY in .env")
+        llm.resolve_model()
         log(f"Requirements: Gemini ({llm.model}), cached in {llm.cache_dir}")
 
     log(f"[1/5] Mapping tests to code in {target.name} {target.version} ...")

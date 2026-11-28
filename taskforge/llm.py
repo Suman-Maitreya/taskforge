@@ -23,16 +23,20 @@ _SKIP_WORDS = ("image", "tts", "audio", "live", "embedding", "vision", "learnlm"
 
 def pick_model(names: list[str]) -> str | None:
     """Choose a sensible text model from the models a key can use: newest stable Flash first."""
+    ranked = ranked_models(names)
+    return ranked[0] if ranked else None
+
+
+def ranked_models(names: list[str]) -> list[str]:
+    """Usable text models, best first: Flash before Pro, full before lite, stable, newest."""
     def version(n: str) -> float:
         m = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
         return float(m.group(1)) if m else 0.0
     usable = [n for n in names if n.startswith("gemini-") and not any(w in n for w in _SKIP_WORDS)]
-    if not usable:
-        return None
     def rank(n: str):
         return ("flash" in n, "lite" not in n, "preview" not in n and "exp" not in n,
                 version(n), n.endswith("latest"), -len(n))
-    return max(usable, key=rank)
+    return sorted(usable, key=rank, reverse=True)
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -65,7 +69,8 @@ class Gemini:
         self._transport = transport or self._http
         self.calls = 0
         self.cache_hits = 0
-        self._switched = False
+        self._ranked: list[str] = []
+        self._tried = {self.model}
         self._dead = ""
 
     def list_models(self) -> list[str]:
@@ -90,48 +95,81 @@ class Gemini:
             if not token:
                 return sorted(names)
 
-    def _switch_model(self, why: str) -> bool:
-        """After a 404, move to a model the key can actually use. Returns True if switched."""
-        if self._switched:
-            return False
-        self._switched = True
-        choice = pick_model(self.list_models())
-        if not choice or choice == self.model:
-            return False
-        print(f"      Gemini model {self.model!r} is not available ({why}); using {choice!r}. "
+    def resolve_model(self) -> None:
+        """Before the first call, make sure the configured model exists for this key.
+
+        Retired models return 404, so switch to the best available one up front. Doing it
+        here (not mid-run) keeps the cache keyed by the model that actually answers.
+        """
+        try:
+            names = self.list_models()
+        except LLMError as e:
+            print(f"      Could not list Gemini models ({e}); trying {self.model!r} anyway.", flush=True)
+            return
+        self._ranked = ranked_models(names)
+        if self.model in names:
+            return
+        if not self._ranked:
+            raise LLMError("this key cannot use any Gemini text model")
+        print(f"      Gemini model {self.model!r} is not available; using {self._ranked[0]!r}. "
               f"Set GEMINI_MODEL in .env to choose another.", flush=True)
-        self.model = choice
-        self.cache_dir = self.cache_dir.parent / choice
-        return True
+        self._use(self._ranked[0])
+
+    def _use(self, model: str) -> None:
+        self.model = model
+        self.cache_dir = self.cache_dir.parent / model
+        self._tried.add(model)
+
+    def _fallback(self, why: str) -> bool:
+        """Switch to the next-best model when the current one keeps failing."""
+        for m in self._ranked:
+            if m not in self._tried:
+                print(f"      Gemini {self.model!r} {why}; falling back to {m!r}.", flush=True)
+                self._use(m)
+                return True
+        return False
 
     def _http(self, body: dict) -> dict:
         if not self.api_key:
             raise LLMError("GEMINI_API_KEY is not set (put it in .env)")
-        for attempt in range(5):
+        busy_waits = [5, 10, 20, 30]  # Google asks clients to back off on 429/503
+        attempt = 0
+        while True:
             req = urllib.request.Request(
                 API.format(model=self.model), data=json.dumps(body).encode(),
                 headers={"Content-Type": "application/json", "x-goog-api-key": self.api_key},
             )
             try:
-                with urllib.request.urlopen(req, timeout=90) as resp:
+                with urllib.request.urlopen(req, timeout=120) as resp:
                     return json.loads(resp.read())
             except urllib.error.HTTPError as e:
                 detail = _short(e.read())
-                if e.code == 404 and self._switch_model("not found"):
+                gen = body.get("generationConfig", {})
+                if e.code == 400 and "thinking" in detail.lower() and "thinkingConfig" in gen:
+                    gen.pop("thinkingConfig")  # some models reject it
                     continue
-                if e.code == 400 and "thinking" in detail.lower() and "thinkingConfig" in body.get("generationConfig", {}):
-                    body["generationConfig"].pop("thinkingConfig")  # older or newer models may reject it
+                if e.code == 404 and self._fallback("was not found"):
+                    attempt = 0
                     continue
-                if e.code in (429, 500, 503) and attempt < 3:
-                    time.sleep(5 * (attempt + 1))  # free tier rate limit: back off and retry
-                    continue
+                if e.code in (429, 500, 503):
+                    if attempt < len(busy_waits):
+                        time.sleep(busy_waits[attempt])
+                        attempt += 1
+                        continue
+                    if self._fallback(f"is overloaded (HTTP {e.code})"):
+                        attempt = 0
+                        continue
                 raise LLMError(f"Gemini HTTP {e.code}: {detail}") from None
-            except urllib.error.URLError as e:
-                if attempt < 3:
-                    time.sleep(3)
+            except (urllib.error.URLError, TimeoutError, OSError) as e:
+                reason = getattr(e, "reason", None) or str(e) or type(e).__name__
+                if attempt < len(busy_waits):
+                    time.sleep(busy_waits[attempt])
+                    attempt += 1
                     continue
-                raise LLMError(f"cannot reach Gemini: {e.reason}") from None
-        raise LLMError("Gemini: retries exhausted")
+                if self._fallback(f"timed out ({reason})"):
+                    attempt = 0
+                    continue
+                raise LLMError(f"cannot reach Gemini: {reason}") from None
 
     def generate(self, prompt: str, system: str = "") -> str:
         if self._dead:
@@ -143,9 +181,12 @@ class Gemini:
                 self._dead = str(e)  # bad key or model: stop calling, use templates for the rest
             raise
 
-    def _generate(self, prompt: str, system: str = "") -> str:
+    def _cache_path(self, prompt: str, system: str) -> Path:
         key = hashlib.sha256(f"{self.model}\n{system}\n{prompt}".encode()).hexdigest()[:24]
-        cached = self.cache_dir / f"{key}.json"
+        return self.cache_dir / f"{key}.json"
+
+    def _generate(self, prompt: str, system: str = "") -> str:
+        cached = self._cache_path(prompt, system)
         if cached.is_file():
             self.cache_hits += 1
             return json.loads(cached.read_text(encoding="utf-8"))["text"]
@@ -162,8 +203,9 @@ class Gemini:
             text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
         except (KeyError, IndexError):
             raise LLMError(f"unexpected Gemini response: {json.dumps(data)[:300]}") from None
+        cached = self._cache_path(prompt, system)  # the model may have changed (fallback)
         cached.parent.mkdir(parents=True, exist_ok=True)
-        cached.write_text(json.dumps({"model": self.model, "prompt_sha": key, "text": text},
+        cached.write_text(json.dumps({"model": self.model, "prompt_sha": cached.stem, "text": text},
                                      indent=1) + "\n", encoding="utf-8")
         return text
 
