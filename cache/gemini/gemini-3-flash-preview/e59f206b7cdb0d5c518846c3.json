@@ -1,0 +1,5 @@
+{
+ "model": "gemini-3-flash-preview",
+ "prompt_sha": "e59f206b7cdb0d5c518846c3",
+ "text": "## Summary\nThis method provides standard dictionary-style access to retrieve values stored within the Least Recently Used (LRU) cache. It ensures that the cache remains functional as a mapping type while maintaining the correct internal priority for item expiration.\n\n## Required behaviour\n*   Accepts a single key as an argument to look up an associated value.\n*   Returns the value associated with the provided key if it exists within the cache.\n*   Updates the internal state of the cache to mark the accessed item as the most recently used.\n*   Ensures that frequent access to a specific key prevents it from being evicted when the cache reaches its capacity.\n\n## Edge cases\n*   If the requested key is not present in the cache, the method must raise a standard key error.\n*   If the key exists but is associated with a null or empty value, the method should return that value normally without error.\n*   Accessing a key that was previously evicted due to capacity limits must result in a key error."
+}
