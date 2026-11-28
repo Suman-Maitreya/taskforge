@@ -72,6 +72,8 @@ class Gemini:
         self._ranked: list[str] = []
         self._tried = {self.model}
         self._fallbacks = 0
+        self._last_call = 0.0
+        self.min_interval = float(os.environ.get("GEMINI_MIN_INTERVAL", "6"))
         self._dead = ""
 
     def list_models(self) -> list[str]:
@@ -208,6 +210,11 @@ class Gemini:
         }
         if system:
             body["systemInstruction"] = {"parts": [{"text": system}]}
+        # Free-tier keys allow only a few requests per minute: space new calls out.
+        wait = self.min_interval - (time.monotonic() - self._last_call)
+        if wait > 0 and self._last_call:
+            time.sleep(wait)
+        self._last_call = time.monotonic()
         data = self._transport(body)
         self.calls += 1
         try:
