@@ -13,6 +13,8 @@
   "symbol_kind": "method",
   "lines_removed": 15,
   "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
   "starter_patch": "starter.patch",
   "reference_patch": "reference.patch",
   "FAIL_TO_PASS": [
