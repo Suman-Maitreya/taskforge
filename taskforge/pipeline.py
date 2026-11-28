@@ -82,8 +82,10 @@ def build(target_dir: str, out_dir: str, seed: int = 7, limit: int | None = None
                                             verdict.pass_to_pass_count, keep_doc, level)
                 if info.get("leak_check", "") and info["leak_check"].startswith("rejected"):
                     log(f"            requirement {info['leak_check']} -> template used")
-                elif info.get("llm_error"):
-                    log(f"            LLM error, template used: {info['llm_error'][:80]}")
+                elif info.get("llm_error") and not getattr(llm, "_warned", False):
+                    log(f"            LLM error, template used: {info['llm_error'][:160]}")
+                    if llm._dead:
+                        llm._warned = True  # say it once, not for every remaining task
             else:
                 req = template_requirement(cand, target.name, target.version, verdict.fail_to_pass,
                                            verdict.pass_to_pass_count, keep_doc, level)

@@ -125,5 +125,28 @@ def test_overloaded_model_falls_back_to_next(monkeypatch, tmp_path):
     g._ranked = ["busy-model", "gemini-9-flash"]
     assert g.generate("p") == "ok"
     assert g.model == "gemini-9-flash"
-    assert sum("busy-model" in u for u in seen) == 5  # 1 try + 4 backoff retries
+    assert sum("busy-model" in u for u in seen) == 4  # 1 try + 3 backoff retries
     assert (tmp_path / "gemini-9-flash").is_dir()
+
+
+def test_overload_everywhere_gives_up_after_two_fallbacks(monkeypatch, tmp_path):
+    import io
+    import urllib.error
+    import taskforge.llm as L
+    seen = []
+
+    def busy(req, timeout=0):
+        seen.append(req.full_url)
+        raise urllib.error.HTTPError(req.full_url, 503, "busy", {}, io.BytesIO(b"{}"))
+
+    monkeypatch.setattr(L.urllib.request, "urlopen", busy)
+    monkeypatch.setattr(L.time, "sleep", lambda s: None)
+    g = Gemini(model="a", cache_dir=tmp_path, api_key="k")
+    g._ranked = ["a", "b", "c", "d", "e"]
+    for p in ("x", "y"):
+        try:
+            g.generate(p)
+        except LLMError:
+            pass
+    assert len(seen) == 3 * 4  # three models, 4 tries each, then stop for the run
+    assert "overloaded" in g._dead

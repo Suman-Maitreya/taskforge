@@ -71,6 +71,7 @@ class Gemini:
         self.cache_hits = 0
         self._ranked: list[str] = []
         self._tried = {self.model}
+        self._fallbacks = 0
         self._dead = ""
 
     def list_models(self) -> list[str]:
@@ -120,8 +121,13 @@ class Gemini:
         self.cache_dir = self.cache_dir.parent / model
         self._tried.add(model)
 
+    MAX_FALLBACKS = 2
+
     def _fallback(self, why: str) -> bool:
-        """Switch to the next-best model when the current one keeps failing."""
+        """Switch to the next-best model when the current one keeps failing (at most twice a run)."""
+        if self._fallbacks >= self.MAX_FALLBACKS:
+            return False
+        self._fallbacks += 1
         for m in self._ranked:
             if m not in self._tried:
                 print(f"      Gemini {self.model!r} {why}; falling back to {m!r}.", flush=True)
@@ -132,7 +138,7 @@ class Gemini:
     def _http(self, body: dict) -> dict:
         if not self.api_key:
             raise LLMError("GEMINI_API_KEY is not set (put it in .env)")
-        busy_waits = [5, 10, 20, 30]  # Google asks clients to back off on 429/503
+        busy_waits = [5, 10, 20]  # Google asks clients to back off on 429/503
         attempt = 0
         while True:
             req = urllib.request.Request(
@@ -159,6 +165,9 @@ class Gemini:
                     if self._fallback(f"is overloaded (HTTP {e.code})"):
                         attempt = 0
                         continue
+                    self._dead = (f"Gemini is overloaded (HTTP {e.code}); using templates for the rest "
+                                  "of this run. Re-run later: finished answers are cached.")
+                    raise LLMError(self._dead) from None
                 raise LLMError(f"Gemini HTTP {e.code}: {detail}") from None
             except (urllib.error.URLError, TimeoutError, OSError) as e:
                 reason = getattr(e, "reason", None) or str(e) or type(e).__name__
@@ -169,7 +178,9 @@ class Gemini:
                 if self._fallback(f"timed out ({reason})"):
                     attempt = 0
                     continue
-                raise LLMError(f"cannot reach Gemini: {reason}") from None
+                self._dead = (f"Gemini keeps timing out ({reason}); using templates for the rest "
+                              "of this run. Re-run later: finished answers are cached.")
+                raise LLMError(self._dead) from None
 
     def generate(self, prompt: str, system: str = "") -> str:
         if self._dead:
