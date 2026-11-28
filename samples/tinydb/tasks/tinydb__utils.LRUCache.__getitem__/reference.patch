@@ -1,0 +1,15 @@
+--- a/tinydb/utils.py
++++ b/tinydb/utils.py
+@@ -78,7 +78,11 @@
+         del self.cache[key]
+ 
+     def __getitem__(self, key) -> V:
+-        raise NotImplementedError("TODO: implement LRUCache.__getitem__")
++        value = self.get(key)
++        if value is None:
++            raise KeyError(key)
++
++        return value
+ 
+     def __iter__(self) -> Iterator[K]:
+         return iter(self.cache)

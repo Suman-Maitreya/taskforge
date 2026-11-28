@@ -2,7 +2,7 @@
 name = "taskforge"
 version = "0.1.0"
 description = "Coding task factory: turns features of a well-tested codebase into validated coding tasks."
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["pytest>=7.0", "coverage>=7.0"]
 
 [project.scripts]

@@ -1,0 +1,37 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -523,33 +523,7 @@
+         Document with a doc_id
+         :returns: a list containing the updated documents' IDs
+         """
+-
+-        # Extract doc_id
+-        if isinstance(document, self.document_class) and hasattr(document, 'doc_id'):
+-            doc_ids: Optional[List[int]] = [document.doc_id]
+-        else:
+-            doc_ids = None
+-
+-        # Make sure we can actually find a matching document
+-        if doc_ids is None and cond is None:
+-            raise ValueError("If you don't specify a search query, you must "
+-                             "specify a doc_id. Hint: use a table.Document "
+-                             "object.")
+-
+-        # Perform the update operation
+-        try:
+-            updated_docs: Optional[List[int]] = self.update(document, cond, doc_ids)
+-        except KeyError:
+-            # This happens when a doc_id is specified, but it's missing
+-            updated_docs = None
+-
+-        # If documents have been updated: return their IDs
+-        if updated_docs:
+-            return updated_docs
+-
+-        # There are no documents that match the specified query -> insert the
+-        # data as a new document
+-        return [self.insert(document)]
++        raise NotImplementedError("TODO: implement Table.upsert")
+ 
+     def remove(
+         self,

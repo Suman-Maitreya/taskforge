@@ -1,0 +1,14 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -466,7 +466,10 @@
+ 
+         :param items: The list of items to check with
+         """
+-        raise NotImplementedError("TODO: implement Query.one_of")
++        return self._generate_test(
++            lambda value: value in items,
++            ('one_of', self._path, freeze(items))
++        )
+ 
+     def fragment(self, document: Mapping) -> QueryInstance:
+         def test(value):

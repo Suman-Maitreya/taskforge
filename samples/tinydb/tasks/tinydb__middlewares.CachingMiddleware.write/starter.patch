@@ -1,0 +1,16 @@
+--- a/tinydb/middlewares.py
++++ b/tinydb/middlewares.py
+@@ -103,12 +103,7 @@
+ 
+     def write(self, data):
+         # Store data in cache
+-        self.cache = data
+-        self._cache_modified_count += 1
+-
+-        # Check if we need to flush the cache
+-        if self._cache_modified_count >= self.WRITE_CACHE_SIZE:
+-            self.flush()
++        raise NotImplementedError("TODO: implement CachingMiddleware.write")
+ 
+     def flush(self):
+         """

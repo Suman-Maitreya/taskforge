@@ -1,0 +1,53 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -299,49 +299,7 @@
+ 
+         :returns: the document(s) or ``None``
+         """
+-        table = self._read_table()
+-
+-        if doc_id is not None:
+-            # Retrieve a document specified by its ID
+-            raw_doc = table.get(str(doc_id), None)
+-
+-            if raw_doc is None:
+-                return None
+-
+-            # Convert the raw data to the document class
+-            return self.document_class(raw_doc, doc_id)
+-
+-        elif doc_ids is not None:
+-            # Filter the table by extracting out all those documents which
+-            # have doc id specified in the doc_id list.
+-
+-            # Since document IDs will be unique, we make it a set to ensure
+-            # constant time lookup
+-            doc_ids_set = set(str(doc_id) for doc_id in doc_ids)
+-
+-            # Now return the filtered documents in form of list
+-            return [
+-                self.document_class(doc, self.document_id_class(doc_id))
+-                for doc_id, doc in table.items()
+-                if doc_id in doc_ids_set
+-            ]
+-
+-        elif cond is not None:
+-            # Find a document specified by a query
+-            # The trailing underscore in doc_id_ is needed so MyPy
+-            # doesn't think that `doc_id_` (which is a string) needs
+-            # to have the same type as `doc_id` which is this function's
+-            # parameter and is an optional `int`.
+-            for doc_id_, doc in self._read_table().items():
+-                if cond(doc):
+-                    return self.document_class(
+-                        doc,
+-                        self.document_id_class(doc_id_)
+-                    )
+-
+-            return None
+-
+-        raise RuntimeError('You have to pass either cond or doc_id or doc_ids')
++        raise NotImplementedError("TODO: implement Table.get")
+ 
+     def contains(
+         self,

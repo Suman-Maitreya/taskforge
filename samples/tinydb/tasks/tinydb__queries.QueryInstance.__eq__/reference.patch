@@ -1,0 +1,14 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -95,7 +95,10 @@
+         return 'QueryImpl{}'.format(self._hash)
+ 
+     def __eq__(self, other: object):
+-        raise NotImplementedError("TODO: implement QueryInstance.__eq__")
++        if isinstance(other, QueryInstance):
++            return self._hash == other._hash
++
++        return False
+ 
+     # --- Query modifiers -----------------------------------------------------
+ 

@@ -1,0 +1,14 @@
+--- a/tinydb/operations.py
++++ b/tinydb/operations.py
+@@ -43,10 +43,7 @@
+     """
+     Set a given field to ``val``.
+     """
+-    def transform(doc):
+-        doc[field] = val
+-
+-    return transform
++    raise NotImplementedError("TODO: implement set")
+ 
+ 
+ def increment(field):

@@ -1,0 +1,14 @@
+--- a/tinydb/operations.py
++++ b/tinydb/operations.py
+@@ -13,10 +13,7 @@
+     """
+     Delete a given field from the document.
+     """
+-    def transform(doc):
+-        del doc[field]
+-
+-    return transform
++    raise NotImplementedError("TODO: implement delete")
+ 
+ 
+ def add(field, n):

@@ -1,0 +1,14 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -385,10 +385,7 @@
+                      argument
+         :param args: Additional arguments to pass to the test function
+         """
+-        return self._generate_test(
+-            lambda value: func(value, *args),
+-            ('test', self._path, func, args)
+-        )
++        raise NotImplementedError("TODO: implement Query.test")
+ 
+     def any(self, cond: Union[QueryInstance, List[Any]]) -> QueryInstance:
+         """

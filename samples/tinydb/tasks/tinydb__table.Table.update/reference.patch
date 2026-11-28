@@ -1,0 +1,85 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -382,7 +382,81 @@
+         :param doc_ids: a list of document IDs
+         :returns: a list containing the updated document's ID
+         """
+-        raise NotImplementedError("TODO: implement Table.update")
++
++        # Define the function that will perform the update
++        if callable(fields):
++            def perform_update(table, doc_id):
++                # Update documents by calling the update function provided by
++                # the user
++                fields(table[doc_id])
++        else:
++            def perform_update(table, doc_id):
++                # Update documents by setting all fields from the provided data
++                table[doc_id].update(fields)
++
++        if doc_ids is not None:
++            # Perform the update operation for documents specified by a list
++            # of document IDs
++
++            updated_ids = list(doc_ids)
++
++            def updater(table: dict):
++                # Call the processing callback with all document IDs
++                for doc_id in updated_ids:
++                    perform_update(table, doc_id)
++
++            # Perform the update operation (see _update_table for details)
++            self._update_table(updater)
++
++            return updated_ids
++
++        elif cond is not None:
++            # Perform the update operation for documents specified by a query
++
++            # Collect affected doc_ids
++            updated_ids = []
++
++            def updater(table: dict):
++                _cond = cast(QueryLike, cond)
++
++                # We need to convert the keys iterator to a list because
++                # we may remove entries from the ``table`` dict during
++                # iteration and doing this without the list conversion would
++                # result in an exception (RuntimeError: dictionary changed size
++                # during iteration)
++                for doc_id in list(table.keys()):
++                    # Pass through all documents to find documents matching the
++                    # query. Call the processing callback with the document ID
++                    if _cond(table[doc_id]):
++                        # Add ID to list of updated documents
++                        updated_ids.append(doc_id)
++
++                        # Perform the update (see above)
++                        perform_update(table, doc_id)
++
++            # Perform the update operation (see _update_table for details)
++            self._update_table(updater)
++
++            return updated_ids
++
++        else:
++            # Update all documents unconditionally
++
++            updated_ids = []
++
++            def updater(table: dict):
++                # Process all documents
++                for doc_id in list(table.keys()):
++                    # Add ID to list of updated documents
++                    updated_ids.append(doc_id)
++
++                    # Perform the update (see above)
++                    perform_update(table, doc_id)
++
++            # Perform the update operation (see _update_table for details)
++            self._update_table(updater)
++
++            return updated_ids
+ 
+     def update_multiple(
+         self,

@@ -1,0 +1,33 @@
+{
+  "id": "tinydb__queries.Query.map",
+  "type": "implement_feature",
+  "difficulty": "easy",
+  "docstring_given": true,
+  "target": {
+    "name": "tinydb",
+    "version": "4.8.2",
+    "sdist_sha256": "f7dfc39b8d7fda7a1ca62a8dbb449ffd340a117c1206b68c50b1a481fb95181d"
+  },
+  "file": "tinydb/queries.py",
+  "symbol": "Query.map",
+  "symbol_kind": "method",
+  "lines_removed": 4,
+  "requirement_file": "requirement.md",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "tests/test_queries.py::test_callable_in_path_with_chain",
+    "tests/test_queries.py::test_callable_in_path_with_map",
+    "tests/test_tables.py::test_query_cache_with_mutable_callable[json]",
+    "tests/test_tables.py::test_query_cache_with_mutable_callable[memory]"
+  ],
+  "PASS_TO_PASS_count": 200,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 4,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

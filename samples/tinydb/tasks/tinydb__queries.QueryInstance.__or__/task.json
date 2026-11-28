@@ -1,0 +1,31 @@
+{
+  "id": "tinydb__queries.QueryInstance.__or__",
+  "type": "implement_feature",
+  "difficulty": "medium",
+  "docstring_given": false,
+  "target": {
+    "name": "tinydb",
+    "version": "4.8.2",
+    "sdist_sha256": "f7dfc39b8d7fda7a1ca62a8dbb449ffd340a117c1206b68c50b1a481fb95181d"
+  },
+  "file": "tinydb/queries.py",
+  "symbol": "QueryInstance.__or__",
+  "symbol_kind": "method",
+  "lines_removed": 5,
+  "requirement_file": "requirement.md",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "tests/test_queries.py::test_hash",
+    "tests/test_queries.py::test_or"
+  ],
+  "PASS_TO_PASS_count": 202,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 2,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

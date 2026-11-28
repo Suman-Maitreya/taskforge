@@ -1,0 +1,14 @@
+--- a/tinydb/operations.py
++++ b/tinydb/operations.py
+@@ -23,7 +23,10 @@
+     """
+     Add ``n`` to a given field in the document.
+     """
+-    raise NotImplementedError("TODO: implement add")
++    def transform(doc):
++        doc[field] += n
++
++    return transform
+ 
+ 
+ def subtract(field, n):

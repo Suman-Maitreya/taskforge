@@ -1,0 +1,33 @@
+{
+  "id": "tinydb__operations.add",
+  "type": "implement_feature",
+  "difficulty": "easy",
+  "docstring_given": true,
+  "target": {
+    "name": "tinydb",
+    "version": "4.8.2",
+    "sdist_sha256": "f7dfc39b8d7fda7a1ca62a8dbb449ffd340a117c1206b68c50b1a481fb95181d"
+  },
+  "file": "tinydb/operations.py",
+  "symbol": "add",
+  "symbol_kind": "function",
+  "lines_removed": 3,
+  "requirement_file": "requirement.md",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "tests/test_operations.py::test_add_int[json]",
+    "tests/test_operations.py::test_add_int[memory]",
+    "tests/test_operations.py::test_add_str[json]",
+    "tests/test_operations.py::test_add_str[memory]"
+  ],
+  "PASS_TO_PASS_count": 200,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 4,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

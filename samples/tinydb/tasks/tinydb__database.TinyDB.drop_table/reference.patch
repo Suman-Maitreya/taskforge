@@ -1,0 +1,31 @@
+--- a/tinydb/database.py
++++ b/tinydb/database.py
+@@ -179,7 +179,27 @@
+ 
+         :param name: The name of the table to drop.
+         """
+-        raise NotImplementedError("TODO: implement TinyDB.drop_table")
++
++        # If the table is currently opened, we need to forget the table class
++        # instance
++        if name in self._tables:
++            del self._tables[name]
++
++        data = self.storage.read()
++
++        # The database is uninitialized, there's nothing to do
++        if data is None:
++            return
++
++        # The table does not exist, there's nothing to do
++        if name not in data:
++            return
++
++        # Remove the table from the data dict
++        del data[name]
++
++        # Store the updated data back to the storage
++        self.storage.write(data)
+ 
+     @property
+     def storage(self) -> Storage:

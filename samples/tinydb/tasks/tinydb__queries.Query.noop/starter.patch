@@ -1,0 +1,15 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -491,11 +491,7 @@
+ 
+         Useful for having a base value when composing queries dynamically.
+         """
+-
+-        return QueryInstance(
+-            lambda value: True,
+-            ()
+-        )
++        raise NotImplementedError("TODO: implement Query.noop")
+ 
+     def map(self, fn: Callable[[Any], Any]) -> 'Query':
+         """

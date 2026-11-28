@@ -1,0 +1,14 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -248,10 +248,7 @@
+ 
+         :param rhs: The value to compare against
+         """
+-        return self._generate_test(
+-            lambda value: value == rhs,
+-            ('==', self._path, freeze(rhs))
+-        )
++        raise NotImplementedError("TODO: implement Query.__eq__")
+ 
+     def __ne__(self, rhs: Any):
+         """

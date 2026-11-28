@@ -1,0 +1,22 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -445,18 +445,7 @@
+         :param cond: Either a query that all documents have to match or a list
+                      which has to be contained in the tested document.
+         """
+-        if callable(cond):
+-            def test(value):
+-                return is_sequence(value) and all(cond(e) for e in value)
+-
+-        else:
+-            def test(value):
+-                return is_sequence(value) and all(e in value for e in cond)
+-
+-        return self._generate_test(
+-            lambda value: test(value),
+-            ('all', self._path, freeze(cond))
+-        )
++        raise NotImplementedError("TODO: implement Query.all")
+ 
+     def one_of(self, items: List[Any]) -> QueryInstance:
+         """

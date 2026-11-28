@@ -1,0 +1,18 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -356,14 +356,7 @@
+         :param regex: The regular expression to use for matching
+         :param flags: regex flags to pass to ``re.match``
+         """
+-
+-        def test(value):
+-            if not isinstance(value, str):
+-                return False
+-
+-            return re.search(regex, value, flags) is not None
+-
+-        return self._generate_test(test, ('search', self._path, regex))
++        raise NotImplementedError("TODO: implement Query.search")
+ 
+     def test(self, func: Callable[[Mapping], bool], *args) -> QueryInstance:
+         """

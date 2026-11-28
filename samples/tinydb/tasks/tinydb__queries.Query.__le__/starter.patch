@@ -1,0 +1,14 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -287,10 +287,7 @@
+ 
+         :param rhs: The value to compare against
+         """
+-        return self._generate_test(
+-            lambda value: value <= rhs,
+-            ('<=', self._path, rhs)
+-        )
++        raise NotImplementedError("TODO: implement Query.__le__")
+ 
+     def __gt__(self, rhs: Any) -> QueryInstance:
+         """

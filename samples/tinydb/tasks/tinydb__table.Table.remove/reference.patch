@@ -1,0 +1,60 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -563,7 +563,56 @@
+         :param doc_ids: a list of document IDs
+         :returns: a list containing the removed documents' ID
+         """
+-        raise NotImplementedError("TODO: implement Table.remove")
++        if doc_ids is not None:
++            # This function returns the list of IDs for the documents that have
++            # been removed. When removing documents identified by a set of
++            # document IDs, it's this list of document IDs we need to return
++            # later.
++            # We convert the document ID iterator into a list, so we can both
++            # use the document IDs to remove the specified documents and
++            # to return the list of affected document IDs
++            removed_ids = list(doc_ids)
++
++            def updater(table: dict):
++                for doc_id in removed_ids:
++                    table.pop(doc_id)
++
++            # Perform the remove operation
++            self._update_table(updater)
++
++            return removed_ids
++
++        if cond is not None:
++            removed_ids = []
++
++            # This updater function will be called with the table data
++            # as its first argument. See ``Table._update`` for details on this
++            # operation
++            def updater(table: dict):
++                # We need to convince MyPy (the static type checker) that
++                # the ``cond is not None`` invariant still holds true when
++                # the updater function is called
++                _cond = cast(QueryLike, cond)
++
++                # We need to convert the keys iterator to a list because
++                # we may remove entries from the ``table`` dict during
++                # iteration and doing this without the list conversion would
++                # result in an exception (RuntimeError: dictionary changed size
++                # during iteration)
++                for doc_id in list(table.keys()):
++                    if _cond(table[doc_id]):
++                        # Add document ID to list of removed document IDs
++                        removed_ids.append(doc_id)
++
++                        # Remove document from the table
++                        table.pop(doc_id)
++
++            # Perform the remove operation
++            self._update_table(updater)
++
++            return removed_ids
++
++        raise RuntimeError('Use truncate() to remove all documents')
+ 
+     def truncate(self) -> None:
+         """

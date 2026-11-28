@@ -1,0 +1,16 @@
+--- a/tinydb/middlewares.py
++++ b/tinydb/middlewares.py
+@@ -94,7 +94,12 @@
+         self._cache_modified_count = 0
+ 
+     def read(self):
+-        raise NotImplementedError("TODO: implement CachingMiddleware.read")
++        if self.cache is None:
++            # Empty cache: read from the storage
++            self.cache = self.storage.read()
++
++        # Return the cached data
++        return self.cache
+ 
+     def write(self, data):
+         # Store data in cache

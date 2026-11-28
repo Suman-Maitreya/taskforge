@@ -1,0 +1,14 @@
+--- a/tinydb/middlewares.py
++++ b/tinydb/middlewares.py
+@@ -114,10 +114,7 @@
+         """
+         Flush all unwritten data to disk.
+         """
+-        if self._cache_modified_count > 0:
+-            # Force-flush the cache by writing the data to the storage
+-            self.storage.write(self.cache)
+-            self._cache_modified_count = 0
++        raise NotImplementedError("TODO: implement CachingMiddleware.flush")
+ 
+     def close(self):
+         # Flush potentially unwritten data

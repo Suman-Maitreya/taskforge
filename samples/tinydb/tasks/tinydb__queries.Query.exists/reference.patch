@@ -1,0 +1,14 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -324,7 +324,10 @@
+ 
+         >>> Query().f1.exists()
+         """
+-        raise NotImplementedError("TODO: implement Query.exists")
++        return self._generate_test(
++            lambda _: True,
++            ('exists', self._path)
++        )
+ 
+     def matches(self, regex: str, flags: int = 0) -> QueryInstance:
+         """

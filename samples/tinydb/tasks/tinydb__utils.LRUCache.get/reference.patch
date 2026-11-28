@@ -1,0 +1,18 @@
+--- a/tinydb/utils.py
++++ b/tinydb/utils.py
+@@ -88,7 +88,14 @@
+         return iter(self.cache)
+ 
+     def get(self, key: K, default: Optional[D] = None) -> Optional[Union[V, D]]:
+-        raise NotImplementedError("TODO: implement LRUCache.get")
++        value = self.cache.get(key)
++
++        if value is not None:
++            self.cache.move_to_end(key, last=True)
++
++            return value
++
++        return default
+ 
+     def set(self, key: K, value: V):
+         if self.cache.get(key):

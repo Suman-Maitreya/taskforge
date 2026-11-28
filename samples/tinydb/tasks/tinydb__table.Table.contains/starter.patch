@@ -1,0 +1,19 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -357,15 +357,7 @@
+         :param cond: the condition use
+         :param doc_id: the document ID to look for
+         """
+-        if doc_id is not None:
+-            # Documents specified by ID
+-            return self.get(doc_id=doc_id) is not None
+-
+-        elif cond is not None:
+-            # Document specified by condition
+-            return self.get(cond) is not None
+-
+-        raise RuntimeError('You have to pass either cond or doc_id')
++        raise NotImplementedError("TODO: implement Table.contains")
+ 
+     def update(
+         self,

@@ -1,0 +1,17 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -116,13 +116,7 @@
+             self._update_table(lambda table: table.clear())
+ 
+     def __repr__(self):
+-        args = [
+-            'name={!r}'.format(self.name),
+-            'total={}'.format(len(self)),
+-            'storage={}'.format(self._storage),
+-        ]
+-
+-        return '<{} {}>'.format(type(self).__name__, ', '.join(args))
++        raise NotImplementedError("TODO: implement Table.__repr__")
+ 
+     @property
+     def name(self) -> str:

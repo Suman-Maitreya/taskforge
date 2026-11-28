@@ -1,0 +1,784 @@
+{
+  "taskforge_version": "0.1.0",
+  "target": {
+    "name": "tinydb",
+    "version": "4.8.2",
+    "sdist_sha256": "f7dfc39b8d7fda7a1ca62a8dbb449ffd340a117c1206b68c50b1a481fb95181d"
+  },
+  "seed": 7,
+  "limit": null,
+  "hide_docstrings": false,
+  "baseline": {
+    "stable_tests": 204,
+    "flaky_tests": [],
+    "runs": 3
+  },
+  "functions_skipped": [
+    {
+      "file": "tinydb/database.py",
+      "qualname": "TinyDB.table",
+      "reason": "core code: 84 tests depend on it"
+    },
+    {
+      "file": "tinydb/database.py",
+      "qualname": "TinyDB.tables",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/database.py",
+      "qualname": "TinyDB.drop_tables",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "tinydb/database.py",
+      "qualname": "TinyDB.storage",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/database.py",
+      "qualname": "TinyDB.close",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "tinydb/database.py",
+      "qualname": "TinyDB.__enter__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/database.py",
+      "qualname": "TinyDB.__exit__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "tinydb/database.py",
+      "qualname": "TinyDB.__getattr__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/database.py",
+      "qualname": "TinyDB.__len__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/database.py",
+      "qualname": "TinyDB.__iter__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/middlewares.py",
+      "qualname": "Middleware.__init__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "tinydb/middlewares.py",
+      "qualname": "Middleware.__call__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "tinydb/middlewares.py",
+      "qualname": "Middleware.__getattr__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/middlewares.py",
+      "qualname": "CachingMiddleware.close",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "is_sequence",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "QueryLike.__call__",
+      "reason": "no separate implementation lines"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "QueryLike.__hash__",
+      "reason": "no separate implementation lines"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "QueryInstance.__init__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "QueryInstance.is_cacheable",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "QueryInstance.__call__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "QueryInstance.__hash__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "QueryInstance.__repr__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "QueryInstance.__invert__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "Query.__init__",
+      "reason": "core code: 77 tests depend on it"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "Query.__repr__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "Query.__hash__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "Query.__getattr__",
+      "reason": "core code: 73 tests depend on it"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "Query.__getitem__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "Query._generate_test",
+      "reason": "core code: 75 tests depend on it"
+    },
+    {
+      "file": "tinydb/queries.py",
+      "qualname": "where",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/storages.py",
+      "qualname": "Storage.read",
+      "reason": "abstract or overload stub"
+    },
+    {
+      "file": "tinydb/storages.py",
+      "qualname": "Storage.write",
+      "reason": "abstract or overload stub"
+    },
+    {
+      "file": "tinydb/storages.py",
+      "qualname": "Storage.close",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/storages.py",
+      "qualname": "JSONStorage.close",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/storages.py",
+      "qualname": "JSONStorage.read",
+      "reason": "core code: 72 tests depend on it"
+    },
+    {
+      "file": "tinydb/storages.py",
+      "qualname": "MemoryStorage.__init__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "tinydb/storages.py",
+      "qualname": "MemoryStorage.read",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/storages.py",
+      "qualname": "MemoryStorage.write",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/table.py",
+      "qualname": "Document.__init__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "tinydb/table.py",
+      "qualname": "Table.name",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/table.py",
+      "qualname": "Table.storage",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/table.py",
+      "qualname": "Table.all",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/table.py",
+      "qualname": "Table.truncate",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "tinydb/table.py",
+      "qualname": "Table.count",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/table.py",
+      "qualname": "Table.clear_cache",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/table.py",
+      "qualname": "Table.__len__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/table.py",
+      "qualname": "Table.__iter__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "tinydb/table.py",
+      "qualname": "Table._read_table",
+      "reason": "core code: 76 tests depend on it"
+    },
+    {
+      "file": "tinydb/table.py",
+      "qualname": "Table._update_table",
+      "reason": "core code: 63 tests depend on it"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "with_typehint",
+      "reason": "no test executes it"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "LRUCache.__init__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "LRUCache.lru",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "LRUCache.length",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "LRUCache.clear",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "LRUCache.__len__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "LRUCache.__contains__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "LRUCache.__setitem__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "LRUCache.__delitem__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "LRUCache.__iter__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "FrozenDict.__hash__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "FrozenDict._immutable",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "FrozenDict.update",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "FrozenDict.pop",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "tinydb/utils.py",
+      "qualname": "freeze",
+      "reason": "core code: 63 tests depend on it"
+    }
+  ],
+  "candidates_validated": [
+    {
+      "id": "tinydb__queries.Query.matches",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.matches",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 4
+    },
+    {
+      "id": "tinydb__table.Table.__init__",
+      "file": "tinydb/table.py",
+      "symbol": "Table.__init__",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 145
+    },
+    {
+      "id": "tinydb__queries.Query.__ge__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__ge__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "tinydb__queries.QueryInstance.__or__",
+      "file": "tinydb/queries.py",
+      "symbol": "QueryInstance.__or__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "tinydb__operations.increment",
+      "file": "tinydb/operations.py",
+      "symbol": "increment",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "tinydb__utils.LRUCache.get",
+      "file": "tinydb/utils.py",
+      "symbol": "LRUCache.get",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 51
+    },
+    {
+      "id": "tinydb__operations.set",
+      "file": "tinydb/operations.py",
+      "symbol": "set",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "tinydb__queries.Query.__le__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__le__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "tinydb__queries.Query.test",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.test",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 3
+    },
+    {
+      "id": "tinydb__queries.QueryInstance.__and__",
+      "file": "tinydb/queries.py",
+      "symbol": "QueryInstance.__and__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 4
+    },
+    {
+      "id": "tinydb__table.Table.remove",
+      "file": "tinydb/table.py",
+      "symbol": "Table.remove",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 14
+    },
+    {
+      "id": "tinydb__table.Table.contains",
+      "file": "tinydb/table.py",
+      "symbol": "Table.contains",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 8
+    },
+    {
+      "id": "tinydb__queries.QueryInstance.__eq__",
+      "file": "tinydb/queries.py",
+      "symbol": "QueryInstance.__eq__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 9
+    },
+    {
+      "id": "tinydb__operations.decrement",
+      "file": "tinydb/operations.py",
+      "symbol": "decrement",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "tinydb__database.TinyDB.__init__",
+      "file": "tinydb/database.py",
+      "symbol": "TinyDB.__init__",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 151
+    },
+    {
+      "id": "tinydb__table.Table.upsert",
+      "file": "tinydb/table.py",
+      "symbol": "Table.upsert",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 4
+    },
+    {
+      "id": "tinydb__queries.Query.all",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.all",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "tinydb__operations.subtract",
+      "file": "tinydb/operations.py",
+      "symbol": "subtract",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "tinydb__queries.Query.exists",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.exists",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 11
+    },
+    {
+      "id": "tinydb__table.Table.search",
+      "file": "tinydb/table.py",
+      "symbol": "Table.search",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 48
+    },
+    {
+      "id": "tinydb__utils.LRUCache.__getitem__",
+      "file": "tinydb/utils.py",
+      "symbol": "LRUCache.__getitem__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "tinydb__queries.Query.fragment",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.fragment",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "tinydb__utils.LRUCache.set",
+      "file": "tinydb/utils.py",
+      "symbol": "LRUCache.set",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 53
+    },
+    {
+      "id": "tinydb__operations.add",
+      "file": "tinydb/operations.py",
+      "symbol": "add",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 4
+    },
+    {
+      "id": "tinydb__table.Table.get",
+      "file": "tinydb/table.py",
+      "symbol": "Table.get",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 39
+    },
+    {
+      "id": "tinydb__queries.Query.__ne__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__ne__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "tinydb__storages.JSONStorage.write",
+      "file": "tinydb/storages.py",
+      "symbol": "JSONStorage.write",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 77
+    },
+    {
+      "id": "tinydb__database.TinyDB.__repr__",
+      "file": "tinydb/database.py",
+      "symbol": "TinyDB.__repr__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "tinydb__table.Table.insert",
+      "file": "tinydb/table.py",
+      "symbol": "Table.insert",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 51
+    },
+    {
+      "id": "tinydb__queries.Query.__lt__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__lt__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "tinydb__table.Table.__repr__",
+      "file": "tinydb/table.py",
+      "symbol": "Table.__repr__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "tinydb__queries.Query.__gt__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__gt__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "tinydb__table.Table.update",
+      "file": "tinydb/table.py",
+      "symbol": "Table.update",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 31
+    },
+    {
+      "id": "tinydb__queries.Query.one_of",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.one_of",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "tinydb__queries.Query.search",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.search",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "tinydb__middlewares.CachingMiddleware.read",
+      "file": "tinydb/middlewares.py",
+      "symbol": "CachingMiddleware.read",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 4
+    },
+    {
+      "id": "tinydb__database.TinyDB.drop_table",
+      "file": "tinydb/database.py",
+      "symbol": "TinyDB.drop_table",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "tinydb__queries.Query.__eq__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__eq__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 92
+    },
+    {
+      "id": "tinydb__storages.JSONStorage.__init__",
+      "file": "tinydb/storages.py",
+      "symbol": "JSONStorage.__init__",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 80
+    },
+    {
+      "id": "tinydb__table.Table.update_multiple",
+      "file": "tinydb/table.py",
+      "symbol": "Table.update_multiple",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 4
+    },
+    {
+      "id": "tinydb__table.Table._get_next_id",
+      "file": "tinydb/table.py",
+      "symbol": "Table._get_next_id",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 143
+    },
+    {
+      "id": "tinydb__queries.Query.map",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.map",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 4
+    },
+    {
+      "id": "tinydb__middlewares.CachingMiddleware.write",
+      "file": "tinydb/middlewares.py",
+      "symbol": "CachingMiddleware.write",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 7
+    },
+    {
+      "id": "tinydb__storages.touch",
+      "file": "tinydb/storages.py",
+      "symbol": "touch",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 81
+    },
+    {
+      "id": "tinydb__middlewares.CachingMiddleware.flush",
+      "file": "tinydb/middlewares.py",
+      "symbol": "CachingMiddleware.flush",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 5
+    },
+    {
+      "id": "tinydb__middlewares.CachingMiddleware.__init__",
+      "file": "tinydb/middlewares.py",
+      "symbol": "CachingMiddleware.__init__",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 9
+    },
+    {
+      "id": "tinydb__table.Table.insert_multiple",
+      "file": "tinydb/table.py",
+      "symbol": "Table.insert_multiple",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 129
+    },
+    {
+      "id": "tinydb__queries.Query.noop",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.noop",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "tinydb__operations.delete",
+      "file": "tinydb/operations.py",
+      "symbol": "delete",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "tinydb__queries.Query.any",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.any",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    }
+  ],
+  "tasks_accepted": [
+    "tinydb__queries.Query.matches",
+    "tinydb__queries.Query.__ge__",
+    "tinydb__queries.QueryInstance.__or__",
+    "tinydb__operations.increment",
+    "tinydb__utils.LRUCache.get",
+    "tinydb__operations.set",
+    "tinydb__queries.Query.__le__",
+    "tinydb__queries.Query.test",
+    "tinydb__queries.QueryInstance.__and__",
+    "tinydb__table.Table.remove",
+    "tinydb__table.Table.contains",
+    "tinydb__queries.QueryInstance.__eq__",
+    "tinydb__operations.decrement",
+    "tinydb__table.Table.upsert",
+    "tinydb__queries.Query.all",
+    "tinydb__operations.subtract",
+    "tinydb__queries.Query.exists",
+    "tinydb__table.Table.search",
+    "tinydb__utils.LRUCache.__getitem__",
+    "tinydb__queries.Query.fragment",
+    "tinydb__utils.LRUCache.set",
+    "tinydb__operations.add",
+    "tinydb__table.Table.get",
+    "tinydb__queries.Query.__ne__",
+    "tinydb__database.TinyDB.__repr__",
+    "tinydb__table.Table.insert",
+    "tinydb__queries.Query.__lt__",
+    "tinydb__table.Table.__repr__",
+    "tinydb__queries.Query.__gt__",
+    "tinydb__table.Table.update",
+    "tinydb__queries.Query.one_of",
+    "tinydb__queries.Query.search",
+    "tinydb__middlewares.CachingMiddleware.read",
+    "tinydb__database.TinyDB.drop_table",
+    "tinydb__queries.Query.__eq__",
+    "tinydb__table.Table.update_multiple",
+    "tinydb__queries.Query.map",
+    "tinydb__middlewares.CachingMiddleware.write",
+    "tinydb__middlewares.CachingMiddleware.flush",
+    "tinydb__queries.Query.noop",
+    "tinydb__operations.delete",
+    "tinydb__queries.Query.any"
+  ]
+}
