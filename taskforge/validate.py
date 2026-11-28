@@ -1,0 +1,90 @@
+"""Checking that a candidate makes a sound task by actually running the tests."""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+
+from .candidates import Candidate
+from .patching import apply_patch
+from .runner import run_tests
+from .target import Target
+from .workspace import workspace
+
+
+def matches(nodeid: str, selectors: list[str]) -> bool:
+    return any(nodeid == s or nodeid.startswith(s + "[") or nodeid.startswith(s + "::")
+               for s in selectors)
+
+
+@dataclass
+class Baseline:
+    stable_pass: set[str]
+    flaky: set[str]
+    runs: int
+
+    @classmethod
+    def measure(cls, target: Target, runs: int = 3) -> "Baseline":
+        results = []
+        with workspace(target.root) as ws:
+            for _ in range(runs):
+                results.append(run_tests(ws, [target.tests]))
+        always = set.intersection(*(r.passed() for r in results))
+        ever = set.union(*(set(r.outcomes) for r in results))
+        return cls(stable_pass=always, flaky=ever - always, runs=runs)
+
+
+@dataclass
+class Verdict:
+    accepted: bool
+    reason: str
+    fail_to_pass: list[str] = field(default_factory=list)
+    pass_to_pass_count: int = 0
+    collateral: list[str] = field(default_factory=list)
+    reference_runs: int = 0
+    reference_passes: int = 0
+    starter_runs: int = 0
+    starter_fails: int = 0
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+def validate(target: Target, base: Baseline, cand: Candidate, original: str, starter: str,
+             starter_patch: str, reference_patch: str, repeats: int = 3) -> Verdict:
+    rel = cand.file
+    # 1. Starting state = pristine repo + starter patch. Run it twice: removal must fail every time.
+    starter_files = apply_patch({rel: original}, starter_patch)
+    if starter_files[rel] != starter:
+        return Verdict(False, "starter patch does not reproduce the stub")
+    with workspace(target.root, starter_files) as ws:
+        starter_runs = [run_tests(ws, [target.tests]) for _ in range(2)]
+    failed_every = set.intersection(*(r.failed() for r in starter_runs)) & base.stable_pass
+    failed_any = set.union(*(r.failed() for r in starter_runs)) & base.stable_pass
+    f2p = sorted(failed_every)
+    if failed_any != failed_every:
+        return Verdict(False, "removal fails tests inconsistently", fail_to_pass=f2p, starter_runs=2)
+    if not f2p:
+        return Verdict(False, "no test notices the removal", starter_runs=2)
+    collateral = sorted(t for t in f2p if not matches(t, cand.tests))
+    if collateral:
+        return Verdict(False, "breaks tests beyond the feature (core code)", fail_to_pass=f2p,
+                       collateral=collateral, starter_runs=2)
+    p2p = base.stable_pass - set(f2p)
+
+    # 2. Reference = starting state + reference patch. Must equal the original and pass, 3 of 3.
+    ref_files = apply_patch(starter_files, reference_patch)
+    if ref_files[rel] != original:
+        return Verdict(False, "reference patch does not restore the original", fail_to_pass=f2p)
+    passes = 0
+    with workspace(target.root, ref_files) as ws:
+        full = run_tests(ws, [target.tests])
+        if set(f2p) | p2p <= full.passed():
+            passes += 1
+        for _ in range(repeats - 1):
+            again = run_tests(ws, f2p)
+            if set(f2p) <= again.passed():
+                passes += 1
+    ok = passes == repeats
+    return Verdict(ok, "ok" if ok else f"reference passed only {passes} of {repeats} runs",
+                   fail_to_pass=f2p, pass_to_pass_count=len(p2p),
+                   reference_runs=repeats, reference_passes=passes,
+                   starter_runs=2, starter_fails=len(f2p))
