@@ -1,0 +1,12 @@
+[project]
+name = "taskforge"
+version = "0.1.0"
+description = "Coding task factory: turns features of a well-tested codebase into validated coding tasks."
+requires-python = ">=3.9"
+dependencies = ["pytest>=7.0", "coverage>=7.0"]
+
+[project.scripts]
+taskforge = "taskforge.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
