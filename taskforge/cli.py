@@ -1,0 +1,46 @@
+"""Command line interface: ``python -m taskforge <command>``."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="taskforge", description="Coding task factory")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    b = sub.add_parser("build", help="generate and validate tasks from a target codebase")
+    b.add_argument("--target", default="targets/tinydb")
+    b.add_argument("--out", default="out/tinydb")
+    b.add_argument("--seed", type=int, default=7)
+    b.add_argument("--limit", type=int, default=None, help="validate at most N candidates")
+    b.add_argument("--hide-docstrings", action="store_true", help="harder tasks: remove docstrings too")
+
+    v = sub.add_parser("verify", help="check a solution patch against a task")
+    v.add_argument("task_dir")
+    v.add_argument("--target", default="targets/tinydb")
+    v.add_argument("--solution", default=None, help="patch to test (default: the reference)")
+
+    m = sub.add_parser("manifest", help="recompute an output folder's hash manifest")
+    m.add_argument("out_dir")
+
+    args = p.parse_args(argv)
+    if args.cmd == "build":
+        from .pipeline import build
+        build(args.target, args.out, seed=args.seed, limit=args.limit,
+              hide_docstrings=args.hide_docstrings)
+    elif args.cmd == "verify":
+        from .verify import verify
+        res = verify(args.task_dir, args.target, args.solution)
+        print(json.dumps(res, indent=2))
+        return 0 if res["resolved"] else 1
+    elif args.cmd == "manifest":
+        from pathlib import Path
+        from .manifest import build_manifest
+        print(json.dumps(build_manifest(Path(args.out_dir)), indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
