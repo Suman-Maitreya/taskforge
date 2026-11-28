@@ -25,6 +25,8 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("--target", default="targets/tinydb")
     v.add_argument("--solution", default=None, help="patch to test (default: the reference)")
 
+    sub.add_parser("models", help="list the Gemini models your key can use")
+
     m = sub.add_parser("manifest", help="recompute an output folder's hash manifest")
     m.add_argument("out_dir")
 
@@ -39,6 +41,11 @@ def main(argv: list[str] | None = None) -> int:
         res = verify(args.task_dir, args.target, args.solution)
         print(json.dumps(res, indent=2))
         return 0 if res["resolved"] else 1
+    elif args.cmd == "models":
+        from .llm import Gemini, pick_model
+        names = Gemini().list_models()
+        print("\n".join(names))
+        print(f"\nTaskForge would pick: {pick_model(names)} (override with GEMINI_MODEL in .env)")
     elif args.cmd == "manifest":
         from pathlib import Path
         from .manifest import build_manifest

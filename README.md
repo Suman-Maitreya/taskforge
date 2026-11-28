@@ -44,7 +44,9 @@ pip install -r requirements.txt
 
 Copy `.env.example` to `.env` and put your key after `GEMINI_API_KEY=`. `.env` is ignored by
 git; never put the key in `.env.example`. A free key comes from
-https://aistudio.google.com/apikey. Set `GEMINI_MODEL` in `.env` to use another model.
+https://aistudio.google.com/apikey. TaskForge picks the newest Gemini Flash model your key can
+use if its default is retired; `python -m taskforge models` lists them, and `GEMINI_MODEL` in
+`.env` picks one yourself.
 
 Without a key, everything works and requirements come from the built-in template.
 

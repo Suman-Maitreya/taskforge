@@ -73,3 +73,27 @@ def test_leak_checks():
     assert check_leak("```python\nx\n```", body) == "contains a code block"
     assert check_leak(GOOD, body) is None
     assert leak_score(LEAKY, body) > 0.15
+
+
+def test_pick_model_prefers_newest_stable_flash():
+    from taskforge.llm import pick_model
+    names = ["gemini-2.0-flash", "gemini-3.0-flash", "gemini-3.0-flash-lite", "gemini-3.1-pro-preview",
+             "gemini-3.0-flash-image", "gemma-3-27b", "text-embedding-004"]
+    assert pick_model(names) == "gemini-3.0-flash"
+    assert pick_model(["gemini-2.5-pro"]) == "gemini-2.5-pro"
+    assert pick_model(["gemma-3-27b"]) is None
+
+
+def test_hard_errors_stop_further_calls(tmp_path):
+    calls = []
+
+    def denied(body):
+        calls.append(1)
+        raise LLMError("Gemini HTTP 403: API key not valid")
+    g = Gemini(model="m", cache_dir=tmp_path, api_key="k", transport=denied)
+    for prompt in ("a", "b", "c"):
+        try:
+            g.generate(prompt)
+        except LLMError:
+            pass
+    assert len(calls) == 1
