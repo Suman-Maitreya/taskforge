@@ -16,7 +16,8 @@ def task_id(target: Target, cand: Candidate, keep_docstring: bool) -> str:
 
 def write_task(out_dir: Path, tid: str, target: Target, cand: Candidate, verdict: Verdict,
                requirement: str, starter_patch: str, reference_patch: str,
-               level: str, keep_docstring: bool, seed: int) -> Path:
+               level: str, keep_docstring: bool, seed: int,
+               requirement_info: dict | None = None) -> Path:
     d = out_dir / "tasks" / tid
     d.mkdir(parents=True, exist_ok=True)
     task = {
@@ -31,6 +32,8 @@ def write_task(out_dir: Path, tid: str, target: Target, cand: Candidate, verdict
         "symbol_kind": cand.kind,
         "lines_removed": cand.body_lines,
         "requirement_file": "requirement.md",
+        "requirement_source": (requirement_info or {}).get("requirement_source", "template"),
+        "requirement_leak_check": (requirement_info or {}).get("leak_check"),
         "starter_patch": "starter.patch",
         "reference_patch": "reference.patch",
         "FAIL_TO_PASS": verdict.fail_to_pass,

@@ -13,7 +13,7 @@ from .manifest import write_manifest
 from .package import task_id, write_task
 from .patching import make_patch
 from .remove import stub_source
-from .requirement import difficulty, template_requirement
+from .requirement import difficulty, llm_requirement, template_requirement
 from .target import Target
 from .testmap import build_test_map
 from .validate import Baseline, validate
@@ -24,7 +24,8 @@ def log(msg: str) -> None:
 
 
 def build(target_dir: str, out_dir: str, seed: int = 7, limit: int | None = None,
-          hide_docstrings: bool = False) -> dict:
+          hide_docstrings: bool = False, requirements: str = "template",
+          model: str | None = None) -> dict:
     started = time.time()
     target = Target.load(target_dir)
     out = Path(out_dir)
@@ -32,6 +33,13 @@ def build(target_dir: str, out_dir: str, seed: int = 7, limit: int | None = None
         shutil.rmtree(out)
     out.mkdir(parents=True)
     keep_doc = not hide_docstrings
+    llm = None
+    if requirements == "gemini":
+        from .llm import Gemini
+        llm = Gemini(model=model)
+        if not llm.api_key:
+            raise SystemExit("--requirements gemini needs GEMINI_API_KEY in .env")
+        log(f"Requirements: Gemini ({llm.model}), cached in {llm.cache_dir}")
 
     log(f"[1/5] Mapping tests to code in {target.name} {target.version} ...")
     test_map = build_test_map(target)
@@ -67,9 +75,19 @@ def build(target_dir: str, out_dir: str, seed: int = 7, limit: int | None = None
         log(f"      [{i:>3}/{len(order)}] {mark} {cand.qualname:<40} {verdict.reason}")
         if verdict.accepted:
             level = difficulty(cand, keep_doc)
-            req = template_requirement(cand, target.name, target.version, verdict.fail_to_pass,
-                                       verdict.pass_to_pass_count, keep_doc, level)
-            write_task(out, tid, target, cand, verdict, req, sp, rp, level, keep_doc, seed)
+            if llm is not None:
+                req, info = llm_requirement(llm, cand, original, target.root, target.name,
+                                            target.version, verdict.fail_to_pass,
+                                            verdict.pass_to_pass_count, keep_doc, level)
+                if info.get("leak_check", "") and info["leak_check"].startswith("rejected"):
+                    log(f"            requirement {info['leak_check']} -> template used")
+                elif info.get("llm_error"):
+                    log(f"            LLM error, template used: {info['llm_error'][:80]}")
+            else:
+                req = template_requirement(cand, target.name, target.version, verdict.fail_to_pass,
+                                           verdict.pass_to_pass_count, keep_doc, level)
+                info = {"requirement_source": "template", "leak_check": None}
+            write_task(out, tid, target, cand, verdict, req, sp, rp, level, keep_doc, seed, info)
             accepted.append(tid)
 
     log("[5/5] Writing summary and manifest ...")
@@ -78,6 +96,7 @@ def build(target_dir: str, out_dir: str, seed: int = 7, limit: int | None = None
         "target": {"name": target.name, "version": target.version,
                    "sdist_sha256": target.meta.get("sdist_sha256")},
         "seed": seed, "limit": limit, "hide_docstrings": hide_docstrings,
+        "requirements": requirements if llm is None else f"gemini:{llm.model}",
         "baseline": {"stable_tests": len(base.stable_pass), "flaky_tests": sorted(base.flaky),
                      "failing_in_environment": sorted(base.broken),
                      "runs": base.runs},
@@ -86,6 +105,8 @@ def build(target_dir: str, out_dir: str, seed: int = 7, limit: int | None = None
         "tasks_accepted": accepted,
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    if llm is not None:
+        log(f"      Gemini: {llm.calls} new calls, {llm.cache_hits} answered from cache")
     man = write_manifest(out)
     (out / "run_log.json").write_text(json.dumps({"seconds": round(time.time() - started, 1),
                                                  "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S")},

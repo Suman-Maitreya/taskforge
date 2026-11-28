@@ -61,3 +61,160 @@ def template_requirement(cand: Candidate, target_name: str, target_version: str,
     lines += ["", f"All other {pass_to_pass_count} tests in the suite must keep passing. "
               f"Only change `{cand.file}`.", ""]
     return "\n".join(lines)
+
+
+# --- LLM-written requirements -------------------------------------------------
+
+import ast as _ast
+from pathlib import Path as _Path
+
+SYSTEM_PROMPT = (
+    "You are a senior engineer writing a ticket for a teammate. You describe WHAT a piece of "
+    "code must do, never HOW. You never include code, pseudo-code, or the names of internal "
+    "local variables. Write in plain, precise English."
+)
+
+PROMPT = """A function in the {target} codebase ({version}) has been removed and must be re-implemented.
+Write the requirement ticket a developer would receive.
+
+File: {file}
+Signature:
+```python
+{signature}
+```
+{doc_part}
+For your understanding only (DO NOT copy, quote or paraphrase it line by line), this is the removed implementation:
+```python
+{body}
+```
+
+These tests check the behaviour:
+```python
+{tests}
+```
+
+Write the ticket in Markdown with exactly these sections:
+## Summary  (1-2 sentences: what the {kind} does and why it matters to users of the library)
+## Required behaviour  (bullet list of observable behaviours, inputs, outputs, return values)
+## Edge cases  (bullet list: empty inputs, missing items, errors raised, etc.)
+
+Rules: no code blocks, no implementation steps, no more than 250 words. Do not add a title.
+"""
+
+
+def removed_body(source: str, cand: Candidate) -> str:
+    lines = source.splitlines()
+    return "\n".join(lines[cand.keep_until:cand.end_line])
+
+
+def test_sources(root: _Path, nodeids: list[str], limit: int = 4, max_chars: int = 3500) -> str:
+    """Source of up to ``limit`` distinct test functions behind the given node ids."""
+    seen, chunks = set(), []
+    for nid in nodeids:
+        parts = nid.split("[")[0].split("::")
+        key = tuple(parts)
+        if key in seen or len(parts) < 2:
+            continue
+        seen.add(key)
+        path = root / parts[0]
+        try:
+            text = path.read_text(encoding="utf-8")
+            tree = _ast.parse(text)
+        except (OSError, SyntaxError):
+            continue
+        nodes = tree.body
+        node = None
+        for name in parts[1:]:
+            node = next((n for n in nodes if getattr(n, "name", None) == name), None)
+            if node is None:
+                break
+            nodes = getattr(node, "body", [])
+        if node is not None:
+            chunks.append(_ast.get_source_segment(text, node) or "")
+        if len(chunks) >= limit:
+            break
+    return "\n\n".join(chunks)[:max_chars]
+
+
+def _norm_tokens(text: str) -> list[str]:
+    return re.findall(r"[A-Za-z_][A-Za-z0-9_]*|\d+|==|!=|<=|>=|[-+*/%<>=()\[\]{}.,:]", text)
+
+
+def leak_score(requirement: str, body: str, n: int = 6) -> float:
+    """Share of the removed code's n-token shingles that appear in the requirement."""
+    body_toks = _norm_tokens(body)
+    req_toks = _norm_tokens(requirement)
+    if len(body_toks) < n:
+        return 0.0
+    body_sh = {tuple(body_toks[i:i + n]) for i in range(len(body_toks) - n + 1)}
+    req_sh = {tuple(req_toks[i:i + n]) for i in range(len(req_toks) - n + 1)}
+    return len(body_sh & req_sh) / len(body_sh)
+
+
+def has_verbatim_line(requirement: str, body: str, min_len: int = 25) -> bool:
+    req = " ".join(requirement.split())
+    for line in body.splitlines():
+        s = " ".join(line.split())
+        if len(s) >= min_len and not s.startswith("#") and s in req:
+            return True
+    return False
+
+
+LEAK_THRESHOLD = 0.15
+
+
+def check_leak(requirement: str, body: str) -> str | None:
+    """Return a reason if the requirement gives the implementation away, else None."""
+    if "```" in requirement:
+        return "contains a code block"
+    if has_verbatim_line(requirement, body):
+        return "copies a line of the removed code"
+    score = leak_score(requirement, body)
+    if score > LEAK_THRESHOLD:
+        return f"overlaps the removed code ({score:.0%} of 6-token sequences)"
+    return None
+
+
+def llm_requirement(llm, cand: Candidate, source: str, target_root: _Path, target_name: str,
+                    target_version: str, fail_to_pass: list[str], pass_to_pass_count: int,
+                    keep_docstring: bool, level: str) -> tuple[str, dict]:
+    """Ask the LLM for the ticket body; fall back to the template if it leaks or fails.
+
+    Returns (requirement markdown, info) where info records the source and any leak.
+    """
+    body = removed_body(source, cand)
+    doc_part = (f'Docstring kept in the stub:\n"""\n{cand.docstring}\n"""\n'
+                if keep_docstring and cand.docstring else "The stub has no docstring.\n")
+    prompt = PROMPT.format(target=target_name, version=target_version, file=cand.file,
+                           signature=cand.signature.strip("\n"), doc_part=doc_part, body=body,
+                           tests=test_sources(target_root, fail_to_pass),
+                           kind="method" if cand.kind == "method" else "function")
+    info = {"requirement_source": "template", "leak_check": None}
+    try:
+        text = llm.generate(prompt, system=SYSTEM_PROMPT).strip()
+    except Exception as e:  # network, quota, bad key: never stop the factory
+        info["llm_error"] = str(e)[:200]
+        return template_requirement(cand, target_name, target_version, fail_to_pass,
+                                    pass_to_pass_count, keep_docstring, level), info
+    leak = check_leak(text, body)
+    info["leak_score"] = round(leak_score(text, body), 3)
+    if leak:
+        info["leak_check"] = f"rejected: {leak}"
+        return template_requirement(cand, target_name, target_version, fail_to_pass,
+                                    pass_to_pass_count, keep_docstring, level), info
+    info["requirement_source"] = "llm"
+    info["leak_check"] = "passed"
+    kind = "method" if cand.kind == "method" else "function"
+    head = [
+        f"# Implement `{cand.qualname}`", "",
+        f"**Codebase:** {target_name} {target_version} · **File:** `{cand.file}` · "
+        f"**Type:** implement feature · **Difficulty:** {level}", "",
+        f"The {kind} `{cand.qualname}` currently raises `NotImplementedError`.", "",
+        "## Signature", "", "```python", cand.signature.strip("\n"), "```", "",
+    ]
+    tail = ["", "## Acceptance criteria", "",
+            f"These {len(fail_to_pass)} test(s) currently fail and must pass:", ""]
+    tail += [f"- `{t}`" for t in fail_to_pass]
+    tail += ["", f"All other {pass_to_pass_count} tests in the suite must keep passing. "
+             f"Only change `{cand.file}`.", ""]
+    return "\n".join(head) + text + "\n" + "\n".join(tail), info

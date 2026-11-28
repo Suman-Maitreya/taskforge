@@ -16,6 +16,9 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--seed", type=int, default=7)
     b.add_argument("--limit", type=int, default=None, help="validate at most N candidates")
     b.add_argument("--hide-docstrings", action="store_true", help="harder tasks: remove docstrings too")
+    b.add_argument("--requirements", choices=["template", "gemini"], default="template",
+                   help="who writes requirement.md (gemini needs GEMINI_API_KEY in .env)")
+    b.add_argument("--model", default=None, help="Gemini model (default gemini-2.5-flash)")
 
     v = sub.add_parser("verify", help="check a solution patch against a task")
     v.add_argument("task_dir")
@@ -29,7 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "build":
         from .pipeline import build
         build(args.target, args.out, seed=args.seed, limit=args.limit,
-              hide_docstrings=args.hide_docstrings)
+              hide_docstrings=args.hide_docstrings, requirements=args.requirements,
+              model=args.model)
     elif args.cmd == "verify":
         from .verify import verify
         res = verify(args.task_dir, args.target, args.solution)

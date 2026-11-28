@@ -1,0 +1,75 @@
+import json
+
+from taskforge.candidates import find_candidates
+from taskforge.llm import Gemini, LLMError
+from taskforge.requirement import check_leak, leak_score, llm_requirement
+
+from test_core import TOY  # noqa: E402
+
+GOOD = ("## Summary\nAdds two numbers, never returning a negative result.\n\n"
+        "## Required behaviour\n- Returns the sum of both inputs.\n\n"
+        "## Edge cases\n- If the sum is below zero, return zero.")
+LEAKY = "## Summary\nDo this: total = a + b then if total < 0: total = 0 and return total."
+
+
+def fake(text):
+    calls = []
+
+    def transport(body):
+        calls.append(body)
+        return {"candidates": [{"content": {"parts": [{"text": text}]}}]}
+    return transport, calls
+
+
+def _add(tmp_path):
+    (tmp_path / "pkg").mkdir()
+    (tmp_path / "pkg" / "toy.py").write_text(TOY)
+    cands, _ = find_candidates(tmp_path, ["pkg/toy.py"], {"pkg/toy.py": {3: ["tests/t.py::test_add"]}})
+    return next(c for c in cands if c.qualname == "add")
+
+
+def test_cache_makes_reruns_free_and_identical(tmp_path):
+    transport, calls = fake(GOOD)
+    g = Gemini(model="m", cache_dir=tmp_path, api_key="k", transport=transport)
+    assert g.generate("p") == GOOD
+    assert g.generate("p") == GOOD
+    assert len(calls) == 1 and g.cache_hits == 1
+    saved = json.loads(next((tmp_path / "m").glob("*.json")).read_text())
+    assert saved["text"] == GOOD
+
+
+def test_good_requirement_is_used(tmp_path):
+    cand = _add(tmp_path)
+    transport, _ = fake(GOOD)
+    g = Gemini(model="m", cache_dir=tmp_path / "c", api_key="k", transport=transport)
+    req, info = llm_requirement(g, cand, TOY, tmp_path, "toy", "1.0", ["tests/t.py::test_add"], 5, True, "easy")
+    assert info["requirement_source"] == "llm" and info["leak_check"] == "passed"
+    assert "never returning a negative" in req
+    assert "`tests/t.py::test_add`" in req and "All other 5 tests" in req
+
+
+def test_leaky_requirement_falls_back_to_template(tmp_path):
+    cand = _add(tmp_path)
+    transport, _ = fake(LEAKY)
+    g = Gemini(model="m", cache_dir=tmp_path / "c", api_key="k", transport=transport)
+    req, info = llm_requirement(g, cand, TOY, tmp_path, "toy", "1.0", ["tests/t.py::test_add"], 5, True, "easy")
+    assert info["requirement_source"] == "template"
+    assert info["leak_check"].startswith("rejected")
+
+
+def test_llm_failure_falls_back_to_template(tmp_path):
+    cand = _add(tmp_path)
+
+    def broken(body):
+        raise LLMError("quota")
+    g = Gemini(model="m", cache_dir=tmp_path / "c", api_key="k", transport=broken)
+    req, info = llm_requirement(g, cand, TOY, tmp_path, "toy", "1.0", ["tests/t.py::test_add"], 5, True, "easy")
+    assert info["requirement_source"] == "template" and "quota" in info["llm_error"]
+    assert req.startswith("# Implement `add`")
+
+
+def test_leak_checks():
+    body = "    total = a + b\n    if total < 0:\n        total = 0\n    return total\n"
+    assert check_leak("```python\nx\n```", body) == "contains a code block"
+    assert check_leak(GOOD, body) is None
+    assert leak_score(LEAKY, body) > 0.15
