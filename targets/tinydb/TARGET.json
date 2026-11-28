@@ -1,0 +1,9 @@
+{
+  "name": "tinydb",
+  "version": "4.8.2",
+  "license": "MIT",
+  "source": "https://pypi.org/project/tinydb/4.8.2/ (sdist tinydb-4.8.2.tar.gz)",
+  "sdist_sha256": "f7dfc39b8d7fda7a1ca62a8dbb449ffd340a117c1206b68c50b1a481fb95181d",
+  "package": "tinydb",
+  "tests": "tests"
+}
