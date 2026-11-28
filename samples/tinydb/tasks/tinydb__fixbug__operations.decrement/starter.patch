@@ -1,0 +1,10 @@
+--- a/tinydb/operations.py
++++ b/tinydb/operations.py
+@@ -64,6 +64,6 @@
+     Decrement a given field in the document by 1.
+     """
+     def transform(doc):
+-        doc[field] -= 1
++        doc[field] -= 2
+ 
+     return transform

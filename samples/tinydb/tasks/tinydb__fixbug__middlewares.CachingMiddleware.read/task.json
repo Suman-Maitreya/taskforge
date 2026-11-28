@@ -1,0 +1,39 @@
+{
+  "id": "tinydb__fixbug__middlewares.CachingMiddleware.read",
+  "type": "fix_bug",
+  "difficulty": "easy",
+  "docstring_given": false,
+  "target": {
+    "name": "tinydb",
+    "version": "4.8.2",
+    "sdist_sha256": "f7dfc39b8d7fda7a1ca62a8dbb449ffd340a117c1206b68c50b1a481fb95181d"
+  },
+  "file": "tinydb/middlewares.py",
+  "symbol": "CachingMiddleware.read",
+  "symbol_kind": "method",
+  "lines_removed": 3,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "tests/test_middlewares.py::test_caching",
+    "tests/test_middlewares.py::test_caching_json_write",
+    "tests/test_middlewares.py::test_nested"
+  ],
+  "PASS_TO_PASS_count": 201,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 3,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7,
+  "bug": {
+    "operator": "identity",
+    "line": 97,
+    "mutants_tried": 1
+  }
+}

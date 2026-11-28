@@ -1,0 +1,11 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -482,7 +482,7 @@
+         return self._generate_test(
+             lambda value: test(value),
+             ('fragment', freeze(document)),
+-            allow_empty_path=True
++            allow_empty_path=False
+         )
+ 
+     def noop(self) -> QueryInstance:

@@ -1,0 +1,11 @@
+--- a/tinydb/middlewares.py
++++ b/tinydb/middlewares.py
+@@ -94,7 +94,7 @@
+         self._cache_modified_count = 0
+ 
+     def read(self):
+-        if self.cache is None:
++        if self.cache is not None:
+             # Empty cache: read from the storage
+             self.cache = self.storage.read()
+ 

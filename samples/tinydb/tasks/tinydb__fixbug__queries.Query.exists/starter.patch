@@ -1,0 +1,11 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -325,7 +325,7 @@
+         >>> Query().f1.exists()
+         """
+         return self._generate_test(
+-            lambda _: True,
++            lambda _: False,
+             ('exists', self._path)
+         )
+ 

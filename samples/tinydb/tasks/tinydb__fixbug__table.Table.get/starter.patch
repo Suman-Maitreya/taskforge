@@ -1,0 +1,11 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -311,7 +311,7 @@
+             # Convert the raw data to the document class
+             return self.document_class(raw_doc, doc_id)
+ 
+-        elif doc_ids is not None:
++        elif doc_ids is None:
+             # Filter the table by extracting out all those documents which
+             # have doc id specified in the doc_id list.
+ 

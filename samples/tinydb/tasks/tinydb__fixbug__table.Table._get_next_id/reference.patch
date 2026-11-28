@@ -1,0 +1,11 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -687,7 +687,7 @@
+ 
+         # Determine the next ID based on the maximum ID that's currently in use
+         max_id = max(self.document_id_class(i) for i in table.keys())
+-        next_id = max_id - 1
++        next_id = max_id + 1
+ 
+         # The next ID we will return AFTER this call needs to be larger than
+         # the current next ID we calculated

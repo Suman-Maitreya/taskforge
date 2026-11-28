@@ -1,0 +1,11 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -582,7 +582,7 @@
+ 
+             return removed_ids
+ 
+-        if cond is None:
++        if cond is not None:
+             removed_ids = []
+ 
+             # This updater function will be called with the table data

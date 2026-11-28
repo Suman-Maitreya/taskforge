@@ -337,6 +337,10 @@
       "reason": "core code: 63 tests depend on it"
     }
   ],
+  "task_types": [
+    "implement",
+    "bugfix"
+  ],
   "candidates_validated": [
     {
       "id": "tinydb__queries.Query.matches",
@@ -739,6 +743,625 @@
       "fail_to_pass": 1
     }
   ],
+  "bug_candidates_validated": [
+    {
+      "id": "tinydb__fixbug__queries.Query.matches",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.matches",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "negation@342",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__table.Table.__init__",
+      "file": "tinydb/table.py",
+      "symbol": "Table.__init__",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.__ge__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__ge__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@317",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__queries.QueryInstance.__or__",
+      "file": "tinydb/queries.py",
+      "symbol": "QueryInstance.__or__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@123",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__operations.increment",
+      "file": "tinydb/operations.py",
+      "symbol": "increment",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@57",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__utils.LRUCache.get",
+      "file": "tinydb/utils.py",
+      "symbol": "LRUCache.get",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@94",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__operations.set",
+      "file": "tinydb/operations.py",
+      "symbol": "set",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.__le__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__le__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@291",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.test",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.test",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "tinydb__fixbug__queries.QueryInstance.__and__",
+      "file": "tinydb/queries.py",
+      "symbol": "QueryInstance.__and__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@113",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__table.Table.remove",
+      "file": "tinydb/table.py",
+      "symbol": "Table.remove",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@585",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__table.Table.contains",
+      "file": "tinydb/table.py",
+      "symbol": "Table.contains",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@366",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__queries.QueryInstance.__eq__",
+      "file": "tinydb/queries.py",
+      "symbol": "QueryInstance.__eq__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@99",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__operations.decrement",
+      "file": "tinydb/operations.py",
+      "symbol": "decrement",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@67",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__database.TinyDB.__init__",
+      "file": "tinydb/database.py",
+      "symbol": "TinyDB.__init__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@96",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__table.Table.upsert",
+      "file": "tinydb/table.py",
+      "symbol": "Table.upsert",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@534",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.all",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.all",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@454",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__operations.subtract",
+      "file": "tinydb/operations.py",
+      "symbol": "subtract",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.exists",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.exists",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@328",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__table.Table.search",
+      "file": "tinydb/table.py",
+      "symbol": "Table.search",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@250",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__utils.LRUCache.__getitem__",
+      "file": "tinydb/utils.py",
+      "symbol": "LRUCache.__getitem__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@82",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.fragment",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.fragment",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@485",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__utils.LRUCache.set",
+      "file": "tinydb/utils.py",
+      "symbol": "LRUCache.set",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@103",
+          "reason": "no test notices the bug"
+        },
+        {
+          "mutation": "comparison@110",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__operations.add",
+      "file": "tinydb/operations.py",
+      "symbol": "add",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "tinydb__fixbug__table.Table.get",
+      "file": "tinydb/table.py",
+      "symbol": "Table.get",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@314",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.__ne__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__ne__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@265",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__storages.JSONStorage.write",
+      "file": "tinydb/storages.py",
+      "symbol": "JSONStorage.write",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@140",
+          "reason": "breaks tests beyond the feature (core code)"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__database.TinyDB.__repr__",
+      "file": "tinydb/database.py",
+      "symbol": "TinyDB.__repr__",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "tinydb__fixbug__table.Table.insert",
+      "file": "tinydb/table.py",
+      "symbol": "Table.insert",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "membership@167",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.__lt__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__lt__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@278",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__table.Table.__repr__",
+      "file": "tinydb/table.py",
+      "symbol": "Table.__repr__",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.__gt__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__gt__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@304",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__table.Table.update",
+      "file": "tinydb/table.py",
+      "symbol": "Table.update",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@413",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.one_of",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.one_of",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "membership@470",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.search",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.search",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "negation@361",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__middlewares.CachingMiddleware.read",
+      "file": "tinydb/middlewares.py",
+      "symbol": "CachingMiddleware.read",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@97",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__database.TinyDB.drop_table",
+      "file": "tinydb/database.py",
+      "symbol": "TinyDB.drop_table",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "membership@195",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.__eq__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__eq__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@252",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__storages.JSONStorage.__init__",
+      "file": "tinydb/storages.py",
+      "symbol": "JSONStorage.__init__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "membership@104",
+          "reason": "no test notices the bug"
+        },
+        {
+          "mutation": "membership@112",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__table.Table.update_multiple",
+      "file": "tinydb/table.py",
+      "symbol": "Table.update_multiple",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "tinydb__fixbug__table.Table._get_next_id",
+      "file": "tinydb/table.py",
+      "symbol": "Table._get_next_id",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "arithmetic@690",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.map",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.map",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "arithmetic@508",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__middlewares.CachingMiddleware.write",
+      "file": "tinydb/middlewares.py",
+      "symbol": "CachingMiddleware.write",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@110",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__storages.touch",
+      "file": "tinydb/storages.py",
+      "symbol": "touch",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "negation@27",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__middlewares.CachingMiddleware.flush",
+      "file": "tinydb/middlewares.py",
+      "symbol": "CachingMiddleware.flush",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@120",
+          "reason": "no test notices the bug"
+        },
+        {
+          "mutation": "off_by_one@117",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__middlewares.CachingMiddleware.__init__",
+      "file": "tinydb/middlewares.py",
+      "symbol": "CachingMiddleware.__init__",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@94",
+          "reason": "breaks tests beyond the feature (core code)"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__table.Table.insert_multiple",
+      "file": "tinydb/table.py",
+      "symbol": "Table.insert_multiple",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "membership@199",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.noop",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.noop",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@496",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "tinydb__fixbug__operations.delete",
+      "file": "tinydb/operations.py",
+      "symbol": "delete",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "tinydb__fixbug__queries.Query.any",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.any",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@421",
+          "reason": "ok"
+        }
+      ]
+    }
+  ],
   "tasks_accepted": [
     "tinydb__queries.Query.matches",
     "tinydb__queries.Query.__ge__",
@@ -781,6 +1404,45 @@
     "tinydb__middlewares.CachingMiddleware.flush",
     "tinydb__queries.Query.noop",
     "tinydb__operations.delete",
-    "tinydb__queries.Query.any"
+    "tinydb__queries.Query.any",
+    "tinydb__fixbug__queries.Query.matches",
+    "tinydb__fixbug__queries.Query.__ge__",
+    "tinydb__fixbug__queries.QueryInstance.__or__",
+    "tinydb__fixbug__operations.increment",
+    "tinydb__fixbug__utils.LRUCache.get",
+    "tinydb__fixbug__queries.Query.__le__",
+    "tinydb__fixbug__queries.QueryInstance.__and__",
+    "tinydb__fixbug__table.Table.remove",
+    "tinydb__fixbug__table.Table.contains",
+    "tinydb__fixbug__queries.QueryInstance.__eq__",
+    "tinydb__fixbug__operations.decrement",
+    "tinydb__fixbug__database.TinyDB.__init__",
+    "tinydb__fixbug__table.Table.upsert",
+    "tinydb__fixbug__queries.Query.all",
+    "tinydb__fixbug__queries.Query.exists",
+    "tinydb__fixbug__table.Table.search",
+    "tinydb__fixbug__utils.LRUCache.__getitem__",
+    "tinydb__fixbug__queries.Query.fragment",
+    "tinydb__fixbug__utils.LRUCache.set",
+    "tinydb__fixbug__table.Table.get",
+    "tinydb__fixbug__queries.Query.__ne__",
+    "tinydb__fixbug__table.Table.insert",
+    "tinydb__fixbug__queries.Query.__lt__",
+    "tinydb__fixbug__queries.Query.__gt__",
+    "tinydb__fixbug__table.Table.update",
+    "tinydb__fixbug__queries.Query.one_of",
+    "tinydb__fixbug__queries.Query.search",
+    "tinydb__fixbug__middlewares.CachingMiddleware.read",
+    "tinydb__fixbug__database.TinyDB.drop_table",
+    "tinydb__fixbug__queries.Query.__eq__",
+    "tinydb__fixbug__storages.JSONStorage.__init__",
+    "tinydb__fixbug__table.Table._get_next_id",
+    "tinydb__fixbug__queries.Query.map",
+    "tinydb__fixbug__middlewares.CachingMiddleware.write",
+    "tinydb__fixbug__storages.touch",
+    "tinydb__fixbug__middlewares.CachingMiddleware.flush",
+    "tinydb__fixbug__table.Table.insert_multiple",
+    "tinydb__fixbug__queries.Query.noop",
+    "tinydb__fixbug__queries.Query.any"
   ]
 }

@@ -1,0 +1,11 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -410,7 +410,7 @@
+ 
+             return updated_ids
+ 
+-        elif cond is not None:
++        elif cond is None:
+             # Perform the update operation for documents specified by a query
+ 
+             # Collect affected doc_ids

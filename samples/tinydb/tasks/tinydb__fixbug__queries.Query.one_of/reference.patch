@@ -1,0 +1,11 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -467,7 +467,7 @@
+         :param items: The list of items to check with
+         """
+         return self._generate_test(
+-            lambda value: value not in items,
++            lambda value: value in items,
+             ('one_of', self._path, freeze(items))
+         )
+ 

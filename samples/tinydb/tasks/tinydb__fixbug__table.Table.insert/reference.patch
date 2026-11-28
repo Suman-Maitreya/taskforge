@@ -1,0 +1,11 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -164,7 +164,7 @@
+ 
+         # Now, we update the table and add the document
+         def updater(table: dict):
+-            if doc_id not in table:
++            if doc_id in table:
+                 raise ValueError(f'Document with ID {str(doc_id)} '
+                                  f'already exists')
+ 

@@ -1,0 +1,11 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -110,7 +110,7 @@
+             hashval = ('and', frozenset([self._hash, other._hash]))
+         else:
+             hashval = None
+-        return QueryInstance(lambda value: self(value) and other(value), hashval)
++        return QueryInstance(lambda value: self(value) or other(value), hashval)
+ 
+     def __or__(self, other: 'QueryInstance') -> 'QueryInstance':
+         # We use a frozenset for the hash as the OR operation is commutative

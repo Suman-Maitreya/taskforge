@@ -1,0 +1,11 @@
+--- a/tinydb/utils.py
++++ b/tinydb/utils.py
+@@ -91,7 +91,7 @@
+         value = self.cache.get(key)
+ 
+         if value is not None:
+-            self.cache.move_to_end(key, last=False)
++            self.cache.move_to_end(key, last=True)
+ 
+             return value
+ 
