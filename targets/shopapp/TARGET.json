@@ -1,0 +1,8 @@
+{
+  "name": "shopapp",
+  "version": "1.0.0",
+  "license": "MIT",
+  "source": "written for TaskForge as a second, independent target (see README.md)",
+  "package": "shop",
+  "tests": "tests"
+}
