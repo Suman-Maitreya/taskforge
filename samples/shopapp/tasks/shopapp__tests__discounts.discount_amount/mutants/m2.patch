@@ -1,0 +1,11 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -74,7 +74,7 @@
+     elif code.kind == "bogo":
+         amount = bogo_discount(code, cart)
+     elif code.kind == "free_shipping":
+-        amount = 0
++        amount = 1
+     else:
+         raise ValueError(f"unknown discount kind {code.kind}")
+     return min(amount, base)

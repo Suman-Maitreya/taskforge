@@ -1,0 +1,11 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -414,7 +414,7 @@
+         """
+         if callable(cond):
+             def test(value):
+-                return is_sequence(value) and any(cond(e) for e in value)
++                return is_sequence(value) or any(cond(e) for e in value)
+ 
+         else:
+             def test(value):

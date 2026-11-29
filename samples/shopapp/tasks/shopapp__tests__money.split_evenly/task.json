@@ -1,0 +1,50 @@
+{
+  "id": "shopapp__tests__money.split_evenly",
+  "type": "write_tests",
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/money.py",
+  "symbol": "split_evenly",
+  "symbol_kind": "function",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_money.py::test_split_evenly",
+    "tests/test_money.py::test_split_evenly_rejects_zero_parts"
+  ],
+  "PASS_TO_PASS_count": 121,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "comparison",
+      "line": 47
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "arithmetic",
+      "line": 50
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "comparison",
+      "line": 50
+    },
+    {
+      "patch": "mutants/m4.patch",
+      "operator": "off_by_one",
+      "line": 50
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 4,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

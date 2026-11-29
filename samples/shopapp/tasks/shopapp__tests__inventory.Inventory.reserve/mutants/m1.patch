@@ -1,0 +1,11 @@
+--- a/shop/inventory.py
++++ b/shop/inventory.py
+@@ -32,7 +32,7 @@
+             raise ValueError("quantity must be positive")
+         if self.available(sku) < qty:
+             raise OutOfStock(f"only {self.available(sku)} of {sku} available")
+-        self._reserved[sku] = self._reserved.get(sku, 0) + qty
++        self._reserved[sku] = self._reserved.get(sku, 0) - qty
+ 
+     def release(self, sku: str, qty: int) -> None:
+         """Give back ``qty`` reserved units (e.g. a cancelled order)."""

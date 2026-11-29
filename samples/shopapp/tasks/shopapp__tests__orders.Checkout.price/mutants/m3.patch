@@ -1,0 +1,11 @@
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -71,7 +71,7 @@
+         subtotal = cart.subtotal()
+         free_ship = any(c.kind == "free_shipping" for c in chosen)
+         ship = 0 if free_ship else shipping_cost(cart.weight(), self.zone,
+-                                                 subtotal - discount, express)
++                                                 subtotal + discount, express)
+         lines = [(l.product.category, l.total) for l in cart.lines()]
+         shares = allocate_discount(discount, lines)
+         taxed = [(cat, amount - share) for (cat, amount), share in zip(lines, shares)]

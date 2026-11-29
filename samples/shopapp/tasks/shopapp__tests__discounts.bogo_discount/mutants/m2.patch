@@ -1,0 +1,11 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -55,7 +55,7 @@
+         if code.category is None or line.product.category == code.category:
+             prices.extend([line.product.price] * line.qty)
+     prices.sort(reverse=True)
+-    group = code.buy + code.get
++    group = code.buy - code.get
+     free = 0
+     for start in range(0, len(prices) - group + 1, group):
+         chunk = prices[start:start + group]

@@ -1,0 +1,61 @@
+{
+  "id": "shopapp__tests__money.to_cents",
+  "type": "write_tests",
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/money.py",
+  "symbol": "to_cents",
+  "symbol_kind": "function",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_money.py::test_to_cents_numbers",
+    "tests/test_money.py::test_to_cents_rejects[$]",
+    "tests/test_money.py::test_to_cents_rejects[1.2.3]",
+    "tests/test_money.py::test_to_cents_rejects[1.234]",
+    "tests/test_money.py::test_to_cents_rejects[]",
+    "tests/test_money.py::test_to_cents_rejects[abc]",
+    "tests/test_money.py::test_to_cents_strings[ 3.10 -310]",
+    "tests/test_money.py::test_to_cents_strings[$1,299.99-129999]",
+    "tests/test_money.py::test_to_cents_strings[-5.25--525]",
+    "tests/test_money.py::test_to_cents_strings[0.07-7]",
+    "tests/test_money.py::test_to_cents_strings[12-1200]",
+    "tests/test_money.py::test_to_cents_strings[12.5-1250]",
+    "tests/test_money.py::test_to_cents_strings[12.50-1250]"
+  ],
+  "PASS_TO_PASS_count": 110,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "negation",
+      "line": 24
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "arithmetic",
+      "line": 26
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "off_by_one",
+      "line": 14
+    },
+    {
+      "patch": "mutants/m4.patch",
+      "operator": "off_by_one",
+      "line": 26
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 4,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

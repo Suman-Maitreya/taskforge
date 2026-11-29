@@ -1,0 +1,11 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -98,7 +98,7 @@
+         """Return the code if it can be used on this cart today, else raise ``InvalidCode``
+         with the reason."""
+         code = self.lookup(text)
+-        if not code.is_active(today):
++        if code.is_active(today):
+             raise InvalidCode(f"{code.code} is not active")
+         if cart.subtotal() < code.min_subtotal:
+             raise InvalidCode(f"{code.code} needs a subtotal of at least {code.min_subtotal}")

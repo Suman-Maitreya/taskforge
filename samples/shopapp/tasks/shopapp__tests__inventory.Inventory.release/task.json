@@ -1,0 +1,53 @@
+{
+  "id": "shopapp__tests__inventory.Inventory.release",
+  "type": "write_tests",
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/inventory.py",
+  "symbol": "Inventory.release",
+  "symbol_kind": "method",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_inventory.py::test_commit_needs_reservation",
+    "tests/test_inventory.py::test_commit_removes_stock",
+    "tests/test_inventory.py::test_release",
+    "tests/test_inventory.py::test_release_more_than_reserved",
+    "tests/test_orders.py::test_place_out_of_stock_reserves_nothing"
+  ],
+  "PASS_TO_PASS_count": 118,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "off_by_one",
+      "line": 39
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "arithmetic",
+      "line": 45
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "comparison",
+      "line": 40
+    },
+    {
+      "patch": "mutants/m4.patch",
+      "operator": "comparison",
+      "line": 42
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 4,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

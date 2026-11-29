@@ -59,3 +59,46 @@ def write_task(out_dir: Path, tid: str, target: Target, cand: Candidate, verdict
     (d / "starter.patch").write_text(starter_patch, encoding="utf-8")
     (d / "reference.patch").write_text(reference_patch, encoding="utf-8")
     return d
+
+
+def tests_task_id(target: Target, cand: Candidate) -> str:
+    return f"{target.name}__tests__{cand.id_slug}".replace("/", "_")
+
+
+def write_test_task(out_dir: Path, tid: str, target: Target, cand: Candidate, tv,
+                    requirement: str, seed: int) -> Path:
+    """A write-tests task: starter removes tests, reference restores them, and the
+    hidden mutants live in ``mutants/`` for the grader."""
+    d = out_dir / "tasks" / tid
+    (d / "mutants").mkdir(parents=True, exist_ok=True)
+    task = {
+        "id": tid,
+        "type": "write_tests",
+        "target": {"name": target.name, "version": target.version,
+                   "sdist_sha256": target.meta.get("sdist_sha256")},
+        "file": cand.file,
+        "symbol": cand.qualname,
+        "symbol_kind": cand.kind,
+        "requirement_file": "requirement.md",
+        "requirement_source": "template",
+        "starter_patch": "starter.patch",
+        "reference_patch": "reference.patch",
+        "removed_tests": tv.removed_tests,
+        "PASS_TO_PASS_count": tv.pass_to_pass_count,
+        "mutants": [{"patch": f"mutants/m{i}.patch", "operator": m.operator, "line": m.line}
+                    for i, m in enumerate(tv.mutants, 1)],
+        "validation": {
+            "reference_runs": 3,
+            "reference_passes": tv.reference_passes,
+            "mutants_caught_by_reference": tv.reference_kills,
+            "mutants_caught_without_removed_tests": tv.starter_kills,
+        },
+        "seed": seed,
+    }
+    (d / "task.json").write_text(json.dumps(task, indent=2) + "\n", encoding="utf-8")
+    (d / "requirement.md").write_text(requirement, encoding="utf-8")
+    (d / "starter.patch").write_text(tv.starter_patch, encoding="utf-8")
+    (d / "reference.patch").write_text(tv.reference_patch, encoding="utf-8")
+    for i, mp in enumerate(tv.mutant_patches, 1):
+        (d / "mutants" / f"m{i}.patch").write_text(mp, encoding="utf-8")
+    return d

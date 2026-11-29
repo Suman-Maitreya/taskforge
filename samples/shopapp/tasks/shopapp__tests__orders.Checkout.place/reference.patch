@@ -1,0 +1,39 @@
+--- a/tests/test_orders.py
++++ b/tests/test_orders.py
+@@ -136,3 +136,36 @@
+     cart.add("JNS-1", 2)
+     Checkout(inv, book, "CA", "local").price(cart, [], TODAY)
+     assert inv.available("JNS-1") == 2
++
++
++def test_place_reserves_stock_and_numbers_orders(cart, shop_setup):
++    inv, book = shop_setup
++    cart.add("TSH-1", 3)
++    cart.add("MUG-1", 2)
++    co = Checkout(inv, book, "CA", "local")
++    first = co.place(cart, [], TODAY)
++    second = co.place(cart, [], TODAY)
++    assert (first.number, second.number) == (1000, 1001)
++    assert inv.available("TSH-1") == 4
++    assert inv.available("MUG-1") == 1
++    assert first.items == [("TSH-1", 3, 1500), ("MUG-1", 2, 899)]
++
++
++def test_place_out_of_stock_reserves_nothing(cart, shop_setup):
++    inv, book = shop_setup
++    cart.add("TSH-1", 2)
++    cart.add("LMP-1", 2)                 # only 1 in stock
++    with pytest.raises(OutOfStock):
++        Checkout(inv, book, "CA", "local").place(cart, [], TODAY)
++    assert inv.available("TSH-1") == 10
++    assert inv.available("LMP-1") == 1
++
++
++def test_place_counts_code_uses(cart, shop_setup):
++    inv, book = shop_setup
++    cart.add("TEA-1")
++    co = Checkout(inv, book, "CA", "local")
++    co.place(cart, ["ONCE"], TODAY)
++    assert book.lookup("ONCE").uses == 1
++    with pytest.raises(InvalidCode):
++        co.place(cart, ["ONCE"], TODAY)

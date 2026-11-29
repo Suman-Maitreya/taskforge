@@ -99,6 +99,46 @@ def bug_report(cand: Candidate, target_name: str, target_version: str,
     return "\n".join(lines)
 
 
+def tests_requirement(cand: Candidate, target_name: str, target_version: str,
+                      test_files: list[str], removed: int, mutants: int, starter_kills: int,
+                      keep_docstring: bool) -> str:
+    """A write-the-tests ticket: what to cover and how it will be graded."""
+    kind = "method" if cand.kind == "method" else "function"
+    lines = [
+        f"# Write tests for `{cand.qualname}`",
+        "",
+        f"**Codebase:** {target_name} {target_version} · **File under test:** `{cand.file}` · "
+        "**Type:** write tests",
+        "",
+        "## Background",
+        "",
+        f"The tests that covered the {kind} `{cand.qualname}` have been deleted from "
+        + ", ".join(f"`{f}`" for f in test_files) + f" ({removed} test case(s)). "
+        "Write new tests for it. Put them in those files or in a new file under the tests folder.",
+        "",
+        "## Signature",
+        "",
+        "```python",
+        cand.signature.strip("\n"),
+        "```",
+        "",
+    ]
+    if keep_docstring and cand.docstring:
+        lines += ["## Documented behaviour", "", *("> " + l if l else ">" for l in cand.docstring.splitlines()), ""]
+    lines += [
+        "## How this is graded",
+        "",
+        "- Your tests, and the rest of the suite, must pass on the current code.",
+        f"- They are then run against {mutants} hidden faulty versions of `{cand.qualname}`, each "
+        "with one small bug. A version counts as caught if at least one test fails.",
+        f"- The remaining suite already catches {starter_kills} of the {mutants}. Your score is the "
+        f"number caught with your tests added; the task is solved at {mutants} of {mutants}.",
+        "- Only add or change test files. Do not change the code under test.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 # --- LLM-written requirements -------------------------------------------------
 
 import ast as _ast

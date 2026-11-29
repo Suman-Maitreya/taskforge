@@ -1,0 +1,11 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -531,7 +531,7 @@
+             doc_ids = None
+ 
+         # Make sure we can actually find a matching document
+-        if doc_ids is None and cond is None:
++        if doc_ids is None or cond is None:
+             raise ValueError("If you don't specify a search query, you must "
+                              "specify a doc_id. Hint: use a table.Document "
+                              "object.")

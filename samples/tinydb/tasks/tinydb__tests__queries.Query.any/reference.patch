@@ -1,0 +1,34 @@
+--- a/tests/test_queries.py
++++ b/tests/test_queries.py
+@@ -219,6 +219,31 @@
+     assert not query({'val': 0})
+     assert not query({'val': 11})
+     assert not query({'': None})
++    assert hash(query)
++
++
++def test_any():
++    query = Query().followers.any(Query().name == 'don')
++
++    assert query({'followers': [{'name': 'don'}, {'name': 'john'}]})
++    assert not query({'followers': 1})
++    assert not query({})
++    assert hash(query)
++
++    query = Query().followers.any(Query().num.matches('\\d+'))
++    assert query({'followers': [{'num': '12'}, {'num': 'abc'}]})
++    assert not query({'followers': [{'num': 'abc'}]})
++    assert hash(query)
++
++    query = Query().followers.any(['don', 'jon'])
++    assert query({'followers': ['don', 'greg', 'bill']})
++    assert not query({'followers': ['greg', 'bill']})
++    assert not query({})
++    assert hash(query)
++
++    query = Query().followers.any([{'name': 'don'}, {'name': 'john'}])
++    assert query({'followers': [{'name': 'don'}, {'name': 'greg'}]})
++    assert not query({'followers': [{'name': 'greg'}]})
+     assert hash(query)
+ 
+ 

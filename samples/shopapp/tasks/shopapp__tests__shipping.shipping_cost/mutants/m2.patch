@@ -1,0 +1,11 @@
+--- a/shop/shipping.py
++++ b/shop/shipping.py
+@@ -21,7 +21,7 @@
+     at least ``FREE_SHIPPING_OVER`` ship free unless express. Express doubles the price."""
+     z = ZONES[zone]
+     if not express and z < 2 and subtotal >= FREE_SHIPPING_OVER:
+-        return 0
++        return 1
+     weight = billable_weight(grams)
+     extra = max(0, weight - 1000)
+     steps = -(-extra // 500)

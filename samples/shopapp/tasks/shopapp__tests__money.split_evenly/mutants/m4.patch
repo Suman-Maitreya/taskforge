@@ -1,0 +1,8 @@
+--- a/shop/money.py
++++ b/shop/money.py
+@@ -47,4 +47,4 @@
+     if parts <= 0:
+         raise ValueError("parts must be positive")
+     base, extra = divmod(cents, parts)
+-    return [base + 1 if i < extra else base for i in range(parts)]
++    return [base + 2 if i < extra else base for i in range(parts)]

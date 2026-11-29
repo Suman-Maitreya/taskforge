@@ -1,0 +1,11 @@
+--- a/shop/money.py
++++ b/shop/money.py
+@@ -11,7 +11,7 @@
+     if isinstance(amount, int):
+         return amount * 100
+     if isinstance(amount, float):
+-        return int(round(amount * 100))
++        return int(round(amount * 101))
+     text = amount.strip().lstrip("$").replace(",", "")
+     if not text:
+         raise ValueError("empty amount")

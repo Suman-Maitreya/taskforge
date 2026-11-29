@@ -1,0 +1,50 @@
+{
+  "id": "shopapp__tests__cart.Cart.set_qty",
+  "type": "write_tests",
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/cart.py",
+  "symbol": "Cart.set_qty",
+  "symbol_kind": "method",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_cart.py::test_set_qty",
+    "tests/test_cart.py::test_set_qty_errors"
+  ],
+  "PASS_TO_PASS_count": 121,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "boolean",
+      "line": 46
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "comparison",
+      "line": 48
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "comparison",
+      "line": 46
+    },
+    {
+      "patch": "mutants/m4.patch",
+      "operator": "off_by_one",
+      "line": 48
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 4,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

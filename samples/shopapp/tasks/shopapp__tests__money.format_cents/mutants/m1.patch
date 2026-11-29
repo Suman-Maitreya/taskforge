@@ -1,0 +1,11 @@
+--- a/shop/money.py
++++ b/shop/money.py
+@@ -31,7 +31,7 @@
+     """Render cents as ``"$1,299.99"``; negative amounts as ``"-$5.00"``."""
+     sign = "-" if cents < 0 else ""
+     cents = abs(cents)
+-    dollars, rest = divmod(cents, 100)
++    dollars, rest = divmod(cents, 101)
+     return f"{sign}${dollars:,}.{rest:02d}"
+ 
+ 

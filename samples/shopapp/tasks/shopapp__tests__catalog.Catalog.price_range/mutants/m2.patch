@@ -1,0 +1,9 @@
+--- a/shop/catalog.py
++++ b/shop/catalog.py
+@@ -61,5 +61,5 @@
+         """Products priced from ``low`` to ``high`` cents inclusive, cheapest first."""
+         if low > high:
+             raise ValueError("low must not exceed high")
+-        hits = [p for p in self._products.values() if low <= p.price <= high]
++        hits = [p for p in self._products.values() if low <= p.price < high]
+         return sorted(hits, key=lambda p: (p.price, p.sku))

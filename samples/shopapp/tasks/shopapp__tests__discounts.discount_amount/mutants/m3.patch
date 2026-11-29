@@ -1,0 +1,11 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -67,7 +67,7 @@
+     """Cents taken off the cart's subtotal by this code (never more than the
+     eligible subtotal). Free shipping codes take nothing off the subtotal."""
+     base = eligible_subtotal(code, cart)
+-    if code.kind == "percent":
++    if code.kind != "percent":
+         amount = percent_of(base, code.value)
+     elif code.kind == "fixed":
+         amount = int(code.value)

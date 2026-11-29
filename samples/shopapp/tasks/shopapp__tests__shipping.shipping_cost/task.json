@@ -1,0 +1,61 @@
+{
+  "id": "shopapp__tests__shipping.shipping_cost",
+  "type": "write_tests",
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/shipping.py",
+  "symbol": "shipping_cost",
+  "symbol_kind": "function",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_orders.py::test_place_counts_code_uses",
+    "tests/test_orders.py::test_place_out_of_stock_reserves_nothing",
+    "tests/test_orders.py::test_place_reserves_stock_and_numbers_orders",
+    "tests/test_orders.py::test_price_does_not_touch_stock",
+    "tests/test_orders.py::test_price_express",
+    "tests/test_orders.py::test_price_free_shipping_uses_discounted_subtotal",
+    "tests/test_orders.py::test_price_simple",
+    "tests/test_orders.py::test_price_with_percent_code",
+    "tests/test_shipping.py::test_base_price_covers_first_kilo",
+    "tests/test_shipping.py::test_express_doubles_and_is_never_free",
+    "tests/test_shipping.py::test_free_shipping_threshold",
+    "tests/test_shipping.py::test_surcharge_per_started_500g",
+    "tests/test_shipping.py::test_unknown_zone"
+  ],
+  "PASS_TO_PASS_count": 110,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "comparison",
+      "line": 23
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "off_by_one",
+      "line": 24
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "negation",
+      "line": 23
+    },
+    {
+      "patch": "mutants/m4.patch",
+      "operator": "comparison",
+      "line": 23
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 4,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

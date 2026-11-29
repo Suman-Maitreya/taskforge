@@ -91,3 +91,17 @@ def test_selector_matching():
     assert matches("tests/test_a.py::test_x[json]", sels)
     assert matches("tests/test_a.py::TestK::test_y", sels)
     assert not matches("tests/test_a.py::test_xy", sels)
+
+
+def test_multi_file_patch_with_removed_dash_lines():
+    a = "x = 1\n-- not a header\ny = 2\n"
+    b = "one\ntwo\n"
+    a2 = "x = 1\ny = 2\n"
+    b2 = "one\n2\n"
+    patch = make_patch("a.py", a, a2) + make_patch("b.py", b, b2)
+    assert apply_patch({"a.py": a, "b.py": b}, patch) == {"a.py": a2, "b.py": b2}
+
+
+def test_patch_creates_new_file():
+    patch = "--- /dev/null\n+++ b/new.py\n@@ -0,0 +1,2 @@\n+a\n+b\n"
+    assert apply_patch({}, patch) == {"new.py": "a\nb\n"}

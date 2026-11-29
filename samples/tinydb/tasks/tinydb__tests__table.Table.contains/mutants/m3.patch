@@ -1,0 +1,11 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -359,7 +359,7 @@
+         """
+         if doc_id is not None:
+             # Documents specified by ID
+-            return self.get(doc_id=doc_id) is not None
++            return self.get(doc_id=doc_id) is None
+ 
+         elif cond is not None:
+             # Document specified by condition

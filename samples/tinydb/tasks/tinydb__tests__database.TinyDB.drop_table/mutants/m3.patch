@@ -1,0 +1,11 @@
+--- a/tinydb/database.py
++++ b/tinydb/database.py
+@@ -182,7 +182,7 @@
+ 
+         # If the table is currently opened, we need to forget the table class
+         # instance
+-        if name in self._tables:
++        if name not in self._tables:
+             del self._tables[name]
+ 
+         data = self.storage.read()

@@ -1,0 +1,9 @@
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -96,5 +96,5 @@
+         for text in order.codes:
+             self.codebook.lookup(text).uses += 1
+         order.number = self._next_number
+-        self._next_number += 1
++        self._next_number += 2
+         return order

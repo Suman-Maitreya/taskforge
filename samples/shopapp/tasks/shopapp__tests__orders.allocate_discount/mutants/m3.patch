@@ -1,0 +1,11 @@
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -42,7 +42,7 @@
+     amounts, in whole cents, summing exactly to ``discount``. Leftover cents go to
+     the largest lines first."""
+     total = sum(a for _, a in lines)
+-    if total == 0:
++    if total == 1:
+         return [0] * len(lines)
+     shares = [discount * a // total for _, a in lines]
+     leftover = discount - sum(shares)

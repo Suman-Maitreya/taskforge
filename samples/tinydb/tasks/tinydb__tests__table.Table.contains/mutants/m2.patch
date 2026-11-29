@@ -1,0 +1,11 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -357,7 +357,7 @@
+         :param cond: the condition use
+         :param doc_id: the document ID to look for
+         """
+-        if doc_id is not None:
++        if doc_id is None:
+             # Documents specified by ID
+             return self.get(doc_id=doc_id) is not None
+ 

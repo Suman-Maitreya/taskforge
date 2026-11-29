@@ -1,0 +1,11 @@
+--- a/tinydb/database.py
++++ b/tinydb/database.py
+@@ -188,7 +188,7 @@
+         data = self.storage.read()
+ 
+         # The database is uninitialized, there's nothing to do
+-        if data is None:
++        if data is not None:
+             return
+ 
+         # The table does not exist, there's nothing to do

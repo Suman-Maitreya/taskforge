@@ -1,0 +1,59 @@
+{
+  "id": "shopapp__tests__inventory.Inventory.reserve",
+  "type": "write_tests",
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/inventory.py",
+  "symbol": "Inventory.reserve",
+  "symbol_kind": "method",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_inventory.py::test_commit_removes_stock",
+    "tests/test_inventory.py::test_low_stock",
+    "tests/test_inventory.py::test_release",
+    "tests/test_inventory.py::test_release_more_than_reserved",
+    "tests/test_inventory.py::test_reserve_exactly_all",
+    "tests/test_inventory.py::test_reserve_reduces_available_not_on_hand",
+    "tests/test_inventory.py::test_reserve_rejects_zero",
+    "tests/test_inventory.py::test_reserve_too_many_reserves_nothing",
+    "tests/test_orders.py::test_place_counts_code_uses",
+    "tests/test_orders.py::test_place_out_of_stock_reserves_nothing",
+    "tests/test_orders.py::test_place_reserves_stock_and_numbers_orders"
+  ],
+  "PASS_TO_PASS_count": 112,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "arithmetic",
+      "line": 35
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "off_by_one",
+      "line": 31
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "off_by_one",
+      "line": 35
+    },
+    {
+      "patch": "mutants/m4.patch",
+      "operator": "comparison",
+      "line": 33
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 4,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

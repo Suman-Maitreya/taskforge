@@ -1,0 +1,11 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -98,7 +98,7 @@
+         if isinstance(other, QueryInstance):
+             return self._hash == other._hash
+ 
+-        return False
++        return True
+ 
+     # --- Query modifiers -----------------------------------------------------
+ 

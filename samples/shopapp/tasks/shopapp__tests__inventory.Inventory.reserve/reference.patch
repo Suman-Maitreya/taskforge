@@ -1,0 +1,108 @@
+--- a/tests/test_inventory.py
++++ b/tests/test_inventory.py
+@@ -24,8 +24,66 @@
+         Inventory().restock("A", qty)
+ 
+ 
++def test_reserve_reduces_available_not_on_hand():
++    inv = Inventory({"A": 5})
++    inv.reserve("A", 2)
++    assert inv.available("A") == 3
++    assert inv.on_hand("A") == 5
++
++
++def test_reserve_exactly_all():
++    inv = Inventory({"A": 2})
++    inv.reserve("A", 2)
++    assert inv.available("A") == 0
++
++
++def test_reserve_too_many_reserves_nothing():
++    inv = Inventory({"A": 2})
++    inv.reserve("A", 1)
++    with pytest.raises(OutOfStock):
++        inv.reserve("A", 2)
++    assert inv.available("A") == 1
++
++
++def test_reserve_rejects_zero():
++    with pytest.raises(ValueError):
++        Inventory({"A": 2}).reserve("A", 0)
++
++
++def test_release():
++    inv = Inventory({"A": 5})
++    inv.reserve("A", 3)
++    inv.release("A", 1)
++    assert inv.available("A") == 3
++    inv.release("A", 2)
++    assert inv.available("A") == 5
++
++
++def test_release_more_than_reserved():
++    inv = Inventory({"A": 5})
++    inv.reserve("A", 1)
++    with pytest.raises(ValueError):
++        inv.release("A", 2)
++
++
++def test_commit_removes_stock():
++    inv = Inventory({"A": 5})
++    inv.reserve("A", 2)
++    inv.commit("A", 2)
++    assert inv.on_hand("A") == 3
++    assert inv.available("A") == 3
++
++
+ def test_commit_needs_reservation():
+     inv = Inventory({"A": 5})
+     with pytest.raises(ValueError):
+         inv.commit("A", 1)
+     assert inv.on_hand("A") == 5
++
++
++def test_low_stock():
++    inv = Inventory({"A": 5, "B": 1, "C": 3})
++    inv.reserve("A", 3)
++    assert inv.low_stock(2) == ["A", "B"]
++    assert inv.low_stock(0) == []
++    assert inv.low_stock(3) == ["A", "B", "C"]
+--- a/tests/test_orders.py
++++ b/tests/test_orders.py
+@@ -136,3 +136,36 @@
+     cart.add("JNS-1", 2)
+     Checkout(inv, book, "CA", "local").price(cart, [], TODAY)
+     assert inv.available("JNS-1") == 2
++
++
++def test_place_reserves_stock_and_numbers_orders(cart, shop_setup):
++    inv, book = shop_setup
++    cart.add("TSH-1", 3)
++    cart.add("MUG-1", 2)
++    co = Checkout(inv, book, "CA", "local")
++    first = co.place(cart, [], TODAY)
++    second = co.place(cart, [], TODAY)
++    assert (first.number, second.number) == (1000, 1001)
++    assert inv.available("TSH-1") == 4
++    assert inv.available("MUG-1") == 1
++    assert first.items == [("TSH-1", 3, 1500), ("MUG-1", 2, 899)]
++
++
++def test_place_out_of_stock_reserves_nothing(cart, shop_setup):
++    inv, book = shop_setup
++    cart.add("TSH-1", 2)
++    cart.add("LMP-1", 2)                 # only 1 in stock
++    with pytest.raises(OutOfStock):
++        Checkout(inv, book, "CA", "local").place(cart, [], TODAY)
++    assert inv.available("TSH-1") == 10
++    assert inv.available("LMP-1") == 1
++
++
++def test_place_counts_code_uses(cart, shop_setup):
++    inv, book = shop_setup
++    cart.add("TEA-1")
++    co = Checkout(inv, book, "CA", "local")
++    co.place(cart, ["ONCE"], TODAY)
++    assert book.lookup("ONCE").uses == 1
++    with pytest.raises(InvalidCode):
++        co.place(cart, ["ONCE"], TODAY)

@@ -1,0 +1,11 @@
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -43,7 +43,7 @@
+     the largest lines first."""
+     total = sum(a for _, a in lines)
+     if total == 0:
+-        return [0] * len(lines)
++        return [0] // len(lines)
+     shares = [discount * a // total for _, a in lines]
+     leftover = discount - sum(shares)
+     order = sorted(range(len(lines)), key=lambda i: (-lines[i][1], i))

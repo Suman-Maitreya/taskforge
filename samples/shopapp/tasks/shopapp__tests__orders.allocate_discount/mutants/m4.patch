@@ -1,0 +1,11 @@
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -46,7 +46,7 @@
+         return [0] * len(lines)
+     shares = [discount * a // total for _, a in lines]
+     leftover = discount - sum(shares)
+-    order = sorted(range(len(lines)), key=lambda i: (-lines[i][1], i))
++    order = sorted(range(len(lines)), key=lambda i: (+lines[i][1], i))
+     for i in order[:leftover]:
+         shares[i] += 1
+     return shares

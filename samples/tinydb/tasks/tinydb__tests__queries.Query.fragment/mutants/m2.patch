@@ -1,0 +1,11 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -475,7 +475,7 @@
+         def test(value):
+             for key in document:
+                 if key not in value or value[key] != document[key]:
+-                    return False
++                    return True
+ 
+             return True
+ 
