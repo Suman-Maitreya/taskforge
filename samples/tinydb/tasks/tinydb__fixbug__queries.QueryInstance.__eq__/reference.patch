@@ -1,0 +1,11 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -96,7 +96,7 @@
+ 
+     def __eq__(self, other: object):
+         if isinstance(other, QueryInstance):
+-            return self._hash != other._hash
++            return self._hash == other._hash
+ 
+         return False
+ 

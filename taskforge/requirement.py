@@ -63,6 +63,42 @@ def template_requirement(cand: Candidate, target_name: str, target_version: str,
     return "\n".join(lines)
 
 
+def bug_difficulty(cand: Candidate) -> str:
+    """Finding a one-token slip gets harder the more code there is to read."""
+    if cand.body_lines <= 6:
+        return "easy"
+    if cand.body_lines <= 15:
+        return "medium"
+    return "hard"
+
+
+def bug_report(cand: Candidate, target_name: str, target_version: str,
+               fail_to_pass: list[str], pass_to_pass_count: int, level: str) -> str:
+    """A bug ticket: symptoms and failing tests, never the faulty line."""
+    kind = "method" if cand.kind == "method" else "function"
+    lines = [
+        f"# Fix a bug in `{cand.qualname}`",
+        "",
+        f"**Codebase:** {target_name} {target_version} · **File:** `{cand.file}` · "
+        f"**Type:** fix bug · **Difficulty:** {level}",
+        "",
+        "## Bug report",
+        "",
+        f"After a recent change, the {kind} `{cand.qualname}` in `{cand.file}` no longer behaves "
+        f"as documented. {len(fail_to_pass)} test(s) that exercise it now fail. The regression is "
+        f"a small change somewhere inside `{cand.qualname}`; the rest of the codebase is correct.",
+        "",
+        "## Failing tests",
+        "",
+    ]
+    lines += [f"- `{t}` ({_humanise(t)})" for t in fail_to_pass]
+    lines += ["", "## Acceptance criteria", "",
+              "- All the failing tests above pass.",
+              f"- All other {pass_to_pass_count} tests in the suite keep passing.",
+              f"- Only `{cand.file}` is changed; the tests are not edited.", ""]
+    return "\n".join(lines)
+
+
 # --- LLM-written requirements -------------------------------------------------
 
 import ast as _ast

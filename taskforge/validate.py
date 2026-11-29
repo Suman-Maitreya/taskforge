@@ -52,21 +52,23 @@ class Verdict:
 
 
 def validate(target: Target, base: Baseline, cand: Candidate, original: str, starter: str,
-             starter_patch: str, reference_patch: str, repeats: int = 3) -> Verdict:
+             starter_patch: str, reference_patch: str, repeats: int = 3,
+             what: str = "removal") -> Verdict:
     rel = cand.file
-    # 1. Starting state = pristine repo + starter patch. Run it twice: removal must fail every time.
+    # 1. Starting state = pristine repo + starter patch (stub or injected bug).
+    #    Run it twice: it must fail the same tests every time.
     starter_files = apply_patch({rel: original}, starter_patch)
     if starter_files[rel] != starter:
-        return Verdict(False, "starter patch does not reproduce the stub")
+        return Verdict(False, f"starter patch does not reproduce the {what}")
     with workspace(target.root, starter_files) as ws:
         starter_runs = [run_tests(ws, [target.tests]) for _ in range(2)]
     failed_every = set.intersection(*(r.failed() for r in starter_runs)) & base.stable_pass
     failed_any = set.union(*(r.failed() for r in starter_runs)) & base.stable_pass
     f2p = sorted(failed_every)
     if failed_any != failed_every:
-        return Verdict(False, "removal fails tests inconsistently", fail_to_pass=f2p, starter_runs=2)
+        return Verdict(False, f"{what} fails tests inconsistently", fail_to_pass=f2p, starter_runs=2)
     if not f2p:
-        return Verdict(False, "no test notices the removal", starter_runs=2)
+        return Verdict(False, f"no test notices the {what}", starter_runs=2)
     collateral = sorted(t for t in f2p if not matches(t, cand.tests))
     if collateral:
         return Verdict(False, "breaks tests beyond the feature (core code)", fail_to_pass=f2p,

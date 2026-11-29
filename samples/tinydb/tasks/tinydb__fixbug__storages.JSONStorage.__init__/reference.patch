@@ -1,0 +1,11 @@
+--- a/tinydb/storages.py
++++ b/tinydb/storages.py
+@@ -109,7 +109,7 @@
+ 
+         # Create the file if it doesn't exist and creating is allowed by the
+         # access mode
+-        if any([character not in self._mode for character in ('+', 'w', 'a')]):  # any of the writing modes
++        if any([character in self._mode for character in ('+', 'w', 'a')]):  # any of the writing modes
+             touch(path, create_dirs=create_dirs)
+ 
+         # Open the file for reading/writing

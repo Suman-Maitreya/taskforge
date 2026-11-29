@@ -1,0 +1,11 @@
+--- a/tinydb/database.py
++++ b/tinydb/database.py
+@@ -192,7 +192,7 @@
+             return
+ 
+         # The table does not exist, there's nothing to do
+-        if name not in data:
++        if name in data:
+             return
+ 
+         # Remove the table from the data dict

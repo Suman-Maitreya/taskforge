@@ -1,0 +1,11 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -339,7 +339,7 @@
+         :param flags: regex flags to pass to ``re.match``
+         """
+         def test(value):
+-            if isinstance(value, str):
++            if not isinstance(value, str):
+                 return False
+ 
+             return re.match(regex, value, flags) is not None

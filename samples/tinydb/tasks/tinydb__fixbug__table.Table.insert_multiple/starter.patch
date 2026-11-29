@@ -1,0 +1,11 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -196,7 +196,7 @@
+ 
+                 if isinstance(document, self.document_class):
+                     # Check if document does not override an existing document
+-                    if document.doc_id in table:
++                    if document.doc_id not in table:
+                         raise ValueError(
+                             f'Document with ID {str(document.doc_id)} '
+                             f'already exists'

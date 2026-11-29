@@ -14,15 +14,20 @@ def task_id(target: Target, cand: Candidate, keep_docstring: bool) -> str:
     return f"{target.name}__{cand.id_slug}{suffix}".replace("/", "_")
 
 
+def bug_task_id(target: Target, cand: Candidate) -> str:
+    return f"{target.name}__fixbug__{cand.id_slug}".replace("/", "_")
+
+
 def write_task(out_dir: Path, tid: str, target: Target, cand: Candidate, verdict: Verdict,
                requirement: str, starter_patch: str, reference_patch: str,
                level: str, keep_docstring: bool, seed: int,
-               requirement_info: dict | None = None) -> Path:
+               requirement_info: dict | None = None, task_type: str = "implement_feature",
+               extra: dict | None = None) -> Path:
     d = out_dir / "tasks" / tid
     d.mkdir(parents=True, exist_ok=True)
     task = {
         "id": tid,
-        "type": "implement_feature",
+        "type": task_type,
         "difficulty": level,
         "docstring_given": bool(keep_docstring and cand.docstring),
         "target": {"name": target.name, "version": target.version,
@@ -47,6 +52,8 @@ def write_task(out_dir: Path, tid: str, target: Target, cand: Candidate, verdict
         },
         "seed": seed,
     }
+    if extra:
+        task.update(extra)
     (d / "task.json").write_text(json.dumps(task, indent=2) + "\n", encoding="utf-8")
     (d / "requirement.md").write_text(requirement, encoding="utf-8")
     (d / "starter.patch").write_text(starter_patch, encoding="utf-8")

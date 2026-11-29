@@ -2,10 +2,15 @@
 
 A coding task factory for the Innodata AI Hackathon, Track 1 (Coding Task Factory).
 
-TaskForge takes a real, well-tested codebase, cuts a working feature out of it, and turns
-the gap into a coding task. The removed code is the reference solution. The project's own
-tests that break without it become the task's tests. Every task is validated by actually
-running those tests before it is kept.
+TaskForge takes a real, well-tested codebase and makes two kinds of coding task from it:
+
+- **Implement a feature:** a working function is cut out and must be written again.
+- **Fix a bug:** a small, realistic bug (like `<` written as `<=`) is injected into a working
+  function and must be found and fixed.
+
+In both, the original code is the reference solution, and the project's own tests that break
+become the task's tests. Every task is validated by actually running those tests before it
+is kept.
 
 ## How it works
 
@@ -16,12 +21,17 @@ running those tests before it is kept.
 3. **Measure a baseline.** Run the full suite 3 times. Only tests that pass all 3 times are used.
 4. **Remove.** Replace the body with `raise NotImplementedError`, keeping the signature (and,
    by default, the docstring). This is the task's starting state, stored as `starter.patch`.
+   For a fix-bug task, one token in the body is changed instead: a comparison, `and`/`or`,
+   `+`/`-`, `True`/`False`, `is`/`is not`, `in`/`not in`, a dropped `not`, or a constant
+   off by one. The mutant is picked by the seed, and up to 2 are tried per function.
 5. **Validate.** A task is kept only if:
-   - removing the feature fails the same tests on 2 of 2 runs (these become `FAIL_TO_PASS`),
+   - the starting state fails the same tests on 2 of 2 runs (these become `FAIL_TO_PASS`),
    - no test outside the feature's linked tests breaks (otherwise it is "core code"),
    - `reference.patch` restores the original file exactly, and
    - the restored code passes all `FAIL_TO_PASS` and `PASS_TO_PASS` tests 3 of 3 times.
-6. **Write the requirement.** By default from a template (signature, docstring, tests). With
+6. **Write the requirement.** A fix-bug task gets a bug report: the function, the failing
+   tests and the acceptance criteria, never the faulty line. For implement-feature tasks,
+   the requirement comes by default from a template (signature, docstring, tests). With
    `--requirements gemini`, Gemini writes a ticket from the signature, docstring, removed code
    and the failing tests. A leak check rejects any ticket that has a code block, copies a line
    of the removed code, or shares over 15% of its 6-token sequences; rejected tickets fall
@@ -53,11 +63,15 @@ Without a key, everything works and requirements come from the built-in template
 ## Usage
 
 ```bash
-# Generate and validate tasks from the bundled TinyDB 4.8.2 target (about 3 minutes)
+# Generate and validate tasks from the bundled TinyDB 4.8.2 target (about 5 minutes)
 python -m taskforge build --target targets/tinydb --out out/tinydb --seed 7
 
 # Requirements written by Gemini instead of the template (needs a key, see below)
 python -m taskforge build --requirements gemini --out out/tinydb-gemini
+
+# Only one task type
+python -m taskforge build --types implement
+python -m taskforge build --types bugfix
 
 # Harder variant: docstrings removed too
 python -m taskforge build --out out/tinydb-nodoc --hide-docstrings
@@ -74,18 +88,23 @@ python -m pytest
 
 - 204 stable tests in the target suite, 0 flaky, 0 failing in the environment.
 - 50 candidate features found, 64 functions skipped (too small, untested or abstract).
-- **42 tasks accepted**, 8 dropped as core code (removing them breaks unrelated tests).
-- 21 easy, 19 medium, 2 hard, across 6 source files; 1 to 92 failing tests per task.
+- **81 tasks accepted** in about 7 minutes:
+  - **42 implement-feature** tasks; 8 dropped as core code (removing them breaks unrelated
+    tests). 21 easy, 19 medium, 2 hard; 1 to 92 failing tests per task.
+  - **39 fix-bug** tasks; 9 functions have no token worth mutating and 2 bugs broke
+    unrelated tests. Bugs: 9 comparison, 8 `is`/`is not`, 5 `True`/`False`,
+    5 `in`/`not in`, 4 `and`/`or`, 3 off-by-one, 3 dropped `not`, 2 arithmetic.
+    25 easy, 10 medium, 4 hard.
 - **Repeatable:** runs on two different machines (Linux cloud on Python 3.13, and a Windows
-  laptop) produced byte-identical output, checked on 28 Nov 2026. The current sample digest
-  with template requirements is `f8efc0041a8b687b...`.
+  laptop) produced byte-identical output, checked on 28 Nov 2026 for implement-feature tasks.
+  The current sample digest (both types, template requirements) is `ad73a7f6fa8f5fdd...`.
 
 Sample output from that run is in [`samples/tinydb`](samples/tinydb).
 
 ## Layout
 
 ```
-taskforge/        the factory (target, testmap, candidates, remove, patching, validate,
+taskforge/        the factory (target, testmap, candidates, remove, mutate, patching, validate,
                   requirement, package, manifest, pipeline, verify, cli)
 targets/tinydb/   pinned copy of TinyDB 4.8.2 (MIT) with its tests and TARGET.json
 samples/          example output, checked in
@@ -94,7 +113,7 @@ tests/            TaskForge's own unit tests
 
 ## Roadmap
 
-- More task types: fix an injected bug, write missing tests.
+- Write-missing-tests task type, graded by how many injected bugs the new tests catch.
 - Multi-function features and a second target (a small shop app with discount codes).
 - HTML evidence report, Docker image.
 

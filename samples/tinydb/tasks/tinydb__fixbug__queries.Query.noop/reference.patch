@@ -1,0 +1,11 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -493,7 +493,7 @@
+         """
+ 
+         return QueryInstance(
+-            lambda value: False,
++            lambda value: True,
+             ()
+         )
+ 

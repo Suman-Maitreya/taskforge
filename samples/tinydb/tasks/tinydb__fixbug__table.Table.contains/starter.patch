@@ -1,0 +1,11 @@
+--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -363,7 +363,7 @@
+ 
+         elif cond is not None:
+             # Document specified by condition
+-            return self.get(cond) is not None
++            return self.get(cond) is None
+ 
+         raise RuntimeError('You have to pass either cond or doc_id')
+ 
