@@ -1,0 +1,27 @@
+--- a/shop/money.py
++++ b/shop/money.py
+@@ -8,23 +8,7 @@
+     Strings may carry a leading currency symbol and thousands separators,
+     e.g. ``"$1,299.99"``. More than two decimal places is an error.
+     """
+-    if isinstance(amount, int):
+-        return amount * 100
+-    if isinstance(amount, float):
+-        return int(round(amount * 100))
+-    text = amount.strip().lstrip("$").replace(",", "")
+-    if not text:
+-        raise ValueError("empty amount")
+-    negative = text.startswith("-")
+-    if negative:
+-        text = text[1:]
+-    whole, _, frac = text.partition(".")
+-    if len(frac) > 2:
+-        raise ValueError(f"too many decimal places in {amount!r}")
+-    if not whole.isdigit() or (frac and not frac.isdigit()):
+-        raise ValueError(f"not an amount: {amount!r}")
+-    cents = int(whole) * 100 + int(frac.ljust(2, "0") or 0)
+-    return -cents if negative else cents
++    raise NotImplementedError("TODO: implement to_cents")
+ 
+ 
+ def format_cents(cents: int) -> str:

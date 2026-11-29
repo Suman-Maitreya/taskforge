@@ -1,0 +1,13 @@
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -32,7 +32,9 @@
+ 
+     def advance(self, new_status: str) -> None:
+         """Move to ``new_status`` if the transition is allowed, else raise ``ValueError``."""
+-        raise NotImplementedError("TODO: implement Order.advance")
++        if new_status not in TRANSITIONS[self.status]:
++            raise ValueError(f"cannot go from {self.status} to {new_status}")
++        self.status = new_status
+ 
+ 
+ def allocate_discount(discount: int, lines: list[tuple[str, int]]) -> list[int]:

@@ -1,0 +1,11 @@
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -69,7 +69,7 @@
+         codes = [self.codebook.validate(t, cart, today) for t in code_texts]
+         chosen, discount = best_combination(codes, cart)
+         subtotal = cart.subtotal()
+-        free_ship = any(c.kind != "free_shipping" for c in chosen)
++        free_ship = any(c.kind == "free_shipping" for c in chosen)
+         ship = 0 if free_ship else shipping_cost(cart.weight(), self.zone,
+                                                  subtotal - discount, express)
+         lines = [(l.product.category, l.total) for l in cart.lines()]

@@ -1,0 +1,18 @@
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -41,14 +41,7 @@
+ 
+     def set_qty(self, sku: str, qty: int) -> None:
+         """Set a line's quantity; 0 removes the line."""
+-        if sku not in self._lines:
+-            raise KeyError(sku)
+-        if qty < 0 or qty > MAX_QTY_PER_LINE:
+-            raise ValueError("quantity out of range")
+-        if qty == 0:
+-            del self._lines[sku]
+-        else:
+-            self._lines[sku].qty = qty
++        raise NotImplementedError("TODO: implement Cart.set_qty")
+ 
+     def remove(self, sku: str) -> None:
+         self._lines.pop(sku, None)

@@ -1,0 +1,15 @@
+--- a/shop/inventory.py
++++ b/shop/inventory.py
+@@ -28,7 +28,11 @@
+     def reserve(self, sku: str, qty: int) -> None:
+         """Hold ``qty`` units for a pending order. Raises ``OutOfStock`` if fewer
+         than ``qty`` are available; nothing is reserved in that case."""
+-        raise NotImplementedError("TODO: implement Inventory.reserve")
++        if qty <= 0:
++            raise ValueError("quantity must be positive")
++        if self.available(sku) < qty:
++            raise OutOfStock(f"only {self.available(sku)} of {sku} available")
++        self._reserved[sku] = self._reserved.get(sku, 0) + qty
+ 
+     def release(self, sku: str, qty: int) -> None:
+         """Give back ``qty`` reserved units (e.g. a cancelled order)."""

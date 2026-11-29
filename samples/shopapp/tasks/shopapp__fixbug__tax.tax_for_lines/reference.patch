@@ -1,0 +1,9 @@
+--- a/shop/tax.py
++++ b/shop/tax.py
+@@ -20,5 +20,5 @@
+     """Tax in cents on ``(category, amount)`` lines. Exempt categories are skipped;
+     tax is computed on the taxable total, rounded once."""
+     rate = rate_for(region)
+-    taxable = sum(amount for category, amount in lines if is_exempt(region, category))
++    taxable = sum(amount for category, amount in lines if not is_exempt(region, category))
+     return percent_of(taxable, rate)

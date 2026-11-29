@@ -1,0 +1,20 @@
+--- a/shop/shipping.py
++++ b/shop/shipping.py
+@@ -19,16 +19,7 @@
+     """Shipping in cents. Base price per zone covers the first kilo; each started
+     500 g beyond that adds a surcharge. Local and domestic orders with a subtotal of
+     at least ``FREE_SHIPPING_OVER`` ship free unless express. Express doubles the price."""
+-    z = ZONES[zone]
+-    if not express and z < 2 and subtotal >= FREE_SHIPPING_OVER:
+-        return 0
+-    weight = billable_weight(grams)
+-    extra = max(0, weight - 1000)
+-    steps = -(-extra // 500)
+-    cost = BASE[z] + steps * PER_500G[z]
+-    if express:
+-        cost *= EXPRESS_MULTIPLIER
+-    return cost
++    raise NotImplementedError("TODO: implement shipping_cost")
+ 
+ 
+ def delivery_days(zone: str, express: bool = False) -> tuple[int, int]:

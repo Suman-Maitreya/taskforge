@@ -1,0 +1,43 @@
+{
+  "id": "shopapp__orders.Checkout.__init__",
+  "type": "implement_feature",
+  "difficulty": "medium",
+  "docstring_given": false,
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/orders.py",
+  "symbol": "Checkout.__init__",
+  "symbol_kind": "method",
+  "lines_removed": 5,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "tests/test_orders.py::test_place_counts_code_uses",
+    "tests/test_orders.py::test_place_out_of_stock_reserves_nothing",
+    "tests/test_orders.py::test_place_reserves_stock_and_numbers_orders",
+    "tests/test_orders.py::test_price_does_not_touch_stock",
+    "tests/test_orders.py::test_price_empty_cart",
+    "tests/test_orders.py::test_price_express",
+    "tests/test_orders.py::test_price_free_shipping_code",
+    "tests/test_orders.py::test_price_free_shipping_uses_discounted_subtotal",
+    "tests/test_orders.py::test_price_invalid_code",
+    "tests/test_orders.py::test_price_simple",
+    "tests/test_orders.py::test_price_stacks_stackable_codes",
+    "tests/test_orders.py::test_price_with_percent_code"
+  ],
+  "PASS_TO_PASS_count": 111,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 12,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

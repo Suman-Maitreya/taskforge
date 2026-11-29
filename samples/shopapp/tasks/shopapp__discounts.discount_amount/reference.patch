@@ -1,0 +1,22 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -66,7 +66,18 @@
+ def discount_amount(code: DiscountCode, cart: Cart) -> int:
+     """Cents taken off the cart's subtotal by this code (never more than the
+     eligible subtotal). Free shipping codes take nothing off the subtotal."""
+-    raise NotImplementedError("TODO: implement discount_amount")
++    base = eligible_subtotal(code, cart)
++    if code.kind == "percent":
++        amount = percent_of(base, code.value)
++    elif code.kind == "fixed":
++        amount = int(code.value)
++    elif code.kind == "bogo":
++        amount = bogo_discount(code, cart)
++    elif code.kind == "free_shipping":
++        amount = 0
++    else:
++        raise ValueError(f"unknown discount kind {code.kind}")
++    return min(amount, base)
+ 
+ 
+ @dataclass

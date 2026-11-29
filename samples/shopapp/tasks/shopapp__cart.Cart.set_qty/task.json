@@ -1,0 +1,33 @@
+{
+  "id": "shopapp__cart.Cart.set_qty",
+  "type": "implement_feature",
+  "difficulty": "easy",
+  "docstring_given": true,
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/cart.py",
+  "symbol": "Cart.set_qty",
+  "symbol_kind": "method",
+  "lines_removed": 8,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "tests/test_cart.py::test_set_qty",
+    "tests/test_cart.py::test_set_qty_errors"
+  ],
+  "PASS_TO_PASS_count": 121,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 2,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

@@ -1,0 +1,33 @@
+{
+  "id": "shopapp__money.split_evenly",
+  "type": "implement_feature",
+  "difficulty": "easy",
+  "docstring_given": true,
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/money.py",
+  "symbol": "split_evenly",
+  "symbol_kind": "function",
+  "lines_removed": 4,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "tests/test_money.py::test_split_evenly",
+    "tests/test_money.py::test_split_evenly_rejects_zero_parts"
+  ],
+  "PASS_TO_PASS_count": 121,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 2,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

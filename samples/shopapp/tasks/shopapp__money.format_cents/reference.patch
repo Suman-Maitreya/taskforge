@@ -1,0 +1,14 @@
+--- a/shop/money.py
++++ b/shop/money.py
+@@ -29,7 +29,10 @@
+ 
+ def format_cents(cents: int) -> str:
+     """Render cents as ``"$1,299.99"``; negative amounts as ``"-$5.00"``."""
+-    raise NotImplementedError("TODO: implement format_cents")
++    sign = "-" if cents < 0 else ""
++    cents = abs(cents)
++    dollars, rest = divmod(cents, 100)
++    return f"{sign}${dollars:,}.{rest:02d}"
+ 
+ 
+ def percent_of(cents: int, percent: float) -> int:

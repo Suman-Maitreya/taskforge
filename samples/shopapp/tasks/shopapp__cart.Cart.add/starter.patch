@@ -1,0 +1,22 @@
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -26,18 +26,7 @@
+     def add(self, sku: str, qty: int = 1) -> Line:
+         """Add ``qty`` of a product, merging with an existing line. A line may hold
+         at most ``MAX_QTY_PER_LINE`` units."""
+-        if qty <= 0:
+-            raise ValueError("quantity must be positive")
+-        product = self.catalog.get(sku)
+-        line = self._lines.get(sku)
+-        new_qty = qty + (line.qty if line else 0)
+-        if new_qty > MAX_QTY_PER_LINE:
+-            raise ValueError(f"at most {MAX_QTY_PER_LINE} per line")
+-        if line:
+-            line.qty = new_qty
+-        else:
+-            line = self._lines[sku] = Line(product, qty)
+-        return line
++        raise NotImplementedError("TODO: implement Cart.add")
+ 
+     def set_qty(self, sku: str, qty: int) -> None:
+         """Set a line's quantity; 0 removes the line."""

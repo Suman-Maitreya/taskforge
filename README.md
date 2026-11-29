@@ -2,7 +2,7 @@
 
 A coding task factory for the Innodata AI Hackathon, Track 1 (Coding Task Factory).
 
-TaskForge takes a real, well-tested codebase and makes two kinds of coding task from it:
+TaskForge takes a well-tested codebase and makes two kinds of coding task from it:
 
 - **Implement a feature:** a working function is cut out and must be written again.
 - **Fix a bug:** a small, realistic bug (like `<` written as `<=`) is injected into a working
@@ -64,10 +64,13 @@ Without a key, everything works and requirements come from the built-in template
 
 ```bash
 # Generate and validate tasks from the bundled TinyDB 4.8.2 target (about 5 minutes)
-python -m taskforge build --target targets/tinydb --out out/tinydb --seed 7
+python -m taskforge build --target targets/tinydb --seed 7
 
 # Requirements written by Gemini instead of the template (needs a key, see below)
 python -m taskforge build --requirements gemini --out out/tinydb-gemini
+
+# The second target: a shop app with discount codes, tax and shipping (about 2 minutes)
+python -m taskforge build --target targets/shopapp
 
 # Only one task type
 python -m taskforge build --types implement
@@ -99,7 +102,36 @@ python -m pytest
   laptop) produced byte-identical output, checked on 28 Nov 2026 for implement-feature tasks.
   The current sample digest (both types, template requirements) is `ad73a7f6fa8f5fdd...`.
 
-Sample output from that run is in [`samples/tinydb`](samples/tinydb).
+### Second target: shop app (seed 7)
+
+`targets/shopapp` is a small online-shop library (catalog, inventory, cart, discount codes,
+tax, shipping, checkout; 123 tests) that echoes the hackathon's "add discount codes to a
+shopping app" example. It was written for this project, unlike TinyDB, to show the factory
+working on a different domain with **no changes to TaskForge's code**.
+
+- 29 candidate features, 22 functions skipped.
+- **51 tasks accepted** in about 2 minutes: 27 implement-feature, 24 fix-bug. Examples:
+  implement `CodeBook.validate` (is a discount code usable on this cart today?),
+  `best_combination` (stack codes or pick the best single one), `bogo_discount`; fix an
+  inverted category check in `bogo_discount`.
+- 1 injected bug survived every test (`best_combination`, 2 mutants tried): a real gap in
+  the shop app's tests that the factory found and reported instead of shipping a task.
+- Two runs gave the same digest `0442aafadb7a7102...`.
+
+Sample output for both targets is in [`samples/`](samples).
+
+## Adding your own codebase
+
+Any Python project with a pytest suite works. Put it in `targets/<name>/` with a
+`TARGET.json` next to its package:
+
+```json
+{"name": "mylib", "version": "1.2.0", "package": "mylib", "tests": "tests",
+ "exclude": ["mylib/_version.py"]}
+```
+
+Then run `python -m taskforge build --target targets/<name>`. The suite must pass cleanly
+first; TaskForge checks this and stops if it does not.
 
 ## Layout
 
@@ -107,6 +139,7 @@ Sample output from that run is in [`samples/tinydb`](samples/tinydb).
 taskforge/        the factory (target, testmap, candidates, remove, mutate, patching, validate,
                   requirement, package, manifest, pipeline, verify, cli)
 targets/tinydb/   pinned copy of TinyDB 4.8.2 (MIT) with its tests and TARGET.json
+targets/shopapp/  the shop app target with its tests and TARGET.json
 samples/          example output, checked in
 tests/            TaskForge's own unit tests
 ```
@@ -114,7 +147,7 @@ tests/            TaskForge's own unit tests
 ## Roadmap
 
 - Write-missing-tests task type, graded by how many injected bugs the new tests catch.
-- Multi-function features and a second target (a small shop app with discount codes).
+- Multi-function features.
 - HTML evidence report, Docker image.
 
 ## Credits

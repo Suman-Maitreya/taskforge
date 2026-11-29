@@ -1,0 +1,11 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -69,7 +69,7 @@
+     base = eligible_subtotal(code, cart)
+     if code.kind == "percent":
+         amount = percent_of(base, code.value)
+-    elif code.kind != "fixed":
++    elif code.kind == "fixed":
+         amount = int(code.value)
+     elif code.kind == "bogo":
+         amount = bogo_discount(code, cart)

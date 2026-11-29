@@ -1,0 +1,13 @@
+--- a/shop/shipping.py
++++ b/shop/shipping.py
+@@ -10,9 +10,7 @@
+ 
+ def billable_weight(grams: int) -> int:
+     """Weight rounded up to the next 100 g; anything under 100 g counts as 100 g."""
+-    if grams < 0:
+-        raise ValueError("weight cannot be negative")
+-    return max(100, -(-grams // 100) * 100)
++    raise NotImplementedError("TODO: implement billable_weight")
+ 
+ 
+ def shipping_cost(grams: int, zone: str, subtotal: int, express: bool = False) -> int:

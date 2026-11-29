@@ -1,0 +1,15 @@
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -54,11 +54,7 @@
+ 
+ class Checkout:
+     def __init__(self, inventory: Inventory, codebook: CodeBook, region: str, zone: str):
+-        self.inventory = inventory
+-        self.codebook = codebook
+-        self.region = region
+-        self.zone = zone
+-        self._next_number = 1000
++        raise NotImplementedError("TODO: implement Checkout.__init__")
+ 
+     def price(self, cart: Cart, code_texts: list[str], today: date,
+               express: bool = False) -> Order:

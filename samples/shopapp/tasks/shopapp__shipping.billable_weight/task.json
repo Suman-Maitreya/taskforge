@@ -1,0 +1,46 @@
+{
+  "id": "shopapp__shipping.billable_weight",
+  "type": "implement_feature",
+  "difficulty": "easy",
+  "docstring_given": true,
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/shipping.py",
+  "symbol": "billable_weight",
+  "symbol_kind": "function",
+  "lines_removed": 3,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "tests/test_orders.py::test_place_counts_code_uses",
+    "tests/test_orders.py::test_price_express",
+    "tests/test_orders.py::test_price_free_shipping_uses_discounted_subtotal",
+    "tests/test_orders.py::test_price_simple",
+    "tests/test_shipping.py::test_base_price_covers_first_kilo",
+    "tests/test_shipping.py::test_billable_weight[0-100]",
+    "tests/test_shipping.py::test_billable_weight[1-100]",
+    "tests/test_shipping.py::test_billable_weight[100-100]",
+    "tests/test_shipping.py::test_billable_weight[1000-1000]",
+    "tests/test_shipping.py::test_billable_weight[101-200]",
+    "tests/test_shipping.py::test_billable_weight[999-1000]",
+    "tests/test_shipping.py::test_billable_weight_negative",
+    "tests/test_shipping.py::test_express_doubles_and_is_never_free",
+    "tests/test_shipping.py::test_free_shipping_threshold",
+    "tests/test_shipping.py::test_surcharge_per_started_500g"
+  ],
+  "PASS_TO_PASS_count": 108,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 15,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

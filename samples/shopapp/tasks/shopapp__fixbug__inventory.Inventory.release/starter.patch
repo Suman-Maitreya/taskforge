@@ -1,0 +1,11 @@
+--- a/shop/inventory.py
++++ b/shop/inventory.py
+@@ -42,7 +42,7 @@
+         if qty == held:
+             del self._reserved[sku]
+         else:
+-            self._reserved[sku] = held - qty
++            self._reserved[sku] = held + qty
+ 
+     def commit(self, sku: str, qty: int) -> None:
+         """Turn ``qty`` reserved units into a sale: remove them from stock."""

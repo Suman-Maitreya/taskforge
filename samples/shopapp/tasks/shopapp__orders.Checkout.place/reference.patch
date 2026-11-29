@@ -1,0 +1,22 @@
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -83,4 +83,18 @@
+               express: bool = False) -> Order:
+         """Price the cart, reserve stock for every line (all or nothing), count code
+         uses and give the order a number."""
+-        raise NotImplementedError("TODO: implement Checkout.place")
++        order = self.price(cart, code_texts, today, express)
++        done: list[tuple[str, int]] = []
++        try:
++            for sku, qty, _ in order.items:
++                self.inventory.reserve(sku, qty)
++                done.append((sku, qty))
++        except Exception:
++            for sku, qty in done:
++                self.inventory.release(sku, qty)
++            raise
++        for text in order.codes:
++            self.codebook.lookup(text).uses += 1
++        order.number = self._next_number
++        self._next_number += 1
++        return order

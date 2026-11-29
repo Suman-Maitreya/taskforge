@@ -1,0 +1,10 @@
+--- a/shop/tax.py
++++ b/shop/tax.py
+@@ -19,4 +19,6 @@
+ def tax_for_lines(region: str, lines: list[tuple[str, int]]) -> int:
+     """Tax in cents on ``(category, amount)`` lines. Exempt categories are skipped;
+     tax is computed on the taxable total, rounded once."""
+-    raise NotImplementedError("TODO: implement tax_for_lines")
++    rate = rate_for(region)
++    taxable = sum(amount for category, amount in lines if not is_exempt(region, category))
++    return percent_of(taxable, rate)

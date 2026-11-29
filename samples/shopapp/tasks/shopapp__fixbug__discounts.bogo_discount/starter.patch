@@ -1,0 +1,11 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -52,7 +52,7 @@
+         raise ValueError("bogo codes need positive buy and get")
+     prices: list[int] = []
+     for line in cart.lines():
+-        if code.category is None or line.product.category == code.category:
++        if code.category is not None or line.product.category == code.category:
+             prices.extend([line.product.price] * line.qty)
+     prices.sort(reverse=True)
+     group = code.buy + code.get

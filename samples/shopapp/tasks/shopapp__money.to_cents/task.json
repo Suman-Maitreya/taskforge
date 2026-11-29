@@ -1,0 +1,44 @@
+{
+  "id": "shopapp__money.to_cents",
+  "type": "implement_feature",
+  "difficulty": "medium",
+  "docstring_given": true,
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/money.py",
+  "symbol": "to_cents",
+  "symbol_kind": "function",
+  "lines_removed": 17,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "tests/test_money.py::test_to_cents_numbers",
+    "tests/test_money.py::test_to_cents_rejects[$]",
+    "tests/test_money.py::test_to_cents_rejects[1.2.3]",
+    "tests/test_money.py::test_to_cents_rejects[1.234]",
+    "tests/test_money.py::test_to_cents_rejects[]",
+    "tests/test_money.py::test_to_cents_rejects[abc]",
+    "tests/test_money.py::test_to_cents_strings[ 3.10 -310]",
+    "tests/test_money.py::test_to_cents_strings[$1,299.99-129999]",
+    "tests/test_money.py::test_to_cents_strings[-5.25--525]",
+    "tests/test_money.py::test_to_cents_strings[0.07-7]",
+    "tests/test_money.py::test_to_cents_strings[12-1200]",
+    "tests/test_money.py::test_to_cents_strings[12.5-1250]",
+    "tests/test_money.py::test_to_cents_strings[12.50-1250]"
+  ],
+  "PASS_TO_PASS_count": 110,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 13,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

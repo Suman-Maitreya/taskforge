@@ -1,0 +1,19 @@
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -41,7 +41,15 @@
+     """Spread ``discount`` over ``(category, amount)`` lines in proportion to their
+     amounts, in whole cents, summing exactly to ``discount``. Leftover cents go to
+     the largest lines first."""
+-    raise NotImplementedError("TODO: implement allocate_discount")
++    total = sum(a for _, a in lines)
++    if total == 0:
++        return [0] * len(lines)
++    shares = [discount * a // total for _, a in lines]
++    leftover = discount - sum(shares)
++    order = sorted(range(len(lines)), key=lambda i: (-lines[i][1], i))
++    for i in order[:leftover]:
++        shares[i] += 1
++    return shares
+ 
+ 
+ class Checkout:

@@ -1,0 +1,11 @@
+--- a/shop/inventory.py
++++ b/shop/inventory.py
+@@ -22,7 +22,7 @@
+         """Add ``qty`` units and return the new on-hand count."""
+         if qty <= 0:
+             raise ValueError("restock quantity must be positive")
+-        self._stock[sku] = self._stock.get(sku, 1) + qty
++        self._stock[sku] = self._stock.get(sku, 0) + qty
+         return self._stock[sku]
+ 
+     def reserve(self, sku: str, qty: int) -> None:

@@ -1,0 +1,14 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -89,7 +89,10 @@
+ 
+     def lookup(self, text: str) -> DiscountCode:
+         """Find a code, ignoring case and surrounding spaces."""
+-        raise NotImplementedError("TODO: implement CodeBook.lookup")
++        try:
++            return self.codes[text.strip().upper()]
++        except KeyError:
++            raise InvalidCode(f"unknown code {text!r}") from None
+ 
+     def validate(self, text: str, cart: Cart, today: date) -> DiscountCode:
+         """Return the code if it can be used on this cart today, else raise ``InvalidCode``

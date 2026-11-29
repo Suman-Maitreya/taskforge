@@ -1,0 +1,11 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -29,7 +29,7 @@
+ 
+     def is_active(self, today: date) -> bool:
+         """Inside its date window (both ends inclusive) and not used up."""
+-        if self.starts and today < self.starts:
++        if self.starts or today < self.starts:
+             return False
+         if self.expires and today > self.expires:
+             return False

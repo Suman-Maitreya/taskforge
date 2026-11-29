@@ -1,0 +1,11 @@
+--- a/shop/catalog.py
++++ b/shop/catalog.py
+@@ -59,7 +59,4 @@
+ 
+     def price_range(self, low: int, high: int) -> list[Product]:
+         """Products priced from ``low`` to ``high`` cents inclusive, cheapest first."""
+-        if low > high:
+-            raise ValueError("low must not exceed high")
+-        hits = [p for p in self._products.values() if low <= p.price <= high]
+-        return sorted(hits, key=lambda p: (p.price, p.sku))
++        raise NotImplementedError("TODO: implement Catalog.price_range")

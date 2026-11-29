@@ -1,0 +1,797 @@
+{
+  "taskforge_version": "0.1.0",
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "seed": 7,
+  "limit": null,
+  "hide_docstrings": false,
+  "requirements": "template",
+  "baseline": {
+    "stable_tests": 123,
+    "flaky_tests": [],
+    "failing_in_environment": [],
+    "runs": 3
+  },
+  "functions_skipped": [
+    {
+      "file": "shop/cart.py",
+      "qualname": "Line.total",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/cart.py",
+      "qualname": "Cart.__init__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "shop/cart.py",
+      "qualname": "Cart.remove",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/cart.py",
+      "qualname": "Cart.lines",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/cart.py",
+      "qualname": "Cart.item_count",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/cart.py",
+      "qualname": "Cart.subtotal",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/cart.py",
+      "qualname": "Cart.weight",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/cart.py",
+      "qualname": "Cart.is_empty",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/catalog.py",
+      "qualname": "Catalog.__contains__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/catalog.py",
+      "qualname": "Catalog.__len__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/catalog.py",
+      "qualname": "Catalog.in_category",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "shop/catalog.py",
+      "qualname": "Catalog.with_tag",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "shop/discounts.py",
+      "qualname": "CodeBook.add",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/inventory.py",
+      "qualname": "Inventory.__init__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "shop/inventory.py",
+      "qualname": "Inventory.on_hand",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/inventory.py",
+      "qualname": "Inventory.available",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/inventory.py",
+      "qualname": "Inventory.commit",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "shop/inventory.py",
+      "qualname": "Inventory.low_stock",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/money.py",
+      "qualname": "percent_of",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "shop/orders.py",
+      "qualname": "Order.total",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/tax.py",
+      "qualname": "rate_for",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "shop/tax.py",
+      "qualname": "is_exempt",
+      "reason": "too small (1 lines)"
+    }
+  ],
+  "task_types": [
+    "implement",
+    "bugfix"
+  ],
+  "candidates_validated": [
+    {
+      "id": "shopapp__tax.tax_for_lines",
+      "file": "shop/tax.py",
+      "symbol": "tax_for_lines",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 13
+    },
+    {
+      "id": "shopapp__catalog.Catalog.price_range",
+      "file": "shop/catalog.py",
+      "symbol": "Catalog.price_range",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "shopapp__orders.Order.advance",
+      "file": "shop/orders.py",
+      "symbol": "Order.advance",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 5
+    },
+    {
+      "id": "shopapp__discounts.DiscountCode.is_active",
+      "file": "shop/discounts.py",
+      "symbol": "DiscountCode.is_active",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 13
+    },
+    {
+      "id": "shopapp__discounts.CodeBook.lookup",
+      "file": "shop/discounts.py",
+      "symbol": "CodeBook.lookup",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 12
+    },
+    {
+      "id": "shopapp__shipping.shipping_cost",
+      "file": "shop/shipping.py",
+      "symbol": "shipping_cost",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 13
+    },
+    {
+      "id": "shopapp__cart.Cart.add",
+      "file": "shop/cart.py",
+      "symbol": "Cart.add",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 42
+    },
+    {
+      "id": "shopapp__shipping.delivery_days",
+      "file": "shop/shipping.py",
+      "symbol": "delivery_days",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "shopapp__discounts.CodeBook.validate",
+      "file": "shop/discounts.py",
+      "symbol": "CodeBook.validate",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 11
+    },
+    {
+      "id": "shopapp__shipping.billable_weight",
+      "file": "shop/shipping.py",
+      "symbol": "billable_weight",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 15
+    },
+    {
+      "id": "shopapp__orders.Checkout.place",
+      "file": "shop/orders.py",
+      "symbol": "Checkout.place",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 3
+    },
+    {
+      "id": "shopapp__inventory.Inventory.release",
+      "file": "shop/inventory.py",
+      "symbol": "Inventory.release",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 5
+    },
+    {
+      "id": "shopapp__discounts.eligible_subtotal",
+      "file": "shop/discounts.py",
+      "symbol": "eligible_subtotal",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 16
+    },
+    {
+      "id": "shopapp__orders.Checkout.price",
+      "file": "shop/orders.py",
+      "symbol": "Checkout.price",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 12
+    },
+    {
+      "id": "shopapp__inventory.Inventory.reserve",
+      "file": "shop/inventory.py",
+      "symbol": "Inventory.reserve",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 11
+    },
+    {
+      "id": "shopapp__money.to_cents",
+      "file": "shop/money.py",
+      "symbol": "to_cents",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 13
+    },
+    {
+      "id": "shopapp__catalog.Catalog.search",
+      "file": "shop/catalog.py",
+      "symbol": "Catalog.search",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "shopapp__inventory.Inventory.restock",
+      "file": "shop/inventory.py",
+      "symbol": "Inventory.restock",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 3
+    },
+    {
+      "id": "shopapp__orders.allocate_discount",
+      "file": "shop/orders.py",
+      "symbol": "allocate_discount",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 13
+    },
+    {
+      "id": "shopapp__money.split_evenly",
+      "file": "shop/money.py",
+      "symbol": "split_evenly",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "shopapp__discounts.bogo_discount",
+      "file": "shop/discounts.py",
+      "symbol": "bogo_discount",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 5
+    },
+    {
+      "id": "shopapp__catalog.Catalog.add",
+      "file": "shop/catalog.py",
+      "symbol": "Catalog.add",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 56
+    },
+    {
+      "id": "shopapp__money.format_cents",
+      "file": "shop/money.py",
+      "symbol": "format_cents",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 6
+    },
+    {
+      "id": "shopapp__catalog.Catalog.__init__",
+      "file": "shop/catalog.py",
+      "symbol": "Catalog.__init__",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 56
+    },
+    {
+      "id": "shopapp__cart.Cart.set_qty",
+      "file": "shop/cart.py",
+      "symbol": "Cart.set_qty",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "shopapp__orders.Checkout.__init__",
+      "file": "shop/orders.py",
+      "symbol": "Checkout.__init__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 12
+    },
+    {
+      "id": "shopapp__discounts.discount_amount",
+      "file": "shop/discounts.py",
+      "symbol": "discount_amount",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 14
+    },
+    {
+      "id": "shopapp__catalog.Catalog.get",
+      "file": "shop/catalog.py",
+      "symbol": "Catalog.get",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 43
+    },
+    {
+      "id": "shopapp__discounts.best_combination",
+      "file": "shop/discounts.py",
+      "symbol": "best_combination",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 14
+    }
+  ],
+  "bug_candidates_validated": [
+    {
+      "id": "shopapp__fixbug__tax.tax_for_lines",
+      "file": "shop/tax.py",
+      "symbol": "tax_for_lines",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "negation@23",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__catalog.Catalog.price_range",
+      "file": "shop/catalog.py",
+      "symbol": "Catalog.price_range",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@64",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__orders.Order.advance",
+      "file": "shop/orders.py",
+      "symbol": "Order.advance",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "membership@35",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__discounts.DiscountCode.is_active",
+      "file": "shop/discounts.py",
+      "symbol": "DiscountCode.is_active",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@32",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__discounts.CodeBook.lookup",
+      "file": "shop/discounts.py",
+      "symbol": "CodeBook.lookup",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "shopapp__fixbug__shipping.shipping_cost",
+      "file": "shop/shipping.py",
+      "symbol": "shipping_cost",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@23",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__cart.Cart.add",
+      "file": "shop/cart.py",
+      "symbol": "Cart.add",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "arithmetic@33",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__shipping.delivery_days",
+      "file": "shop/shipping.py",
+      "symbol": "delivery_days",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@38",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__discounts.CodeBook.validate",
+      "file": "shop/discounts.py",
+      "symbol": "CodeBook.validate",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@103",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__shipping.billable_weight",
+      "file": "shop/shipping.py",
+      "symbol": "billable_weight",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "arithmetic@15",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__orders.Checkout.place",
+      "file": "shop/orders.py",
+      "symbol": "Checkout.place",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@97",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__inventory.Inventory.release",
+      "file": "shop/inventory.py",
+      "symbol": "Inventory.release",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "arithmetic@45",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__discounts.eligible_subtotal",
+      "file": "shop/discounts.py",
+      "symbol": "eligible_subtotal",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@45",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__orders.Checkout.price",
+      "file": "shop/orders.py",
+      "symbol": "Checkout.price",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@80",
+          "reason": "no test notices the bug"
+        },
+        {
+          "mutation": "comparison@72",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__inventory.Inventory.reserve",
+      "file": "shop/inventory.py",
+      "symbol": "Inventory.reserve",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@31",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__money.to_cents",
+      "file": "shop/money.py",
+      "symbol": "to_cents",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@26",
+          "reason": "no test notices the bug"
+        },
+        {
+          "mutation": "off_by_one@26",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__catalog.Catalog.search",
+      "file": "shop/catalog.py",
+      "symbol": "Catalog.search",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "shopapp__fixbug__inventory.Inventory.restock",
+      "file": "shop/inventory.py",
+      "symbol": "Inventory.restock",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@25",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__orders.allocate_discount",
+      "file": "shop/orders.py",
+      "symbol": "allocate_discount",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "arithmetic@48",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__money.split_evenly",
+      "file": "shop/money.py",
+      "symbol": "split_evenly",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "arithmetic@50",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__discounts.bogo_discount",
+      "file": "shop/discounts.py",
+      "symbol": "bogo_discount",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@55",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__catalog.Catalog.add",
+      "file": "shop/catalog.py",
+      "symbol": "Catalog.add",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@27",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__money.format_cents",
+      "file": "shop/money.py",
+      "symbol": "format_cents",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@34",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__catalog.Catalog.__init__",
+      "file": "shop/catalog.py",
+      "symbol": "Catalog.__init__",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@20",
+          "reason": "breaks tests beyond the feature (core code)"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__cart.Cart.set_qty",
+      "file": "shop/cart.py",
+      "symbol": "Cart.set_qty",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@46",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__orders.Checkout.__init__",
+      "file": "shop/orders.py",
+      "symbol": "Checkout.__init__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@61",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__discounts.discount_amount",
+      "file": "shop/discounts.py",
+      "symbol": "discount_amount",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@72",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "shopapp__fixbug__catalog.Catalog.get",
+      "file": "shop/catalog.py",
+      "symbol": "Catalog.get",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "shopapp__fixbug__discounts.best_combination",
+      "file": "shop/discounts.py",
+      "symbol": "best_combination",
+      "accepted": false,
+      "reason": "no test notices the bug",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@122",
+          "reason": "no test notices the bug"
+        },
+        {
+          "mutation": "off_by_one@116",
+          "reason": "no test notices the bug"
+        }
+      ]
+    }
+  ],
+  "tasks_accepted": [
+    "shopapp__tax.tax_for_lines",
+    "shopapp__catalog.Catalog.price_range",
+    "shopapp__orders.Order.advance",
+    "shopapp__discounts.DiscountCode.is_active",
+    "shopapp__discounts.CodeBook.lookup",
+    "shopapp__shipping.shipping_cost",
+    "shopapp__cart.Cart.add",
+    "shopapp__shipping.delivery_days",
+    "shopapp__discounts.CodeBook.validate",
+    "shopapp__shipping.billable_weight",
+    "shopapp__orders.Checkout.place",
+    "shopapp__inventory.Inventory.release",
+    "shopapp__discounts.eligible_subtotal",
+    "shopapp__orders.Checkout.price",
+    "shopapp__inventory.Inventory.reserve",
+    "shopapp__money.to_cents",
+    "shopapp__catalog.Catalog.search",
+    "shopapp__inventory.Inventory.restock",
+    "shopapp__orders.allocate_discount",
+    "shopapp__money.split_evenly",
+    "shopapp__discounts.bogo_discount",
+    "shopapp__money.format_cents",
+    "shopapp__cart.Cart.set_qty",
+    "shopapp__orders.Checkout.__init__",
+    "shopapp__discounts.discount_amount",
+    "shopapp__catalog.Catalog.get",
+    "shopapp__discounts.best_combination",
+    "shopapp__fixbug__tax.tax_for_lines",
+    "shopapp__fixbug__catalog.Catalog.price_range",
+    "shopapp__fixbug__orders.Order.advance",
+    "shopapp__fixbug__discounts.DiscountCode.is_active",
+    "shopapp__fixbug__shipping.shipping_cost",
+    "shopapp__fixbug__cart.Cart.add",
+    "shopapp__fixbug__shipping.delivery_days",
+    "shopapp__fixbug__discounts.CodeBook.validate",
+    "shopapp__fixbug__shipping.billable_weight",
+    "shopapp__fixbug__orders.Checkout.place",
+    "shopapp__fixbug__inventory.Inventory.release",
+    "shopapp__fixbug__discounts.eligible_subtotal",
+    "shopapp__fixbug__orders.Checkout.price",
+    "shopapp__fixbug__inventory.Inventory.reserve",
+    "shopapp__fixbug__money.to_cents",
+    "shopapp__fixbug__inventory.Inventory.restock",
+    "shopapp__fixbug__orders.allocate_discount",
+    "shopapp__fixbug__money.split_evenly",
+    "shopapp__fixbug__discounts.bogo_discount",
+    "shopapp__fixbug__catalog.Catalog.add",
+    "shopapp__fixbug__money.format_cents",
+    "shopapp__fixbug__cart.Cart.set_qty",
+    "shopapp__fixbug__orders.Checkout.__init__",
+    "shopapp__fixbug__discounts.discount_amount"
+  ]
+}

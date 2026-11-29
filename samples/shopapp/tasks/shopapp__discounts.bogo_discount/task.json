@@ -1,0 +1,36 @@
+{
+  "id": "shopapp__discounts.bogo_discount",
+  "type": "implement_feature",
+  "difficulty": "medium",
+  "docstring_given": true,
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/discounts.py",
+  "symbol": "bogo_discount",
+  "symbol_kind": "function",
+  "lines_removed": 13,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "tests/test_discounts.py::test_bogo_buy_two_get_one",
+    "tests/test_discounts.py::test_bogo_category",
+    "tests/test_discounts.py::test_bogo_cheapest_free_in_each_group",
+    "tests/test_discounts.py::test_bogo_incomplete_group_gets_nothing",
+    "tests/test_discounts.py::test_bogo_rejects_bad_config"
+  ],
+  "PASS_TO_PASS_count": 118,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 5,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

@@ -1,0 +1,11 @@
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -58,7 +58,7 @@
+         self.codebook = codebook
+         self.region = region
+         self.zone = zone
+-        self._next_number = 1001
++        self._next_number = 1000
+ 
+     def price(self, cart: Cart, code_texts: list[str], today: date,
+               express: bool = False) -> Order:

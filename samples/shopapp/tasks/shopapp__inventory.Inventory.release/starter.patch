@@ -1,0 +1,17 @@
+--- a/shop/inventory.py
++++ b/shop/inventory.py
+@@ -36,13 +36,7 @@
+ 
+     def release(self, sku: str, qty: int) -> None:
+         """Give back ``qty`` reserved units (e.g. a cancelled order)."""
+-        held = self._reserved.get(sku, 0)
+-        if qty > held:
+-            raise ValueError(f"only {held} of {sku} reserved")
+-        if qty == held:
+-            del self._reserved[sku]
+-        else:
+-            self._reserved[sku] = held - qty
++        raise NotImplementedError("TODO: implement Inventory.release")
+ 
+     def commit(self, sku: str, qty: int) -> None:
+         """Turn ``qty`` reserved units into a sale: remove them from stock."""

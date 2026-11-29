@@ -1,0 +1,17 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -29,7 +29,13 @@
+ 
+     def is_active(self, today: date) -> bool:
+         """Inside its date window (both ends inclusive) and not used up."""
+-        raise NotImplementedError("TODO: implement DiscountCode.is_active")
++        if self.starts and today < self.starts:
++            return False
++        if self.expires and today > self.expires:
++            return False
++        if self.max_uses is not None and self.uses >= self.max_uses:
++            return False
++        return True
+ 
+ 
+ def eligible_subtotal(code: DiscountCode, cart: Cart) -> int:

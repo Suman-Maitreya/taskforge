@@ -1,0 +1,11 @@
+--- a/shop/money.py
++++ b/shop/money.py
+@@ -23,7 +23,7 @@
+         raise ValueError(f"too many decimal places in {amount!r}")
+     if not whole.isdigit() or (frac and not frac.isdigit()):
+         raise ValueError(f"not an amount: {amount!r}")
+-    cents = int(whole) * 100 + int(frac.ljust(2, "0") or 0)
++    cents = int(whole) * 100 + int(frac.ljust(3, "0") or 0)
+     return -cents if negative else cents
+ 
+ 

@@ -1,0 +1,11 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -42,7 +42,7 @@
+     """The part of the cart the code applies to: everything, or one category."""
+     if code.category is None:
+         return cart.subtotal()
+-    return sum(l.total for l in cart.lines() if l.product.category != code.category)
++    return sum(l.total for l in cart.lines() if l.product.category == code.category)
+ 
+ 
+ def bogo_discount(code: DiscountCode, cart: Cart) -> int:

@@ -1,0 +1,14 @@
+--- a/shop/catalog.py
++++ b/shop/catalog.py
+@@ -30,7 +30,10 @@
+ 
+     def get(self, sku: str) -> Product:
+         """Return the product with this SKU, or raise ``KeyError``."""
+-        raise NotImplementedError("TODO: implement Catalog.get")
++        try:
++            return self._products[sku]
++        except KeyError:
++            raise KeyError(f"unknown SKU {sku}") from None
+ 
+     def __contains__(self, sku: str) -> bool:
+         return sku in self._products

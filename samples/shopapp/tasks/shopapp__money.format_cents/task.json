@@ -1,0 +1,37 @@
+{
+  "id": "shopapp__money.format_cents",
+  "type": "implement_feature",
+  "difficulty": "easy",
+  "docstring_given": true,
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/money.py",
+  "symbol": "format_cents",
+  "symbol_kind": "function",
+  "lines_removed": 4,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "tests/test_money.py::test_format_cents[-500--$5.00]",
+    "tests/test_money.py::test_format_cents[0-$0.00]",
+    "tests/test_money.py::test_format_cents[100000000-$1,000,000.00]",
+    "tests/test_money.py::test_format_cents[1250-$12.50]",
+    "tests/test_money.py::test_format_cents[129999-$1,299.99]",
+    "tests/test_money.py::test_format_cents[5-$0.05]"
+  ],
+  "PASS_TO_PASS_count": 117,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 6,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

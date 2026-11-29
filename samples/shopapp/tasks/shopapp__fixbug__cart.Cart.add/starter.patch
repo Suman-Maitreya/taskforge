@@ -1,0 +1,11 @@
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -30,7 +30,7 @@
+             raise ValueError("quantity must be positive")
+         product = self.catalog.get(sku)
+         line = self._lines.get(sku)
+-        new_qty = qty + (line.qty if line else 0)
++        new_qty = qty - (line.qty if line else 0)
+         if new_qty > MAX_QTY_PER_LINE:
+             raise ValueError(f"at most {MAX_QTY_PER_LINE} per line")
+         if line:

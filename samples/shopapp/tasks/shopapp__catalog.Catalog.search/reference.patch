@@ -1,0 +1,13 @@
+--- a/shop/catalog.py
++++ b/shop/catalog.py
+@@ -43,7 +43,9 @@
+ 
+     def search(self, text: str) -> list[Product]:
+         """Products whose name contains ``text`` (case-insensitive), sorted by name."""
+-        raise NotImplementedError("TODO: implement Catalog.search")
++        needle = text.lower().strip()
++        hits = [p for p in self._products.values() if needle in p.name.lower()]
++        return sorted(hits, key=lambda p: p.name)
+ 
+     def in_category(self, category: str) -> list[Product]:
+         """Products in ``category``, cheapest first, ties broken by SKU."""

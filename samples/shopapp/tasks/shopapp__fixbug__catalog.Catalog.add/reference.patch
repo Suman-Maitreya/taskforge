@@ -1,0 +1,11 @@
+--- a/shop/catalog.py
++++ b/shop/catalog.py
+@@ -24,7 +24,7 @@
+         """Add a product. SKUs are unique and prices may not be negative."""
+         if product.sku in self._products:
+             raise ValueError(f"duplicate SKU {product.sku}")
+-        if product.price < 1:
++        if product.price < 0:
+             raise ValueError("price cannot be negative")
+         self._products[product.sku] = product
+ 
