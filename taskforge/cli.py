@@ -12,7 +12,7 @@ def main(argv: list[str] | None = None) -> int:
 
     b = sub.add_parser("build", help="generate and validate tasks from a target codebase")
     b.add_argument("--target", default="targets/tinydb")
-    b.add_argument("--out", default="out/tinydb")
+    b.add_argument("--out", default=None, help="output folder (default: out/<target name>)")
     b.add_argument("--seed", type=int, default=7)
     b.add_argument("--limit", type=int, default=None, help="validate at most N candidates")
     b.add_argument("--hide-docstrings", action="store_true", help="harder tasks: remove docstrings too")
@@ -35,7 +35,9 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
     if args.cmd == "build":
         from .pipeline import build
-        build(args.target, args.out, seed=args.seed, limit=args.limit,
+        from .target import Target
+        out = args.out or f"out/{Target.load(args.target).name}"
+        build(args.target, out, seed=args.seed, limit=args.limit,
               hide_docstrings=args.hide_docstrings, requirements=args.requirements,
               model=args.model, types=tuple(t.strip() for t in args.types.split(",") if t.strip()))
     elif args.cmd == "verify":
