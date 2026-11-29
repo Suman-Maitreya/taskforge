@@ -129,7 +129,8 @@
   ],
   "task_types": [
     "implement",
-    "bugfix"
+    "bugfix",
+    "tests"
   ],
   "candidates_validated": [
     {
@@ -741,6 +742,251 @@
       ]
     }
   ],
+  "test_candidates_validated": [
+    {
+      "id": "shopapp__tests__tax.tax_for_lines",
+      "file": "shop/tax.py",
+      "symbol": "tax_for_lines",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__catalog.Catalog.price_range",
+      "file": "shop/catalog.py",
+      "symbol": "Catalog.price_range",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 2,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__orders.Order.advance",
+      "file": "shop/orders.py",
+      "symbol": "Order.advance",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__discounts.DiscountCode.is_active",
+      "file": "shop/discounts.py",
+      "symbol": "DiscountCode.is_active",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__discounts.CodeBook.lookup",
+      "file": "shop/discounts.py",
+      "symbol": "CodeBook.lookup",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__shipping.shipping_cost",
+      "file": "shop/shipping.py",
+      "symbol": "shipping_cost",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__cart.Cart.add",
+      "file": "shop/cart.py",
+      "symbol": "Cart.add",
+      "accepted": false,
+      "reason": "too many tests to remove (42)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__shipping.delivery_days",
+      "file": "shop/shipping.py",
+      "symbol": "delivery_days",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__discounts.CodeBook.validate",
+      "file": "shop/discounts.py",
+      "symbol": "CodeBook.validate",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__shipping.billable_weight",
+      "file": "shop/shipping.py",
+      "symbol": "billable_weight",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__orders.Checkout.place",
+      "file": "shop/orders.py",
+      "symbol": "Checkout.place",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 2,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__inventory.Inventory.release",
+      "file": "shop/inventory.py",
+      "symbol": "Inventory.release",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__discounts.eligible_subtotal",
+      "file": "shop/discounts.py",
+      "symbol": "eligible_subtotal",
+      "accepted": false,
+      "reason": "too many tests to remove (16)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__orders.Checkout.price",
+      "file": "shop/orders.py",
+      "symbol": "Checkout.price",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__inventory.Inventory.reserve",
+      "file": "shop/inventory.py",
+      "symbol": "Inventory.reserve",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__money.to_cents",
+      "file": "shop/money.py",
+      "symbol": "to_cents",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__catalog.Catalog.search",
+      "file": "shop/catalog.py",
+      "symbol": "Catalog.search",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__inventory.Inventory.restock",
+      "file": "shop/inventory.py",
+      "symbol": "Inventory.restock",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__orders.allocate_discount",
+      "file": "shop/orders.py",
+      "symbol": "allocate_discount",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__money.split_evenly",
+      "file": "shop/money.py",
+      "symbol": "split_evenly",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__discounts.bogo_discount",
+      "file": "shop/discounts.py",
+      "symbol": "bogo_discount",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__money.format_cents",
+      "file": "shop/money.py",
+      "symbol": "format_cents",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__cart.Cart.set_qty",
+      "file": "shop/cart.py",
+      "symbol": "Cart.set_qty",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__orders.Checkout.__init__",
+      "file": "shop/orders.py",
+      "symbol": "Checkout.__init__",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__discounts.discount_amount",
+      "file": "shop/discounts.py",
+      "symbol": "discount_amount",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__catalog.Catalog.get",
+      "file": "shop/catalog.py",
+      "symbol": "Catalog.get",
+      "accepted": false,
+      "reason": "too many tests to remove (43)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "shopapp__tests__discounts.best_combination",
+      "file": "shop/discounts.py",
+      "symbol": "best_combination",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    }
+  ],
   "tasks_accepted": [
     "shopapp__tax.tax_for_lines",
     "shopapp__catalog.Catalog.price_range",
@@ -792,6 +1038,25 @@
     "shopapp__fixbug__money.format_cents",
     "shopapp__fixbug__cart.Cart.set_qty",
     "shopapp__fixbug__orders.Checkout.__init__",
-    "shopapp__fixbug__discounts.discount_amount"
+    "shopapp__fixbug__discounts.discount_amount",
+    "shopapp__tests__catalog.Catalog.price_range",
+    "shopapp__tests__discounts.DiscountCode.is_active",
+    "shopapp__tests__shipping.shipping_cost",
+    "shopapp__tests__shipping.delivery_days",
+    "shopapp__tests__discounts.CodeBook.validate",
+    "shopapp__tests__shipping.billable_weight",
+    "shopapp__tests__orders.Checkout.place",
+    "shopapp__tests__inventory.Inventory.release",
+    "shopapp__tests__orders.Checkout.price",
+    "shopapp__tests__inventory.Inventory.reserve",
+    "shopapp__tests__money.to_cents",
+    "shopapp__tests__inventory.Inventory.restock",
+    "shopapp__tests__orders.allocate_discount",
+    "shopapp__tests__money.split_evenly",
+    "shopapp__tests__discounts.bogo_discount",
+    "shopapp__tests__money.format_cents",
+    "shopapp__tests__cart.Cart.set_qty",
+    "shopapp__tests__discounts.discount_amount",
+    "shopapp__tests__discounts.best_combination"
   ]
 }

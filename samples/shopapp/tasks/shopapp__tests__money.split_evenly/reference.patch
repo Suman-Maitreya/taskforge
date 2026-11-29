@@ -1,0 +1,18 @@
+--- a/tests/test_money.py
++++ b/tests/test_money.py
+@@ -42,3 +42,15 @@
+ 
+ def test_percent_of_negative():
+     assert percent_of(-1005, 10) == -101
++
++
++def test_split_evenly():
++    assert split_evenly(100, 3) == [34, 33, 33]
++    assert split_evenly(10, 5) == [2, 2, 2, 2, 2]
++    assert split_evenly(2, 4) == [1, 1, 0, 0]
++    assert sum(split_evenly(1001, 7)) == 1001
++
++
++def test_split_evenly_rejects_zero_parts():
++    with pytest.raises(ValueError):
++        split_evenly(100, 0)

@@ -19,8 +19,8 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--requirements", choices=["template", "gemini"], default="template",
                    help="who writes requirement.md (gemini needs GEMINI_API_KEY in .env)")
     b.add_argument("--model", default=None, help="Gemini model (default: picked automatically)")
-    b.add_argument("--types", default="implement,bugfix",
-                   help="task types to make, comma separated: implement, bugfix")
+    b.add_argument("--types", default="implement,bugfix,tests",
+                   help="task types to make, comma separated: implement, bugfix, tests")
 
     v = sub.add_parser("verify", help="check a solution patch against a task")
     v.add_argument("task_dir")

@@ -1,0 +1,11 @@
+--- a/tinydb/queries.py
++++ b/tinydb/queries.py
+@@ -451,7 +451,7 @@
+ 
+         else:
+             def test(value):
+-                return is_sequence(value) and all(e in value for e in cond)
++                return is_sequence(value) or all(e in value for e in cond)
+ 
+         return self._generate_test(
+             lambda value: test(value),

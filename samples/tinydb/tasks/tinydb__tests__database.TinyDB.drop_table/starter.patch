@@ -1,0 +1,35 @@
+--- a/tests/test_tinydb.py
++++ b/tests/test_tinydb.py
+@@ -570,32 +570,6 @@
+     assert len(table.search(where('int') == 13)) == 1
+     assert table.all() == [{'something': 'else'}, {'int': 13}]
+     db.close()
+-
+-
+-def test_drop_table():
+-    db = TinyDB(storage=MemoryStorage)
+-    default_table_name = db.table(db.default_table_name).name
+-
+-    assert [] == list(db.tables())
+-    db.drop_table(default_table_name)
+-
+-    db.insert({'a': 1})
+-    assert [default_table_name] == list(db.tables())
+-
+-    db.drop_table(default_table_name)
+-    assert [] == list(db.tables())
+-
+-    table_name = 'some-other-table'
+-    db = TinyDB(storage=MemoryStorage)
+-    db.table(table_name).insert({'a': 1})
+-    assert {table_name} == db.tables()
+-
+-    db.drop_table(table_name)
+-    assert set() == db.tables()
+-    assert table_name not in db._tables
+-
+-    db.drop_table('non-existent-table-name')
+-    assert set() == db.tables()
+ 
+ 
+ def test_empty_write(tmpdir):

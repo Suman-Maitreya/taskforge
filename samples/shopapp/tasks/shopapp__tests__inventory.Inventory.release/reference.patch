@@ -1,0 +1,59 @@
+--- a/tests/test_inventory.py
++++ b/tests/test_inventory.py
+@@ -50,6 +50,37 @@
+         Inventory({"A": 2}).reserve("A", 0)
+ 
+ 
++def test_release():
++    inv = Inventory({"A": 5})
++    inv.reserve("A", 3)
++    inv.release("A", 1)
++    assert inv.available("A") == 3
++    inv.release("A", 2)
++    assert inv.available("A") == 5
++
++
++def test_release_more_than_reserved():
++    inv = Inventory({"A": 5})
++    inv.reserve("A", 1)
++    with pytest.raises(ValueError):
++        inv.release("A", 2)
++
++
++def test_commit_removes_stock():
++    inv = Inventory({"A": 5})
++    inv.reserve("A", 2)
++    inv.commit("A", 2)
++    assert inv.on_hand("A") == 3
++    assert inv.available("A") == 3
++
++
++def test_commit_needs_reservation():
++    inv = Inventory({"A": 5})
++    with pytest.raises(ValueError):
++        inv.commit("A", 1)
++    assert inv.on_hand("A") == 5
++
++
+ def test_low_stock():
+     inv = Inventory({"A": 5, "B": 1, "C": 3})
+     inv.reserve("A", 3)
+--- a/tests/test_orders.py
++++ b/tests/test_orders.py
+@@ -151,6 +151,16 @@
+     assert first.items == [("TSH-1", 3, 1500), ("MUG-1", 2, 899)]
+ 
+ 
++def test_place_out_of_stock_reserves_nothing(cart, shop_setup):
++    inv, book = shop_setup
++    cart.add("TSH-1", 2)
++    cart.add("LMP-1", 2)                 # only 1 in stock
++    with pytest.raises(OutOfStock):
++        Checkout(inv, book, "CA", "local").place(cart, [], TODAY)
++    assert inv.available("TSH-1") == 10
++    assert inv.available("LMP-1") == 1
++
++
+ def test_place_counts_code_uses(cart, shop_setup):
+     inv, book = shop_setup
+     cart.add("TEA-1")

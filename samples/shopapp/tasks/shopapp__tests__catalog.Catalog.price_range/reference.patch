@@ -1,0 +1,17 @@
+--- a/tests/test_catalog.py
++++ b/tests/test_catalog.py
+@@ -60,3 +60,14 @@
+     assert [p.sku for p in catalog.with_tag("gift")] == ["BAG-1", "MUG-1", "TEA-1"]
+     assert [p.sku for p in catalog.with_tag("denim")] == ["JNS-1"]
+     assert catalog.with_tag("nothing") == []
++
++
++def test_price_range_inclusive(catalog):
++    assert [p.sku for p in catalog.price_range(899, 1500)] == ["MUG-1", "BAG-1", "TSH-1"]
++    assert [p.sku for p in catalog.price_range(0, 650)] == ["TEA-1"]
++    assert catalog.price_range(10000, 20000) == []
++
++
++def test_price_range_rejects_inverted(catalog):
++    with pytest.raises(ValueError):
++        catalog.price_range(500, 100)

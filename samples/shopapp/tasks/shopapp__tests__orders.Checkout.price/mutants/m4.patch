@@ -1,0 +1,11 @@
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -74,7 +74,7 @@
+                                                  subtotal - discount, express)
+         lines = [(l.product.category, l.total) for l in cart.lines()]
+         shares = allocate_discount(discount, lines)
+-        taxed = [(cat, amount - share) for (cat, amount), share in zip(lines, shares)]
++        taxed = [(cat, amount + share) for (cat, amount), share in zip(lines, shares)]
+         tax = tax_for_lines(self.region, taxed)
+         items = [(l.product.sku, l.qty, l.product.price) for l in cart.lines()]
+         return Order(0, items, subtotal, discount, ship, tax, [c.code for c in chosen])

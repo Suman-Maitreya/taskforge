@@ -1,0 +1,11 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -34,7 +34,7 @@
+         if self.expires and today > self.expires:
+             return False
+         if self.max_uses is not None and self.uses >= self.max_uses:
+-            return False
++            return True
+         return True
+ 
+ 

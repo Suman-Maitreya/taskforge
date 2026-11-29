@@ -1,0 +1,11 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -115,7 +115,7 @@
+     stack_total = min(sum(discount_amount(c, cart) for c in stack), cart.subtotal())
+     best_single, best_amount = None, -1
+     for c in codes:
+-        if not c.stackable:
++        if c.stackable:
+             amount = discount_amount(c, cart)
+             if amount > best_amount:
+                 best_single, best_amount = c, amount

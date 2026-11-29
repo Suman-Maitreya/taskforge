@@ -1,0 +1,29 @@
+--- a/tests/test_money.py
++++ b/tests/test_money.py
+@@ -1,26 +1,6 @@
+ import pytest
+ 
+ from shop.money import format_cents, percent_of, split_evenly, to_cents
+-
+-
+-@pytest.mark.parametrize("text,cents", [
+-    ("12.50", 1250), ("12.5", 1250), ("12", 1200), ("$1,299.99", 129999),
+-    ("0.07", 7), (" 3.10 ", 310), ("-5.25", -525),
+-])
+-def test_to_cents_strings(text, cents):
+-    assert to_cents(text) == cents
+-
+-
+-def test_to_cents_numbers():
+-    assert to_cents(12) == 1200
+-    assert to_cents(19.99) == 1999
+-    assert to_cents(0.1 + 0.2) == 30
+-
+-
+-@pytest.mark.parametrize("bad", ["", "abc", "1.234", "1.2.3", "$"])
+-def test_to_cents_rejects(bad):
+-    with pytest.raises(ValueError):
+-        to_cents(bad)
+ 
+ 
+ @pytest.mark.parametrize("cents,text", [

@@ -1,0 +1,49 @@
+{
+  "id": "shopapp__tests__money.format_cents",
+  "type": "write_tests",
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/money.py",
+  "symbol": "format_cents",
+  "symbol_kind": "function",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_money.py::test_format_cents[-500--$5.00]",
+    "tests/test_money.py::test_format_cents[0-$0.00]",
+    "tests/test_money.py::test_format_cents[100000000-$1,000,000.00]",
+    "tests/test_money.py::test_format_cents[1250-$12.50]",
+    "tests/test_money.py::test_format_cents[129999-$1,299.99]",
+    "tests/test_money.py::test_format_cents[5-$0.05]"
+  ],
+  "PASS_TO_PASS_count": 117,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "off_by_one",
+      "line": 34
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "off_by_one",
+      "line": 32
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "comparison",
+      "line": 32
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 3,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

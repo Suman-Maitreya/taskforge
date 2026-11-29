@@ -1,0 +1,11 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -102,7 +102,7 @@
+             raise InvalidCode(f"{code.code} is not active")
+         if cart.subtotal() < code.min_subtotal:
+             raise InvalidCode(f"{code.code} needs a subtotal of at least {code.min_subtotal}")
+-        if code.category and eligible_subtotal(code, cart) == 0:
++        if code.category and eligible_subtotal(code, cart) != 0:
+             raise InvalidCode(f"{code.code} only applies to {code.category}")
+         return code
+ 

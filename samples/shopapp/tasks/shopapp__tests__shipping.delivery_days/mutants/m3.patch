@@ -1,0 +1,11 @@
+--- a/shop/shipping.py
++++ b/shop/shipping.py
+@@ -33,7 +33,7 @@
+ 
+ def delivery_days(zone: str, express: bool = False) -> tuple[int, int]:
+     """(earliest, latest) business days to deliver."""
+-    days = {"local": (1, 2), "domestic": (3, 5), "international": (7, 14)}[zone]
++    days = {"local": (1, 2), "domestic": (3, 5), "international": (8, 14)}[zone]
+     if express:
+         return (max(1, days[0] // 2), max(1, days[1] // 2))
+     return days

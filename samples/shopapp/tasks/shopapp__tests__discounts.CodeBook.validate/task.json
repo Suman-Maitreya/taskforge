@@ -1,0 +1,59 @@
+{
+  "id": "shopapp__tests__discounts.CodeBook.validate",
+  "type": "write_tests",
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/discounts.py",
+  "symbol": "CodeBook.validate",
+  "symbol_kind": "method",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_discounts.py::test_validate_category_must_be_in_cart",
+    "tests/test_discounts.py::test_validate_expired",
+    "tests/test_discounts.py::test_validate_min_subtotal",
+    "tests/test_discounts.py::test_validate_min_subtotal_exact",
+    "tests/test_discounts.py::test_validate_ok",
+    "tests/test_orders.py::test_place_counts_code_uses",
+    "tests/test_orders.py::test_price_free_shipping_code",
+    "tests/test_orders.py::test_price_free_shipping_uses_discounted_subtotal",
+    "tests/test_orders.py::test_price_invalid_code",
+    "tests/test_orders.py::test_price_stacks_stackable_codes",
+    "tests/test_orders.py::test_price_with_percent_code"
+  ],
+  "PASS_TO_PASS_count": 112,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "comparison",
+      "line": 105
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "negation",
+      "line": 101
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "off_by_one",
+      "line": 105
+    },
+    {
+      "patch": "mutants/m4.patch",
+      "operator": "comparison",
+      "line": 103
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 4,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

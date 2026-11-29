@@ -1,0 +1,148 @@
+--- a/tests/test_discounts.py
++++ b/tests/test_discounts.py
+@@ -35,34 +35,6 @@
+     assert eligible_subtotal(DiscountCode("A", "percent", 10, category="toys"), cart) == 0
+ 
+ 
+-def test_percent_discount(cart):
+-    cart.add("JNS-1")      # 4999
+-    assert discount_amount(DiscountCode("P", "percent", 20), cart) == 1000   # 999.8
+-
+-
+-def test_percent_discount_category_only(cart):
+-    cart.add("JNS-1")
+-    cart.add("LMP-1")
+-    assert discount_amount(DiscountCode("P", "percent", 10, category="home"), cart) == 350
+-
+-
+-def test_fixed_discount_capped_at_subtotal(cart):
+-    cart.add("TEA-1")      # 650
+-    assert discount_amount(DiscountCode("F", "fixed", 500), cart) == 500
+-    assert discount_amount(DiscountCode("F", "fixed", 2000), cart) == 650
+-
+-
+-def test_free_shipping_code_takes_nothing(cart):
+-    cart.add("TEA-1")
+-    assert discount_amount(DiscountCode("S", "free_shipping"), cart) == 0
+-
+-
+-def test_unknown_kind(cart):
+-    cart.add("TEA-1")
+-    with pytest.raises(ValueError):
+-        discount_amount(DiscountCode("Z", "mystery"), cart)
+-
+-
+ def test_bogo_buy_two_get_one(cart):
+     cart.add("TSH-1", 3)   # 3 x 1500
+     code = DiscountCode("B", "bogo", buy=2, get=1)
+@@ -81,14 +53,6 @@
+ def test_bogo_incomplete_group_gets_nothing(cart):
+     cart.add("TSH-1", 2)
+     assert bogo_discount(DiscountCode("B", "bogo", buy=2, get=1), cart) == 0
+-
+-
+-def test_bogo_category(cart):
+-    cart.add("TSH-1", 2)
+-    cart.add("LMP-1", 2)
+-    code = DiscountCode("B", "bogo", buy=1, get=1, category="clothing")
+-    assert bogo_discount(code, cart) == 1500
+-    assert discount_amount(code, cart) == 1500
+ 
+ 
+ def test_bogo_rejects_bad_config(cart):
+@@ -145,32 +109,6 @@
+         book.validate("HOME", cart, TODAY)
+ 
+ 
+-def test_best_combination_prefers_bigger_single(cart):
+-    cart.add("JNS-1", 2)     # 9998
+-    a = DiscountCode("A", "percent", 5, stackable=True)       # 500
+-    b = DiscountCode("B", "fixed", 300, stackable=True)       # 300
+-    c = DiscountCode("C", "percent", 25)                      # 2500
+-    chosen, total = best_combination([a, b, c], cart)
+-    assert [x.code for x in chosen] == ["C"] and total == 2500
+-
+-
+-def test_best_combination_prefers_stack(cart):
+-    cart.add("JNS-1", 2)     # 9998
+-    a = DiscountCode("A", "percent", 10, stackable=True)      # 1000
+-    b = DiscountCode("B", "fixed", 1000, stackable=True)      # 1000
+-    c = DiscountCode("C", "percent", 15)                      # 1500
+-    chosen, total = best_combination([a, b, c], cart)
+-    assert [x.code for x in chosen] == ["A", "B"] and total == 2000
+-
+-
+-def test_best_combination_never_exceeds_subtotal(cart):
+-    cart.add("TEA-1")        # 650
+-    a = DiscountCode("A", "fixed", 500, stackable=True)
+-    b = DiscountCode("B", "fixed", 500, stackable=True)
+-    chosen, total = best_combination([a, b], cart)
+-    assert total == 650
+-
+-
+ def test_best_combination_empty(cart):
+     cart.add("TEA-1")
+     assert best_combination([], cart) == ([], 0)
+--- a/tests/test_orders.py
++++ b/tests/test_orders.py
+@@ -69,46 +69,9 @@
+     assert order.total == 3000 + 799 + 218
+ 
+ 
+-def test_price_with_percent_code(cart, shop_setup):
+-    inv, book = shop_setup
+-    cart.add("JNS-1")                    # 4999
+-    cart.add("TEA-1")                    # 650 grocery (exempt in CA)
+-    order = Checkout(inv, book, "CA", "domestic").price(cart, ["save10"], TODAY)
+-    assert order.discount == 565         # 10% of 5649 = 564.9
+-    assert order.codes == ["SAVE10"]
+-    # discount split: jeans 4999/5649 of 565 = 500 (499.98 -> 499 + leftover 1), tea 65
+-    assert order.tax == percent_of_expected(4999 - 500, 7.25)
+-
+-
+ def percent_of_expected(cents, rate):
+     exact = cents * rate / 100
+     return int(exact + 0.5)
+-
+-
+-def test_price_free_shipping_uses_discounted_subtotal(cart, shop_setup):
+-    inv, book = shop_setup
+-    cart.add("TSH-1", 3)                 # 4500, 600 g
+-    cart.add("MUG-1")                    # 899, 350 g -> 5399
+-    co = Checkout(inv, book, "OR", "domestic")
+-    assert co.price(cart, [], TODAY).shipping == 0
+-    assert co.price(cart, ["FIVER"], TODAY).shipping == 799    # 4899 is under the threshold
+-
+-
+-def test_price_free_shipping_code(cart, shop_setup):
+-    inv, book = shop_setup
+-    cart.add("LMP-1")                    # 1800 g
+-    order = Checkout(inv, book, "OR", "international").price(cart, ["SHIPFREE"], TODAY)
+-    assert order.shipping == 0
+-    assert order.discount == 0
+-
+-
+-def test_price_stacks_stackable_codes(cart, shop_setup):
+-    inv, book = shop_setup
+-    cart.add("LMP-1")                    # 3499
+-    order = Checkout(inv, book, "OR", "local").price(cart, ["FIVER", "SHIPFREE"], TODAY)
+-    assert order.discount == 500
+-    assert order.shipping == 0
+-    assert sorted(order.codes) == ["FIVER", "SHIPFREE"]
+ 
+ 
+ def test_price_express(cart, shop_setup):
+@@ -159,13 +122,3 @@
+         Checkout(inv, book, "CA", "local").place(cart, [], TODAY)
+     assert inv.available("TSH-1") == 10
+     assert inv.available("LMP-1") == 1
+-
+-
+-def test_place_counts_code_uses(cart, shop_setup):
+-    inv, book = shop_setup
+-    cart.add("TEA-1")
+-    co = Checkout(inv, book, "CA", "local")
+-    co.place(cart, ["ONCE"], TODAY)
+-    assert book.lookup("ONCE").uses == 1
+-    with pytest.raises(InvalidCode):
+-        co.place(cart, ["ONCE"], TODAY)

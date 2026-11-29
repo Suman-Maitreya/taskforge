@@ -1,0 +1,11 @@
+--- a/shop/shipping.py
++++ b/shop/shipping.py
+@@ -20,7 +20,7 @@
+     500 g beyond that adds a surcharge. Local and domestic orders with a subtotal of
+     at least ``FREE_SHIPPING_OVER`` ship free unless express. Express doubles the price."""
+     z = ZONES[zone]
+-    if not express and z < 2 and subtotal >= FREE_SHIPPING_OVER:
++    if express and z < 2 and subtotal >= FREE_SHIPPING_OVER:
+         return 0
+     weight = billable_weight(grams)
+     extra = max(0, weight - 1000)

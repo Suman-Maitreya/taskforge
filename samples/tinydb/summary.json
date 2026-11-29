@@ -339,7 +339,8 @@
   ],
   "task_types": [
     "implement",
-    "bugfix"
+    "bugfix",
+    "tests"
   ],
   "candidates_validated": [
     {
@@ -1362,6 +1363,386 @@
       ]
     }
   ],
+  "test_candidates_validated": [
+    {
+      "id": "tinydb__tests__queries.Query.matches",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.matches",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.__ge__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__ge__",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.QueryInstance.__or__",
+      "file": "tinydb/queries.py",
+      "symbol": "QueryInstance.__or__",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__operations.increment",
+      "file": "tinydb/operations.py",
+      "symbol": "increment",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__utils.LRUCache.get",
+      "file": "tinydb/utils.py",
+      "symbol": "LRUCache.get",
+      "accepted": false,
+      "reason": "too many tests to remove (51)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__operations.set",
+      "file": "tinydb/operations.py",
+      "symbol": "set",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.__le__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__le__",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.test",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.test",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.QueryInstance.__and__",
+      "file": "tinydb/queries.py",
+      "symbol": "QueryInstance.__and__",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__table.Table.remove",
+      "file": "tinydb/table.py",
+      "symbol": "Table.remove",
+      "accepted": false,
+      "reason": "tests spread over 3 files",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__table.Table.contains",
+      "file": "tinydb/table.py",
+      "symbol": "Table.contains",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.QueryInstance.__eq__",
+      "file": "tinydb/queries.py",
+      "symbol": "QueryInstance.__eq__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 2,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__operations.decrement",
+      "file": "tinydb/operations.py",
+      "symbol": "decrement",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__table.Table.upsert",
+      "file": "tinydb/table.py",
+      "symbol": "Table.upsert",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.all",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.all",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__operations.subtract",
+      "file": "tinydb/operations.py",
+      "symbol": "subtract",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.exists",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.exists",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__table.Table.search",
+      "file": "tinydb/table.py",
+      "symbol": "Table.search",
+      "accepted": false,
+      "reason": "too many tests to remove (48)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__utils.LRUCache.__getitem__",
+      "file": "tinydb/utils.py",
+      "symbol": "LRUCache.__getitem__",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.fragment",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.fragment",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__utils.LRUCache.set",
+      "file": "tinydb/utils.py",
+      "symbol": "LRUCache.set",
+      "accepted": false,
+      "reason": "too many tests to remove (53)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__operations.add",
+      "file": "tinydb/operations.py",
+      "symbol": "add",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__table.Table.get",
+      "file": "tinydb/table.py",
+      "symbol": "Table.get",
+      "accepted": false,
+      "reason": "too many tests to remove (39)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.__ne__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__ne__",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__database.TinyDB.__repr__",
+      "file": "tinydb/database.py",
+      "symbol": "TinyDB.__repr__",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__table.Table.insert",
+      "file": "tinydb/table.py",
+      "symbol": "Table.insert",
+      "accepted": false,
+      "reason": "too many tests to remove (51)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.__lt__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__lt__",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__table.Table.__repr__",
+      "file": "tinydb/table.py",
+      "symbol": "Table.__repr__",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.__gt__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__gt__",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__table.Table.update",
+      "file": "tinydb/table.py",
+      "symbol": "Table.update",
+      "accepted": false,
+      "reason": "too many tests to remove (31)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.one_of",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.one_of",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.search",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.search",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__middlewares.CachingMiddleware.read",
+      "file": "tinydb/middlewares.py",
+      "symbol": "CachingMiddleware.read",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__database.TinyDB.drop_table",
+      "file": "tinydb/database.py",
+      "symbol": "TinyDB.drop_table",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.__eq__",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.__eq__",
+      "accepted": false,
+      "reason": "too many tests to remove (92)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__table.Table.update_multiple",
+      "file": "tinydb/table.py",
+      "symbol": "Table.update_multiple",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.map",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.map",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__middlewares.CachingMiddleware.write",
+      "file": "tinydb/middlewares.py",
+      "symbol": "CachingMiddleware.write",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 2,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__middlewares.CachingMiddleware.flush",
+      "file": "tinydb/middlewares.py",
+      "symbol": "CachingMiddleware.flush",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.noop",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.noop",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__operations.delete",
+      "file": "tinydb/operations.py",
+      "symbol": "delete",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "tinydb__tests__queries.Query.any",
+      "file": "tinydb/queries.py",
+      "symbol": "Query.any",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    }
+  ],
   "tasks_accepted": [
     "tinydb__queries.Query.matches",
     "tinydb__queries.Query.__ge__",
@@ -1443,6 +1824,16 @@
     "tinydb__fixbug__middlewares.CachingMiddleware.flush",
     "tinydb__fixbug__table.Table.insert_multiple",
     "tinydb__fixbug__queries.Query.noop",
-    "tinydb__fixbug__queries.Query.any"
+    "tinydb__fixbug__queries.Query.any",
+    "tinydb__tests__queries.Query.matches",
+    "tinydb__tests__table.Table.contains",
+    "tinydb__tests__queries.QueryInstance.__eq__",
+    "tinydb__tests__table.Table.upsert",
+    "tinydb__tests__queries.Query.all",
+    "tinydb__tests__queries.Query.fragment",
+    "tinydb__tests__queries.Query.search",
+    "tinydb__tests__database.TinyDB.drop_table",
+    "tinydb__tests__middlewares.CachingMiddleware.write",
+    "tinydb__tests__queries.Query.any"
   ]
 }

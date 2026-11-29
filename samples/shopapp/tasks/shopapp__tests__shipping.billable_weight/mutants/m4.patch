@@ -1,0 +1,11 @@
+--- a/shop/shipping.py
++++ b/shop/shipping.py
+@@ -12,7 +12,7 @@
+     """Weight rounded up to the next 100 g; anything under 100 g counts as 100 g."""
+     if grams < 0:
+         raise ValueError("weight cannot be negative")
+-    return max(100, -(-grams // 100) * 100)
++    return max(100, -(-grams // 100) * 101)
+ 
+ 
+ def shipping_cost(grams: int, zone: str, subtotal: int, express: bool = False) -> int:

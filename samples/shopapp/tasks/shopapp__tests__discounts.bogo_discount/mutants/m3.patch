@@ -1,0 +1,11 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -57,7 +57,7 @@
+     prices.sort(reverse=True)
+     group = code.buy + code.get
+     free = 0
+-    for start in range(0, len(prices) - group + 1, group):
++    for start in range(0, len(prices) - group + 2, group):
+         chunk = prices[start:start + group]
+         free += sum(chunk[-code.get:])
+     return free

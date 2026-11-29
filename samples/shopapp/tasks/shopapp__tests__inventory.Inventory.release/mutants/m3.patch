@@ -1,0 +1,11 @@
+--- a/shop/inventory.py
++++ b/shop/inventory.py
+@@ -37,7 +37,7 @@
+     def release(self, sku: str, qty: int) -> None:
+         """Give back ``qty`` reserved units (e.g. a cancelled order)."""
+         held = self._reserved.get(sku, 0)
+-        if qty > held:
++        if qty >= held:
+             raise ValueError(f"only {held} of {sku} reserved")
+         if qty == held:
+             del self._reserved[sku]

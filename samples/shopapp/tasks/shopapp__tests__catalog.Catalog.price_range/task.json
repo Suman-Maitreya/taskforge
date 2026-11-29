@@ -1,0 +1,40 @@
+{
+  "id": "shopapp__tests__catalog.Catalog.price_range",
+  "type": "write_tests",
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/catalog.py",
+  "symbol": "Catalog.price_range",
+  "symbol_kind": "method",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_catalog.py::test_price_range_inclusive",
+    "tests/test_catalog.py::test_price_range_rejects_inverted"
+  ],
+  "PASS_TO_PASS_count": 121,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "comparison",
+      "line": 64
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "comparison",
+      "line": 64
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 2,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

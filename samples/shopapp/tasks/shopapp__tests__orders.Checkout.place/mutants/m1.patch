@@ -1,0 +1,11 @@
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -94,7 +94,7 @@
+                 self.inventory.release(sku, qty)
+             raise
+         for text in order.codes:
+-            self.codebook.lookup(text).uses += 1
++            self.codebook.lookup(text).uses += 2
+         order.number = self._next_number
+         self._next_number += 1
+         return order

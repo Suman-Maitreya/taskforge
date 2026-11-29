@@ -1,0 +1,57 @@
+{
+  "id": "shopapp__tests__discounts.best_combination",
+  "type": "write_tests",
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/discounts.py",
+  "symbol": "best_combination",
+  "symbol_kind": "function",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_discounts.py::test_best_combination_empty",
+    "tests/test_discounts.py::test_best_combination_never_exceeds_subtotal",
+    "tests/test_discounts.py::test_best_combination_prefers_bigger_single",
+    "tests/test_discounts.py::test_best_combination_prefers_stack",
+    "tests/test_orders.py::test_place_counts_code_uses",
+    "tests/test_orders.py::test_place_out_of_stock_reserves_nothing",
+    "tests/test_orders.py::test_place_reserves_stock_and_numbers_orders",
+    "tests/test_orders.py::test_price_does_not_touch_stock",
+    "tests/test_orders.py::test_price_express",
+    "tests/test_orders.py::test_price_free_shipping_code",
+    "tests/test_orders.py::test_price_free_shipping_uses_discounted_subtotal",
+    "tests/test_orders.py::test_price_simple",
+    "tests/test_orders.py::test_price_stacks_stackable_codes",
+    "tests/test_orders.py::test_price_with_percent_code"
+  ],
+  "PASS_TO_PASS_count": 109,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "negation",
+      "line": 118
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "identity",
+      "line": 122
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "boolean",
+      "line": 122
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 3,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

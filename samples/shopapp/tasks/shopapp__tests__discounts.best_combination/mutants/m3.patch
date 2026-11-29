@@ -1,0 +1,10 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -119,6 +119,6 @@
+             amount = discount_amount(c, cart)
+             if amount > best_amount:
+                 best_single, best_amount = c, amount
+-    if best_single is not None and best_amount > stack_total:
++    if best_single is not None or best_amount > stack_total:
+         return [best_single], best_amount
+     return stack, stack_total

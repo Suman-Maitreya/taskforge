@@ -1,0 +1,41 @@
+{
+  "id": "shopapp__tests__orders.Checkout.place",
+  "type": "write_tests",
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/orders.py",
+  "symbol": "Checkout.place",
+  "symbol_kind": "method",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_orders.py::test_place_counts_code_uses",
+    "tests/test_orders.py::test_place_out_of_stock_reserves_nothing",
+    "tests/test_orders.py::test_place_reserves_stock_and_numbers_orders"
+  ],
+  "PASS_TO_PASS_count": 120,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "off_by_one",
+      "line": 97
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "off_by_one",
+      "line": 99
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 2,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

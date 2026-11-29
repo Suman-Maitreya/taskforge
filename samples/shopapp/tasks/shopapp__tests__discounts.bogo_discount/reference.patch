@@ -1,0 +1,43 @@
+--- a/tests/test_discounts.py
++++ b/tests/test_discounts.py
+@@ -61,6 +61,40 @@
+     cart.add("TEA-1")
+     with pytest.raises(ValueError):
+         discount_amount(DiscountCode("Z", "mystery"), cart)
++
++
++def test_bogo_buy_two_get_one(cart):
++    cart.add("TSH-1", 3)   # 3 x 1500
++    code = DiscountCode("B", "bogo", buy=2, get=1)
++    assert bogo_discount(code, cart) == 1500
++
++
++def test_bogo_cheapest_free_in_each_group(cart):
++    cart.add("JNS-1", 2)   # 4999, 4999
++    cart.add("TSH-1", 2)   # 1500, 1500
++    cart.add("TEA-1", 2)   # 650, 650
++    code = DiscountCode("B", "bogo", buy=2, get=1)
++    # sorted high to low: 4999 4999 1500 | 1500 650 650 -> free 1500 + 650
++    assert bogo_discount(code, cart) == 2150
++
++
++def test_bogo_incomplete_group_gets_nothing(cart):
++    cart.add("TSH-1", 2)
++    assert bogo_discount(DiscountCode("B", "bogo", buy=2, get=1), cart) == 0
++
++
++def test_bogo_category(cart):
++    cart.add("TSH-1", 2)
++    cart.add("LMP-1", 2)
++    code = DiscountCode("B", "bogo", buy=1, get=1, category="clothing")
++    assert bogo_discount(code, cart) == 1500
++    assert discount_amount(code, cart) == 1500
++
++
++def test_bogo_rejects_bad_config(cart):
++    cart.add("TSH-1", 2)
++    with pytest.raises(ValueError):
++        bogo_discount(DiscountCode("B", "bogo", buy=0, get=1), cart)
+ 
+ 
+ def test_codebook_lookup_ignores_case_and_space():

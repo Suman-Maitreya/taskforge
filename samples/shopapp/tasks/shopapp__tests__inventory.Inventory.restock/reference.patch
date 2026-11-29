@@ -1,0 +1,22 @@
+--- a/tests/test_inventory.py
++++ b/tests/test_inventory.py
+@@ -9,6 +9,19 @@
+     assert inv.available("A") == 5
+     assert inv.on_hand("missing") == 0
+     assert inv.available("missing") == 0
++
++
++def test_restock():
++    inv = Inventory({"A": 5})
++    assert inv.restock("A", 3) == 8
++    assert inv.restock("B", 2) == 2
++    assert inv.on_hand("B") == 2
++
++
++@pytest.mark.parametrize("qty", [0, -1])
++def test_restock_rejects_non_positive(qty):
++    with pytest.raises(ValueError):
++        Inventory().restock("A", qty)
+ 
+ 
+ def test_reserve_reduces_available_not_on_hand():

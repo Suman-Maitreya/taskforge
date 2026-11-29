@@ -1,0 +1,45 @@
+{
+  "id": "tinydb__tests__queries.Query.search",
+  "type": "write_tests",
+  "target": {
+    "name": "tinydb",
+    "version": "4.8.2",
+    "sdist_sha256": "f7dfc39b8d7fda7a1ca62a8dbb449ffd340a117c1206b68c50b1a481fb95181d"
+  },
+  "file": "tinydb/queries.py",
+  "symbol": "Query.search",
+  "symbol_kind": "method",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_queries.py::test_has",
+    "tests/test_queries.py::test_regex"
+  ],
+  "PASS_TO_PASS_count": 202,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "negation",
+      "line": 361
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "identity",
+      "line": 364
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "constant",
+      "line": 362
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 3,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

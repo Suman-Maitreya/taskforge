@@ -1,0 +1,61 @@
+{
+  "id": "shopapp__tests__discounts.DiscountCode.is_active",
+  "type": "write_tests",
+  "target": {
+    "name": "shopapp",
+    "version": "1.0.0",
+    "sdist_sha256": null
+  },
+  "file": "shop/discounts.py",
+  "symbol": "DiscountCode.is_active",
+  "symbol_kind": "method",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_discounts.py::test_is_active_max_uses",
+    "tests/test_discounts.py::test_is_active_no_limits",
+    "tests/test_discounts.py::test_is_active_window_inclusive",
+    "tests/test_discounts.py::test_validate_category_must_be_in_cart",
+    "tests/test_discounts.py::test_validate_expired",
+    "tests/test_discounts.py::test_validate_min_subtotal",
+    "tests/test_discounts.py::test_validate_min_subtotal_exact",
+    "tests/test_discounts.py::test_validate_ok",
+    "tests/test_orders.py::test_place_counts_code_uses",
+    "tests/test_orders.py::test_price_free_shipping_code",
+    "tests/test_orders.py::test_price_free_shipping_uses_discounted_subtotal",
+    "tests/test_orders.py::test_price_stacks_stackable_codes",
+    "tests/test_orders.py::test_price_with_percent_code"
+  ],
+  "PASS_TO_PASS_count": 110,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "constant",
+      "line": 35
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "comparison",
+      "line": 34
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "constant",
+      "line": 33
+    },
+    {
+      "patch": "mutants/m4.patch",
+      "operator": "constant",
+      "line": 37
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 4,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

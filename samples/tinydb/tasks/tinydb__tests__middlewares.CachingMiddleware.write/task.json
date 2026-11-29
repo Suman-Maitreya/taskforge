@@ -1,0 +1,45 @@
+{
+  "id": "tinydb__tests__middlewares.CachingMiddleware.write",
+  "type": "write_tests",
+  "target": {
+    "name": "tinydb",
+    "version": "4.8.2",
+    "sdist_sha256": "f7dfc39b8d7fda7a1ca62a8dbb449ffd340a117c1206b68c50b1a481fb95181d"
+  },
+  "file": "tinydb/middlewares.py",
+  "symbol": "CachingMiddleware.write",
+  "symbol_kind": "method",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "tests/test_middlewares.py::test_caching",
+    "tests/test_middlewares.py::test_caching_flush",
+    "tests/test_middlewares.py::test_caching_flush_manually",
+    "tests/test_middlewares.py::test_caching_json_write",
+    "tests/test_middlewares.py::test_caching_write",
+    "tests/test_middlewares.py::test_caching_write_many",
+    "tests/test_middlewares.py::test_nested"
+  ],
+  "PASS_TO_PASS_count": 197,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "comparison",
+      "line": 110
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "off_by_one",
+      "line": 107
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 2,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

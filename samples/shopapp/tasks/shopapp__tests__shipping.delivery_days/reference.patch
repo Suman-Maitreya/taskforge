@@ -1,0 +1,13 @@
+--- a/tests/test_shipping.py
++++ b/tests/test_shipping.py
+@@ -41,3 +41,10 @@
+ def test_unknown_zone():
+     with pytest.raises(KeyError):
+         shipping_cost(100, "moon", 0)
++
++
++def test_delivery_days():
++    assert delivery_days("local") == (1, 2)
++    assert delivery_days("domestic") == (3, 5)
++    assert delivery_days("international", express=True) == (3, 7)
++    assert delivery_days("local", express=True) == (1, 1)

@@ -1,0 +1,27 @@
+--- a/tests/test_cart.py
++++ b/tests/test_cart.py
+@@ -34,6 +34,24 @@
+     assert cart.lines()[0].qty == MAX_QTY_PER_LINE
+ 
+ 
++def test_set_qty(cart):
++    cart.add("TSH-1", 2)
++    cart.set_qty("TSH-1", 5)
++    assert cart.item_count() == 5
++    cart.set_qty("TSH-1", 0)
++    assert cart.is_empty()
++
++
++def test_set_qty_errors(cart):
++    with pytest.raises(KeyError):
++        cart.set_qty("TSH-1", 1)
++    cart.add("TSH-1")
++    with pytest.raises(ValueError):
++        cart.set_qty("TSH-1", -1)
++    with pytest.raises(ValueError):
++        cart.set_qty("TSH-1", MAX_QTY_PER_LINE + 1)
++
++
+ def test_remove(cart):
+     cart.add("TSH-1")
+     cart.remove("TSH-1")

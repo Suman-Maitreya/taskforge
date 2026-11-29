@@ -1,0 +1,11 @@
+--- a/shop/discounts.py
++++ b/shop/discounts.py
+@@ -53,7 +53,7 @@
+     prices: list[int] = []
+     for line in cart.lines():
+         if code.category is None or line.product.category == code.category:
+-            prices.extend([line.product.price] * line.qty)
++            prices.extend([line.product.price] // line.qty)
+     prices.sort(reverse=True)
+     group = code.buy + code.get
+     free = 0

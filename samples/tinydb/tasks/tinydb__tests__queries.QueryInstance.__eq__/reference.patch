@@ -1,0 +1,97 @@
+--- a/tests/test_queries.py
++++ b/tests/test_queries.py
+@@ -8,6 +8,24 @@
+ def test_no_path():
+     with pytest.raises(ValueError):
+         _ = Query() == 2
++
++
++def test_path_exists():
++    query = Query()['value'].exists()
++    assert query == where('value').exists()
++    assert query({'value': 1})
++    assert not query({'something': 1})
++    assert hash(query)
++    assert hash(query) != hash(where('asd'))
++
++    query = Query()['value']['val'].exists()
++    assert query == where('value')['val'].exists()
++    assert query({'value': {'val': 2}})
++    assert not query({'value': 1})
++    assert not query({'value': {'asd': 1}})
++    assert not query({'something': 1})
++    assert hash(query)
++    assert hash(query) != hash(where('asd'))
+ 
+ 
+ def test_path_and():
+@@ -330,6 +348,25 @@
+     assert not query({'key1': 'value 3'})
+ 
+ 
++def test_hash():
++    d = {
++        Query().key1 == 2: True,
++        Query().key1.key2.key3.exists(): True,
++        Query().key1.exists() & Query().key2.exists(): True,
++        Query().key1.exists() | Query().key2.exists(): True,
++    }
++
++    assert (Query().key1 == 2) in d
++    assert (Query().key1.key2.key3.exists()) in d
++    assert (Query()['key1.key2'].key3.exists()) not in d
++
++    # Commutative property of & and |
++    assert (Query().key1.exists() & Query().key2.exists()) in d
++    assert (Query().key2.exists() & Query().key1.exists()) in d
++    assert (Query().key1.exists() | Query().key2.exists()) in d
++    assert (Query().key2.exists() | Query().key1.exists()) in d
++
++
+ def test_orm_usage():
+     data = {'name': 'John', 'age': {'year': 2000}}
+ 
+@@ -372,6 +409,12 @@
+     assert query({})
+ 
+ 
++def test_equality():
++    q = Query()
++    assert (q.foo == 2) != 0
++    assert (q.foo == 'yes') != ''
++
++
+ def test_empty_query_error():
+     with pytest.raises(RuntimeError, match='Empty query was evaluated'):
+         Query()({})
+--- a/tests/test_tinydb.py
++++ b/tests/test_tinydb.py
+@@ -334,6 +334,28 @@
+ 
+     # Make sure we didn't break anything
+     assert db.insert({'check': '_next_id'}) == 6
++
++
++def test_search(db: TinyDB):
++    assert not db._query_cache
++    assert len(db.search(where('int') == 1)) == 3
++
++    assert len(db._query_cache) == 1
++    assert len(db.search(where('int') == 1)) == 3  # Query result from cache
++
++
++def test_search_path(db: TinyDB):
++    assert not db._query_cache
++    assert len(db.search(where('int').exists())) == 3
++    assert len(db._query_cache) == 1
++
++    assert len(db.search(where('asd').exists())) == 0
++    assert len(db.search(where('int').exists())) == 3  # Query result from cache
++
++
++def test_search_no_results_cache(db: TinyDB):
++    assert len(db.search(where('missing').exists())) == 0
++    assert len(db.search(where('missing').exists())) == 0
+ 
+ 
+ def test_get(db: TinyDB):

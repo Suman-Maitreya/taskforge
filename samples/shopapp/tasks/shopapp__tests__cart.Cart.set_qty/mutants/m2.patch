@@ -1,0 +1,11 @@
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -45,7 +45,7 @@
+             raise KeyError(sku)
+         if qty < 0 or qty > MAX_QTY_PER_LINE:
+             raise ValueError("quantity out of range")
+-        if qty == 0:
++        if qty != 0:
+             del self._lines[sku]
+         else:
+             self._lines[sku].qty = qty
