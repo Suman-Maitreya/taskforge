@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from fnmatch import fnmatch
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -31,6 +32,7 @@ class Target:
     def source_files(self) -> list[str]:
         """Package source files, relative to the target root, in sorted order."""
         pkg = self.root / self.package
-        skip = set(self.meta.get("exclude", []))
+        skip = self.meta.get("exclude", [])
         files = (p.relative_to(self.root).as_posix() for p in pkg.rglob("*.py"))
-        return sorted(f for f in files if f not in skip)
+        # entries may be exact paths or glob patterns such as "pkg/tests/*"
+        return sorted(f for f in files if not any(fnmatch(f, pat) for pat in skip))
