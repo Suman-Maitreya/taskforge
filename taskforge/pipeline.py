@@ -59,9 +59,9 @@ def build(target_dir: str, out_dir: str, seed: int = 7, limit: int | None = None
     log("[3/7] Measuring the baseline (3 runs of the full suite) ...")
     base = Baseline.measure(target, runs=3)
     log(f"      {len(base.stable_pass)} stable tests, {len(base.flaky)} flaky, "
-        f"{len(base.broken)} failing in this environment (both excluded)")
+        f"{len(base.broken)} failing or skipped here (both excluded)")
     for t in sorted(base.broken):
-        log(f"      not passing here: {t} (check requirements.txt is installed)")
+        log(f"      not passing here: {t} (skipped on this Python, or a missing dependency)")
 
     log("[4/7] Removing and validating each feature ...")
     accepted, results = [], []
