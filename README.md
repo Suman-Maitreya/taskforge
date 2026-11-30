@@ -45,7 +45,11 @@ is kept.
    back to the template. Responses are cached in `cache/gemini/` by prompt hash, so reruns
    are byte-identical and cost nothing.
 7. **Package.** Each task folder holds `task.json`, `requirement.md`, `starter.patch` and
-   `reference.patch`. The run writes `summary.json` and a SHA-256 `manifest.json`.
+   `reference.patch` (write-tests tasks also hold their hidden `mutants/`). The run writes
+   `summary.json`, a SHA-256 `manifest.json` and `report.html`.
+8. **Report.** `report.html` is one self-contained page of evidence: how each task was
+   validated, what was rejected and why, task variety (files, difficulty, bug kinds) and the
+   manifest digest. With `--compare` it also checks a second run is byte-identical.
 
 ## Setup
 
@@ -93,6 +97,9 @@ python -m taskforge verify out/tinydb/tasks/tinydb__table.Table.remove --solutio
 # Grade tests someone wrote for a write-tests task: reports how many hidden bugs they catch
 python -m taskforge verify out/shopapp/tasks/shopapp__tests__money.split_evenly --target targets/shopapp --solution my_tests.patch
 
+# Evidence report for an output folder, optionally checking a rerun is identical
+python -m taskforge report out/tinydb --compare out/tinydb-rerun
+
 # Run TaskForge's own unit tests
 python -m pytest
 ```
@@ -132,7 +139,10 @@ working on a different domain with **no changes to TaskForge's code**.
   the shop app's tests that the factory found and reported instead of shipping a task.
 - Two runs gave the same digest `a8a8cae254412ec1...`.
 
-Sample output for both targets is in [`samples/`](samples).
+Sample output for both targets is in [`samples/`](samples). Open
+[`samples/tinydb/report.html`](samples/tinydb/report.html) or
+[`samples/shopapp/report.html`](samples/shopapp/report.html) in a browser for the evidence
+report; both confirm a second, separate run was byte-identical.
 
 ## Adding your own codebase
 
@@ -161,7 +171,7 @@ tests/            TaskForge's own unit tests
 ## Roadmap
 
 - Multi-function features.
-- HTML evidence report, Docker image.
+- Docker image.
 
 ## Credits
 
