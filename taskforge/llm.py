@@ -184,30 +184,36 @@ class Gemini:
                               "of this run. Re-run later: finished answers are cached.")
                 raise LLMError(self._dead) from None
 
-    def generate(self, prompt: str, system: str = "") -> str:
+    def generate(self, prompt: str, system: str = "", max_tokens: int = 2048,
+                 json_mode: bool = False) -> str:
         if self._dead:
             raise LLMError(self._dead)
         try:
-            return self._generate(prompt, system)
+            return self._generate(prompt, system, max_tokens, json_mode)
         except LLMError as e:
             if "HTTP 4" in str(e) and "HTTP 429" not in str(e):
                 self._dead = str(e)  # bad key or model: stop calling, use templates for the rest
             raise
 
-    def _cache_path(self, prompt: str, system: str) -> Path:
-        key = hashlib.sha256(f"{self.model}\n{system}\n{prompt}".encode()).hexdigest()[:24]
+    def _cache_path(self, prompt: str, system: str, settings: str = "") -> Path:
+        # settings is empty for the defaults, so older cache entries stay valid
+        key = hashlib.sha256(f"{self.model}\n{system}\n{prompt}{settings}".encode()).hexdigest()[:24]
         return self.cache_dir / f"{key}.json"
 
-    def _generate(self, prompt: str, system: str = "") -> str:
-        cached = self._cache_path(prompt, system)
+    def _generate(self, prompt: str, system: str = "", max_tokens: int = 2048,
+                  json_mode: bool = False) -> str:
+        settings = "" if (max_tokens, json_mode) == (2048, False) else f"\n[{max_tokens},{json_mode}]"
+        cached = self._cache_path(prompt, system, settings)
         if cached.is_file():
             self.cache_hits += 1
             return json.loads(cached.read_text(encoding="utf-8"))["text"]
         body = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0, "maxOutputTokens": 2048,
+            "generationConfig": {"temperature": 0, "maxOutputTokens": max_tokens,
                                  "thinkingConfig": {"thinkingBudget": 0}},
         }
+        if json_mode:
+            body["generationConfig"]["responseMimeType"] = "application/json"
         if system:
             body["systemInstruction"] = {"parts": [{"text": system}]}
         # Free-tier keys allow only a few requests per minute: space new calls out.
@@ -221,7 +227,7 @@ class Gemini:
             text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
         except (KeyError, IndexError):
             raise LLMError(f"unexpected Gemini response: {json.dumps(data)[:300]}") from None
-        cached = self._cache_path(prompt, system)  # the model may have changed (fallback)
+        cached = self._cache_path(prompt, system, settings)  # the model may have changed (fallback)
         cached.parent.mkdir(parents=True, exist_ok=True)
         cached.write_text(json.dumps({"model": self.model, "prompt_sha": cached.stem, "text": text},
                                      indent=1) + "\n", encoding="utf-8")
