@@ -95,6 +95,9 @@ python -m taskforge build --requirements gemini --out out/tinydb-gemini
 # The second target: a shop app with discount codes, tax and shipping (about 5 minutes)
 python -m taskforge build --target targets/shopapp
 
+# The third target: toolz 1.2.0, a real functional-programming library (about 10 minutes)
+python -m taskforge build --target targets/toolz
+
 # Only some task types (implement, bugfix, tests)
 python -m taskforge build --types implement
 python -m taskforge build --types bugfix,tests
@@ -152,10 +155,30 @@ working on a different domain with **no changes to TaskForge's code**.
   the shop app's tests that the factory found and reported instead of shipping a task.
 - Two runs gave the same digest `a8a8cae254412ec1...`.
 
-Sample output for both targets is in [`samples/`](samples). Open
-[`samples/tinydb/report.html`](samples/tinydb/report.html) or
-[`samples/shopapp/report.html`](samples/shopapp/report.html) in a browser for the evidence
-report; both confirm a second, separate run was byte-identical.
+### Third target: toolz 1.2.0 (seed 7)
+
+`targets/toolz` is [toolz](https://github.com/pytoolz/toolz), a widely used library of
+functional helpers (`groupby`, `merge_sorted`, `curry`, `compose`, `get_in` and so on),
+vendored unchanged from its PyPI sdist (SHA-256 in `TARGET.json`) with its own 187-test
+suite. Again, **no changes to the factory** beyond the target's `TARGET.json`.
+
+- 79 candidate features, 43 functions skipped.
+- **138 tasks accepted** in about 10 minutes: 62 implement-feature, 49 fix-bug and 27
+  write-tests. 43 easy, 41 medium, 27 hard. Bugs: 10 off-by-one, 9 `is`/`is not`,
+  8 comparison, 6 constant, 5 `and`/`or`, 5 dropped `not`, 3 arithmetic, 3 `in`/`not in`.
+- One injected bug in `partition_all` made the tests loop forever. The runner stops a run
+  after a time limit (`TASKFORGE_TEST_TIMEOUT`, default 120 seconds) and rejects the
+  candidate as "tests hang", so a task never ships with a bug that would hang a grader.
+- 3 injected bugs survived toolz's own suite (`curry.__init__`, `_restore_curry`,
+  `dissoc`): real gaps in the upstream tests, reported instead of shipped.
+- One test is skipped on Python before 3.14; it is excluded from the baseline.
+- Two runs gave the same digest `97f99e01025ccc67...`.
+
+Sample output for all three targets is in [`samples/`](samples). Open
+[`samples/tinydb/report.html`](samples/tinydb/report.html),
+[`samples/shopapp/report.html`](samples/shopapp/report.html) or
+[`samples/toolz/report.html`](samples/toolz/report.html) in a browser for the evidence
+report; each confirms a second, separate run was byte-identical.
 
 ## Adding your own codebase
 
@@ -164,11 +187,12 @@ Any Python project with a pytest suite works. Put it in `targets/<name>/` with a
 
 ```json
 {"name": "mylib", "version": "1.2.0", "package": "mylib", "tests": "tests",
- "exclude": ["mylib/_version.py"]}
+ "exclude": ["mylib/_version.py", "mylib/vendored/*"]}
 ```
 
 Then run `python -m taskforge build --target targets/<name>`. The suite must pass cleanly
-first; TaskForge checks this and stops if it does not.
+first; TaskForge checks this and stops if it does not. `exclude` takes exact paths or glob
+patterns for files that should not become tasks.
 
 ## Layout
 
@@ -177,6 +201,7 @@ taskforge/        the factory (target, testmap, candidates, remove, mutate, writ
                   requirement, package, manifest, pipeline, verify, cli)
 targets/tinydb/   pinned copy of TinyDB 4.8.2 (MIT) with its tests and TARGET.json
 targets/shopapp/  the shop app target with its tests and TARGET.json
+targets/toolz/    pinned copy of toolz 1.2.0 (BSD-3-Clause) with its tests and TARGET.json
 samples/          example output, checked in
 tests/            TaskForge's own unit tests
 ```
@@ -188,3 +213,5 @@ tests/            TaskForge's own unit tests
 ## Credits
 
 TinyDB is by Markus Siemens and contributors, MIT licence (see `targets/tinydb/LICENSE`).
+toolz is copyright Matthew Rocklin and contributors, BSD-3-Clause
+licence (see `targets/toolz/LICENSE.txt`).
