@@ -61,6 +61,18 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+### Or with Docker
+
+```bash
+docker build -t taskforge .          # also runs TaskForge's own tests
+docker run --rm -v "$PWD/out:/app/out" taskforge build --target targets/shopapp
+docker run --rm -v "$PWD/out:/app/out" taskforge build --target targets/tinydb
+```
+
+On Windows PowerShell use `-v "${PWD}/out:/app/out"`. Output lands in `out/` on your machine.
+Checked on 30 Nov 2026: the shop app build inside the container gave the same digest
+(`a8a8cae254412ec1...`) as the checked-in sample.
+
 ### Gemini key (optional)
 
 Copy `.env.example` to `.env` and put your key after `GEMINI_API_KEY=`. `.env` is ignored by
@@ -118,7 +130,8 @@ python -m pytest
   - **10 write-tests** tasks, each with 2 to 4 hidden mutants that the rest of the suite
     misses. 24 functions had fewer than 2 catchable mutants and 8 had tests too many or
     too spread out to remove cleanly.
-- **Repeatable:** runs on two different machines (Linux cloud on Python 3.13, and a Windows
+- **Repeatable:** a fresh clone in a new virtual environment and a Docker container both
+  reproduced the checked-in shop app sample digest exactly (30 Nov 2026). Earlier, runs on two different machines (Linux cloud on Python 3.13, and a Windows
   laptop) produced byte-identical output, checked on 28 Nov 2026 for implement-feature tasks.
   The current sample digest (all three types, template requirements) is `44e9679310d5fe0d...`.
 
@@ -171,7 +184,6 @@ tests/            TaskForge's own unit tests
 ## Roadmap
 
 - Multi-function features.
-- Docker image.
 
 ## Credits
 
