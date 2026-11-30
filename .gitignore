@@ -8,3 +8,4 @@ __pycache__/
 venv/
 out/
 *.egg-info/
+!targets/toolz/toolz.egg-info/

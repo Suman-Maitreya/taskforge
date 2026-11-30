@@ -1,0 +1,17 @@
+{
+  "name": "toolz",
+  "version": "1.2.0",
+  "license": "BSD-3-Clause",
+  "source": "https://pypi.org/project/toolz/1.2.0/ (sdist toolz-1.2.0.tar.gz)",
+  "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490",
+  "package": "toolz",
+  "tests": "toolz/tests",
+  "exclude": [
+    "toolz/tests/*",
+    "toolz/sandbox/*",
+    "toolz/curried/*",
+    "toolz/_signatures.py",
+    "toolz/compatibility.py",
+    "toolz/_version.py"
+  ]
+}
