@@ -13,6 +13,9 @@ def pytest_runtest_logreport(report):
         return
     # A test's outcome is its call phase, unless setup or teardown failed.
     if report.when == "call" or (report.when in ("setup", "teardown") and report.outcome != "passed"):
-        outcome = report.outcome if report.when == "call" else "error"
+        if report.when == "call" or report.skipped:
+            outcome = report.outcome  # a skip raised in setup (skipif) is a skip, not an error
+        else:
+            outcome = "error"
         with open(path, "a", encoding="utf-8") as fh:
             fh.write(json.dumps({"nodeid": report.nodeid, "outcome": outcome}) + "\n")

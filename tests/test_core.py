@@ -125,3 +125,12 @@ def test_run_tests_marks_a_hanging_suite_as_timed_out(tmp_path):
     assert run.timed_out
     assert TIMEOUT_NODE in run.failed()
     assert not run.passed()
+
+
+def test_a_skipif_test_is_reported_as_skipped(tmp_path):
+    from taskforge.runner import run_tests
+    (tmp_path / "test_skip.py").write_text(
+        "import pytest\n\n@pytest.mark.skipif(True, reason='x')\ndef test_s():\n    pass\n")
+    run = run_tests(tmp_path, ["test_skip.py"])
+    assert run.outcomes == {"test_skip.py::test_s": "skipped"}
+    assert not run.failed()
