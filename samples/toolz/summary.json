@@ -1,0 +1,2539 @@
+{
+  "taskforge_version": "0.1.0",
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "seed": 7,
+  "limit": null,
+  "hide_docstrings": false,
+  "requirements": "template",
+  "baseline": {
+    "stable_tests": 187,
+    "flaky_tests": [],
+    "failing_in_environment": [
+      "toolz/tests/test_functoolz.py::test_compose_annotations_formats"
+    ],
+    "runs": 3
+  },
+  "functions_skipped": [
+    {
+      "file": "toolz/dicttoolz.py",
+      "qualname": "assoc_in",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "identity",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "instanceproperty",
+      "reason": "no test executes it"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "InstanceProperty.__init__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "InstanceProperty.__reduce__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "curry.func",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "curry.args",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "curry.keywords",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "curry.func_name",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "curry.__str__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "curry.__repr__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "curry.__eq__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "curry.__ne__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "curry.bind",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "curry.call",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "_InstanceAnnotations.__init__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "_InstanceAnnotations.__get__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "Compose.__getstate__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "Compose.__setstate__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "Compose.__repr__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "Compose.__ne__",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "Compose.__hash__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "Compose.__get__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "compose_left",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "complement",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "juxt.__call__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "juxt.__getstate__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "juxt.__setstate__",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "do",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "flip",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "qualname": "return_none",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/itertoolz.py",
+      "qualname": "remove",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/itertoolz.py",
+      "qualname": "take",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/itertoolz.py",
+      "qualname": "drop",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/itertoolz.py",
+      "qualname": "take_nth",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/itertoolz.py",
+      "qualname": "first",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/itertoolz.py",
+      "qualname": "last",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/itertoolz.py",
+      "qualname": "concat",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/itertoolz.py",
+      "qualname": "concatv",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/itertoolz.py",
+      "qualname": "mapcat",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/itertoolz.py",
+      "qualname": "cons",
+      "reason": "too small (1 lines)"
+    },
+    {
+      "file": "toolz/itertoolz.py",
+      "qualname": "sliding_window",
+      "reason": "too small (2 lines)"
+    },
+    {
+      "file": "toolz/recipes.py",
+      "qualname": "partitionby",
+      "reason": "too small (1 lines)"
+    }
+  ],
+  "task_types": [
+    "implement",
+    "bugfix",
+    "tests"
+  ],
+  "candidates_validated": [
+    {
+      "id": "toolz__functoolz.is_arity",
+      "file": "toolz/functoolz.py",
+      "symbol": "is_arity",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 13
+    },
+    {
+      "id": "toolz____init__.__getattr__",
+      "file": "toolz/__init__.py",
+      "symbol": "__getattr__",
+      "accepted": false,
+      "reason": "no test notices the removal",
+      "fail_to_pass": 0
+    },
+    {
+      "id": "toolz__functoolz.juxt.__init__",
+      "file": "toolz/functoolz.py",
+      "symbol": "juxt.__init__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__functoolz.curry.__signature__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__signature__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 6
+    },
+    {
+      "id": "toolz__itertoolz.groupby",
+      "file": "toolz/itertoolz.py",
+      "symbol": "groupby",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 9
+    },
+    {
+      "id": "toolz__itertoolz.isiterable",
+      "file": "toolz/itertoolz.py",
+      "symbol": "isiterable",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__functoolz.curry.__hash__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__hash__",
+      "accepted": false,
+      "reason": "no test notices the removal",
+      "fail_to_pass": 0
+    },
+    {
+      "id": "toolz__itertoolz._get",
+      "file": "toolz/itertoolz.py",
+      "symbol": "_get",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__functoolz.Compose.__eq__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__eq__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__functoolz.thread_last",
+      "file": "toolz/functoolz.py",
+      "symbol": "thread_last",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__functoolz.apply",
+      "file": "toolz/functoolz.py",
+      "symbol": "apply",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__itertoolz.interpose",
+      "file": "toolz/itertoolz.py",
+      "symbol": "interpose",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__functoolz.curry._should_curry",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry._should_curry",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 25
+    },
+    {
+      "id": "toolz__functoolz.curry.__reduce__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__reduce__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 5
+    },
+    {
+      "id": "toolz__itertoolz.partition_all",
+      "file": "toolz/itertoolz.py",
+      "symbol": "partition_all",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__functoolz.has_varargs",
+      "file": "toolz/functoolz.py",
+      "symbol": "has_varargs",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 32
+    },
+    {
+      "id": "toolz__functoolz.Compose._combined_annotations",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose._combined_annotations",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__functoolz.pipe",
+      "file": "toolz/functoolz.py",
+      "symbol": "pipe",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__dicttoolz.merge_with",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "merge_with",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 9
+    },
+    {
+      "id": "toolz__dicttoolz.valmap",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "valmap",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 4
+    },
+    {
+      "id": "toolz__functoolz.curry.__init__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__init__",
+      "accepted": false,
+      "reason": "no test notices the removal",
+      "fail_to_pass": 0
+    },
+    {
+      "id": "toolz__functoolz.InstanceProperty.__get__",
+      "file": "toolz/functoolz.py",
+      "symbol": "InstanceProperty.__get__",
+      "accepted": false,
+      "reason": "no test notices the removal",
+      "fail_to_pass": 0
+    },
+    {
+      "id": "toolz__itertoolz.iterate",
+      "file": "toolz/itertoolz.py",
+      "symbol": "iterate",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__functoolz.excepts.__call__",
+      "file": "toolz/functoolz.py",
+      "symbol": "excepts.__call__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__functoolz.memoize",
+      "file": "toolz/functoolz.py",
+      "symbol": "memoize",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 10
+    },
+    {
+      "id": "toolz__dicttoolz._get_factory",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "_get_factory",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 26
+    },
+    {
+      "id": "toolz__utils.raises",
+      "file": "toolz/utils.py",
+      "symbol": "raises",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 25
+    },
+    {
+      "id": "toolz__functoolz.num_required_args",
+      "file": "toolz/functoolz.py",
+      "symbol": "num_required_args",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 18
+    },
+    {
+      "id": "toolz__functoolz._check_sigspec",
+      "file": "toolz/functoolz.py",
+      "symbol": "_check_sigspec",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 49
+    },
+    {
+      "id": "toolz__functoolz.Compose.__init__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__init__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 7
+    },
+    {
+      "id": "toolz__itertoolz.random_sample",
+      "file": "toolz/itertoolz.py",
+      "symbol": "random_sample",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__functoolz._restore_curry",
+      "file": "toolz/functoolz.py",
+      "symbol": "_restore_curry",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 4
+    },
+    {
+      "id": "toolz__itertoolz.reduceby",
+      "file": "toolz/itertoolz.py",
+      "symbol": "reduceby",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 3
+    },
+    {
+      "id": "toolz__itertoolz.topk",
+      "file": "toolz/itertoolz.py",
+      "symbol": "topk",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__itertoolz.partition",
+      "file": "toolz/itertoolz.py",
+      "symbol": "partition",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__recipes.countby",
+      "file": "toolz/recipes.py",
+      "symbol": "countby",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__itertoolz._merge_sorted_binary",
+      "file": "toolz/itertoolz.py",
+      "symbol": "_merge_sorted_binary",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__itertoolz.nth",
+      "file": "toolz/itertoolz.py",
+      "symbol": "nth",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__functoolz.excepts.__doc__",
+      "file": "toolz/functoolz.py",
+      "symbol": "excepts.__doc__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__itertoolz.tail",
+      "file": "toolz/itertoolz.py",
+      "symbol": "tail",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__functoolz.curry.__call__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__call__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 35
+    },
+    {
+      "id": "toolz__functoolz.Compose.__name__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__name__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__itertoolz.join",
+      "file": "toolz/itertoolz.py",
+      "symbol": "join",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 7
+    },
+    {
+      "id": "toolz__itertoolz.isdistinct",
+      "file": "toolz/itertoolz.py",
+      "symbol": "isdistinct",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__dicttoolz.assoc",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "assoc",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 3
+    },
+    {
+      "id": "toolz__itertoolz.frequencies",
+      "file": "toolz/itertoolz.py",
+      "symbol": "frequencies",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__itertoolz.unique",
+      "file": "toolz/itertoolz.py",
+      "symbol": "unique",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__functoolz.compose",
+      "file": "toolz/functoolz.py",
+      "symbol": "compose",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 7
+    },
+    {
+      "id": "toolz__itertoolz.accumulate",
+      "file": "toolz/itertoolz.py",
+      "symbol": "accumulate",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__itertoolz.getter",
+      "file": "toolz/itertoolz.py",
+      "symbol": "getter",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 8
+    },
+    {
+      "id": "toolz__itertoolz.interleave",
+      "file": "toolz/itertoolz.py",
+      "symbol": "interleave",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__functoolz.has_keywords",
+      "file": "toolz/functoolz.py",
+      "symbol": "has_keywords",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 16
+    },
+    {
+      "id": "toolz__itertoolz.peekn",
+      "file": "toolz/itertoolz.py",
+      "symbol": "peekn",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__functoolz.is_partial_args",
+      "file": "toolz/functoolz.py",
+      "symbol": "is_partial_args",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 31
+    },
+    {
+      "id": "toolz__functoolz.Compose.__call__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__call__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 6
+    },
+    {
+      "id": "toolz__itertoolz.pluck",
+      "file": "toolz/itertoolz.py",
+      "symbol": "pluck",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__functoolz.excepts.__name__",
+      "file": "toolz/functoolz.py",
+      "symbol": "excepts.__name__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__itertoolz.count",
+      "file": "toolz/itertoolz.py",
+      "symbol": "count",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__dicttoolz.dissoc",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "dissoc",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 4
+    },
+    {
+      "id": "toolz__itertoolz.second",
+      "file": "toolz/itertoolz.py",
+      "symbol": "second",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 5
+    },
+    {
+      "id": "toolz__functoolz.excepts.__init__",
+      "file": "toolz/functoolz.py",
+      "symbol": "excepts.__init__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__dicttoolz.itemfilter",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "itemfilter",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 3
+    },
+    {
+      "id": "toolz__functoolz.Compose.__doc__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__doc__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__dicttoolz.keymap",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "keymap",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 4
+    },
+    {
+      "id": "toolz__itertoolz.diff",
+      "file": "toolz/itertoolz.py",
+      "symbol": "diff",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__itertoolz.get",
+      "file": "toolz/itertoolz.py",
+      "symbol": "get",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__dicttoolz.update_in",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "update_in",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 6
+    },
+    {
+      "id": "toolz__dicttoolz.get_in",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "get_in",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__functoolz.curry.__get__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__get__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__itertoolz.merge_sorted",
+      "file": "toolz/itertoolz.py",
+      "symbol": "merge_sorted",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__dicttoolz.keyfilter",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "keyfilter",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 3
+    },
+    {
+      "id": "toolz__functoolz.thread_first",
+      "file": "toolz/functoolz.py",
+      "symbol": "thread_first",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__dicttoolz.valfilter",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "valfilter",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 4
+    },
+    {
+      "id": "toolz__itertoolz.peek",
+      "file": "toolz/itertoolz.py",
+      "symbol": "peek",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__dicttoolz.merge",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "merge",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 14
+    },
+    {
+      "id": "toolz__dicttoolz.itemmap",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "itemmap",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "fail_to_pass": 4
+    },
+    {
+      "id": "toolz__itertoolz._merge_sorted_binary_key",
+      "file": "toolz/itertoolz.py",
+      "symbol": "_merge_sorted_binary_key",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 1
+    },
+    {
+      "id": "toolz__functoolz.Compose.__signature__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__signature__",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 2
+    },
+    {
+      "id": "toolz__functoolz.is_valid_args",
+      "file": "toolz/functoolz.py",
+      "symbol": "is_valid_args",
+      "accepted": true,
+      "reason": "ok",
+      "fail_to_pass": 24
+    }
+  ],
+  "bug_candidates_validated": [
+    {
+      "id": "toolz__fixbug__functoolz.is_arity",
+      "file": "toolz/functoolz.py",
+      "symbol": "is_arity",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@1029",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug____init__.__getattr__",
+      "file": "toolz/__init__.py",
+      "symbol": "__getattr__",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@26",
+          "reason": "breaks tests beyond the feature (core code)"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.juxt.__init__",
+      "file": "toolz/functoolz.py",
+      "symbol": "juxt.__init__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "negation@759",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.curry.__signature__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__signature__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@240",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.groupby",
+      "file": "toolz/itertoolz.py",
+      "symbol": "groupby",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "negation@96",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.isiterable",
+      "file": "toolz/itertoolz.py",
+      "symbol": "isiterable",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@284",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.curry.__hash__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__hash__",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__itertoolz._get",
+      "file": "toolz/itertoolz.py",
+      "symbol": "_get",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__functoolz.Compose.__eq__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__eq__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@550",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.thread_last",
+      "file": "toolz/functoolz.py",
+      "symbol": "thread_last",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@114",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.apply",
+      "file": "toolz/functoolz.py",
+      "symbol": "apply",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@43",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.interpose",
+      "file": "toolz/itertoolz.py",
+      "symbol": "interpose",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__functoolz.curry._should_curry",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry._should_curry",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@318",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.curry.__reduce__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__reduce__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@366",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.partition_all",
+      "file": "toolz/itertoolz.py",
+      "symbol": "partition_all",
+      "accepted": false,
+      "reason": "tests hang with this bug",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@746",
+          "reason": "tests hang with this bug"
+        },
+        {
+          "mutation": "arithmetic@751",
+          "reason": "tests hang with this bug"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.has_varargs",
+      "file": "toolz/functoolz.py",
+      "symbol": "has_varargs",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@972",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.Compose._combined_annotations",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose._combined_annotations",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@595",
+          "reason": "no test notices the bug"
+        },
+        {
+          "mutation": "identity@614",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.pipe",
+      "file": "toolz/functoolz.py",
+      "symbol": "pipe",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__dicttoolz.merge_with",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "merge_with",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@58",
+          "reason": "breaks tests beyond the feature (core code)"
+        },
+        {
+          "mutation": "off_by_one@58",
+          "reason": "breaks tests beyond the feature (core code)"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__dicttoolz.valmap",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "valmap",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__functoolz.curry.__init__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__init__",
+      "accepted": false,
+      "reason": "no test notices the bug",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@200",
+          "reason": "no test notices the bug"
+        },
+        {
+          "mutation": "boolean@207",
+          "reason": "no test notices the bug"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.InstanceProperty.__get__",
+      "file": "toolz/functoolz.py",
+      "symbol": "InstanceProperty.__get__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@160",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.iterate",
+      "file": "toolz/itertoolz.py",
+      "symbol": "iterate",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@657",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.excepts.__call__",
+      "file": "toolz/functoolz.py",
+      "symbol": "excepts.__call__",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__functoolz.memoize",
+      "file": "toolz/functoolz.py",
+      "symbol": "memoize",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@439",
+          "reason": "no test notices the bug"
+        },
+        {
+          "mutation": "identity@434",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__dicttoolz._get_factory",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "_get_factory",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@15",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__utils.raises",
+      "file": "toolz/utils.py",
+      "symbol": "raises",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@4",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.num_required_args",
+      "file": "toolz/functoolz.py",
+      "symbol": "num_required_args",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@965",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz._check_sigspec",
+      "file": "toolz/functoolz.py",
+      "symbol": "_check_sigspec",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@930",
+          "reason": "no test notices the bug"
+        },
+        {
+          "mutation": "membership@927",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.Compose.__init__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__init__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@501",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.random_sample",
+      "file": "toolz/itertoolz.py",
+      "symbol": "random_sample",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@1062",
+          "reason": "no test notices the bug"
+        },
+        {
+          "mutation": "negation@1058",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz._restore_curry",
+      "file": "toolz/functoolz.py",
+      "symbol": "_restore_curry",
+      "accepted": false,
+      "reason": "no test notices the bug",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@388",
+          "reason": "no test notices the bug"
+        },
+        {
+          "mutation": "off_by_one@381",
+          "reason": "no test notices the bug"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.reduceby",
+      "file": "toolz/itertoolz.py",
+      "symbol": "reduceby",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@614",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.topk",
+      "file": "toolz/itertoolz.py",
+      "symbol": "topk",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@985",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.partition",
+      "file": "toolz/itertoolz.py",
+      "symbol": "partition",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@701",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__recipes.countby",
+      "file": "toolz/recipes.py",
+      "symbol": "countby",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "negation@21",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz._merge_sorted_binary",
+      "file": "toolz/itertoolz.py",
+      "symbol": "_merge_sorted_binary",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@139",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.nth",
+      "file": "toolz/itertoolz.py",
+      "symbol": "nth",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__functoolz.excepts.__doc__",
+      "file": "toolz/functoolz.py",
+      "symbol": "excepts.__doc__",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.tail",
+      "file": "toolz/itertoolz.py",
+      "symbol": "tail",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "arithmetic@336",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.curry.__call__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__call__",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__functoolz.Compose.__name__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__name__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "arithmetic@539",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.join",
+      "file": "toolz/itertoolz.py",
+      "symbol": "join",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "membership@895",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.isdistinct",
+      "file": "toolz/itertoolz.py",
+      "symbol": "isdistinct",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@300",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__dicttoolz.assoc",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "assoc",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.frequencies",
+      "file": "toolz/itertoolz.py",
+      "symbol": "frequencies",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@548",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.unique",
+      "file": "toolz/itertoolz.py",
+      "symbol": "unique",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "membership@265",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.compose",
+      "file": "toolz/functoolz.py",
+      "symbol": "compose",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@672",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.accumulate",
+      "file": "toolz/itertoolz.py",
+      "symbol": "accumulate",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@58",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.getter",
+      "file": "toolz/itertoolz.py",
+      "symbol": "getter",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@806",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.interleave",
+      "file": "toolz/itertoolz.py",
+      "symbol": "interleave",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@232",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.has_keywords",
+      "file": "toolz/functoolz.py",
+      "symbol": "has_keywords",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@981",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.peekn",
+      "file": "toolz/itertoolz.py",
+      "symbol": "peekn",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__functoolz.is_partial_args",
+      "file": "toolz/functoolz.py",
+      "symbol": "is_partial_args",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "constant@1005",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.Compose.__call__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__call__",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.pluck",
+      "file": "toolz/itertoolz.py",
+      "symbol": "pluck",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@795",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.excepts.__name__",
+      "file": "toolz/functoolz.py",
+      "symbol": "excepts.__name__",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.count",
+      "file": "toolz/itertoolz.py",
+      "symbol": "count",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@769",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__dicttoolz.dissoc",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "dissoc",
+      "accepted": false,
+      "reason": "no test notices the bug",
+      "mutants_tried": [
+        {
+          "mutation": "membership@220",
+          "reason": "breaks tests beyond the feature (core code)"
+        },
+        {
+          "mutation": "comparison@217",
+          "reason": "no test notices the bug"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.second",
+      "file": "toolz/itertoolz.py",
+      "symbol": "second",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__functoolz.excepts.__init__",
+      "file": "toolz/functoolz.py",
+      "symbol": "excepts.__init__",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__dicttoolz.itemfilter",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "itemfilter",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__functoolz.Compose.__doc__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__doc__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "negation@520",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__dicttoolz.keymap",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "keymap",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.diff",
+      "file": "toolz/itertoolz.py",
+      "symbol": "diff",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "boolean@947",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.get",
+      "file": "toolz/itertoolz.py",
+      "symbol": "get",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "comparison@465",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__dicttoolz.update_in",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "update_in",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "mutants_tried": [
+        {
+          "mutation": "membership@296",
+          "reason": "breaks tests beyond the feature (core code)"
+        },
+        {
+          "mutation": "membership@286",
+          "reason": "breaks tests beyond the feature (core code)"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__dicttoolz.get_in",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "get_in",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__functoolz.curry.__get__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__get__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@344",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.merge_sorted",
+      "file": "toolz/itertoolz.py",
+      "symbol": "merge_sorted",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@123",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__dicttoolz.keyfilter",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "keyfilter",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__functoolz.thread_first",
+      "file": "toolz/functoolz.py",
+      "symbol": "thread_first",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@75",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__dicttoolz.valfilter",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "valfilter",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__itertoolz.peek",
+      "file": "toolz/itertoolz.py",
+      "symbol": "peek",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__dicttoolz.merge",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "merge",
+      "accepted": false,
+      "reason": "breaks tests beyond the feature (core code)",
+      "mutants_tried": [
+        {
+          "mutation": "negation@33",
+          "reason": "breaks tests beyond the feature (core code)"
+        },
+        {
+          "mutation": "comparison@33",
+          "reason": "breaks tests beyond the feature (core code)"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__dicttoolz.itemmap",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "itemmap",
+      "accepted": false,
+      "reason": "no mutable code in the body",
+      "mutants_tried": []
+    },
+    {
+      "id": "toolz__fixbug__itertoolz._merge_sorted_binary_key",
+      "file": "toolz/itertoolz.py",
+      "symbol": "_merge_sorted_binary_key",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "off_by_one@183",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.Compose.__signature__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__signature__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "arithmetic@571",
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "toolz__fixbug__functoolz.is_valid_args",
+      "file": "toolz/functoolz.py",
+      "symbol": "is_valid_args",
+      "accepted": true,
+      "reason": "ok",
+      "mutants_tried": [
+        {
+          "mutation": "identity@988",
+          "reason": "ok"
+        }
+      ]
+    }
+  ],
+  "test_candidates_validated": [
+    {
+      "id": "toolz__tests__functoolz.is_arity",
+      "file": "toolz/functoolz.py",
+      "symbol": "is_arity",
+      "accepted": false,
+      "reason": "tests spread over 4 files",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.juxt.__init__",
+      "file": "toolz/functoolz.py",
+      "symbol": "juxt.__init__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.curry.__signature__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__signature__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.groupby",
+      "file": "toolz/itertoolz.py",
+      "symbol": "groupby",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.isiterable",
+      "file": "toolz/itertoolz.py",
+      "symbol": "isiterable",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 2,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz._get",
+      "file": "toolz/itertoolz.py",
+      "symbol": "_get",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.Compose.__eq__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__eq__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 2,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.thread_last",
+      "file": "toolz/functoolz.py",
+      "symbol": "thread_last",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.apply",
+      "file": "toolz/functoolz.py",
+      "symbol": "apply",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.interpose",
+      "file": "toolz/itertoolz.py",
+      "symbol": "interpose",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.curry._should_curry",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry._should_curry",
+      "accepted": false,
+      "reason": "too many tests to remove (25)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.curry.__reduce__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__reduce__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.partition_all",
+      "file": "toolz/itertoolz.py",
+      "symbol": "partition_all",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.has_varargs",
+      "file": "toolz/functoolz.py",
+      "symbol": "has_varargs",
+      "accepted": false,
+      "reason": "too many tests to remove (32)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.Compose._combined_annotations",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose._combined_annotations",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.pipe",
+      "file": "toolz/functoolz.py",
+      "symbol": "pipe",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.iterate",
+      "file": "toolz/itertoolz.py",
+      "symbol": "iterate",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.excepts.__call__",
+      "file": "toolz/functoolz.py",
+      "symbol": "excepts.__call__",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.memoize",
+      "file": "toolz/functoolz.py",
+      "symbol": "memoize",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.num_required_args",
+      "file": "toolz/functoolz.py",
+      "symbol": "num_required_args",
+      "accepted": false,
+      "reason": "too many tests to remove (18)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz._check_sigspec",
+      "file": "toolz/functoolz.py",
+      "symbol": "_check_sigspec",
+      "accepted": false,
+      "reason": "too many tests to remove (49)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.Compose.__init__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__init__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 2,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.random_sample",
+      "file": "toolz/itertoolz.py",
+      "symbol": "random_sample",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz._restore_curry",
+      "file": "toolz/functoolz.py",
+      "symbol": "_restore_curry",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.reduceby",
+      "file": "toolz/itertoolz.py",
+      "symbol": "reduceby",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.topk",
+      "file": "toolz/itertoolz.py",
+      "symbol": "topk",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.partition",
+      "file": "toolz/itertoolz.py",
+      "symbol": "partition",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 2,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__recipes.countby",
+      "file": "toolz/recipes.py",
+      "symbol": "countby",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz._merge_sorted_binary",
+      "file": "toolz/itertoolz.py",
+      "symbol": "_merge_sorted_binary",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.nth",
+      "file": "toolz/itertoolz.py",
+      "symbol": "nth",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.excepts.__doc__",
+      "file": "toolz/functoolz.py",
+      "symbol": "excepts.__doc__",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.tail",
+      "file": "toolz/itertoolz.py",
+      "symbol": "tail",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.curry.__call__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__call__",
+      "accepted": false,
+      "reason": "too many tests to remove (35)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.Compose.__name__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__name__",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.join",
+      "file": "toolz/itertoolz.py",
+      "symbol": "join",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.isdistinct",
+      "file": "toolz/itertoolz.py",
+      "symbol": "isdistinct",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.frequencies",
+      "file": "toolz/itertoolz.py",
+      "symbol": "frequencies",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.unique",
+      "file": "toolz/itertoolz.py",
+      "symbol": "unique",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.compose",
+      "file": "toolz/functoolz.py",
+      "symbol": "compose",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.accumulate",
+      "file": "toolz/itertoolz.py",
+      "symbol": "accumulate",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.getter",
+      "file": "toolz/itertoolz.py",
+      "symbol": "getter",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.interleave",
+      "file": "toolz/itertoolz.py",
+      "symbol": "interleave",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.has_keywords",
+      "file": "toolz/functoolz.py",
+      "symbol": "has_keywords",
+      "accepted": false,
+      "reason": "too many tests to remove (16)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.peekn",
+      "file": "toolz/itertoolz.py",
+      "symbol": "peekn",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.is_partial_args",
+      "file": "toolz/functoolz.py",
+      "symbol": "is_partial_args",
+      "accepted": false,
+      "reason": "too many tests to remove (31)",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.Compose.__call__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__call__",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.pluck",
+      "file": "toolz/itertoolz.py",
+      "symbol": "pluck",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.excepts.__name__",
+      "file": "toolz/functoolz.py",
+      "symbol": "excepts.__name__",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.count",
+      "file": "toolz/itertoolz.py",
+      "symbol": "count",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.second",
+      "file": "toolz/itertoolz.py",
+      "symbol": "second",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.excepts.__init__",
+      "file": "toolz/functoolz.py",
+      "symbol": "excepts.__init__",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.Compose.__doc__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__doc__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.diff",
+      "file": "toolz/itertoolz.py",
+      "symbol": "diff",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.get",
+      "file": "toolz/itertoolz.py",
+      "symbol": "get",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__dicttoolz.get_in",
+      "file": "toolz/dicttoolz.py",
+      "symbol": "get_in",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.curry.__get__",
+      "file": "toolz/functoolz.py",
+      "symbol": "curry.__get__",
+      "accepted": false,
+      "reason": "only 1 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.merge_sorted",
+      "file": "toolz/itertoolz.py",
+      "symbol": "merge_sorted",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.thread_first",
+      "file": "toolz/functoolz.py",
+      "symbol": "thread_first",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 3,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz.peek",
+      "file": "toolz/itertoolz.py",
+      "symbol": "peek",
+      "accepted": false,
+      "reason": "only 0 catchable mutants",
+      "mutants": 0,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__itertoolz._merge_sorted_binary_key",
+      "file": "toolz/itertoolz.py",
+      "symbol": "_merge_sorted_binary_key",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 4,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.Compose.__signature__",
+      "file": "toolz/functoolz.py",
+      "symbol": "Compose.__signature__",
+      "accepted": true,
+      "reason": "ok",
+      "mutants": 2,
+      "starter_kills": 0
+    },
+    {
+      "id": "toolz__tests__functoolz.is_valid_args",
+      "file": "toolz/functoolz.py",
+      "symbol": "is_valid_args",
+      "accepted": false,
+      "reason": "too many tests to remove (24)",
+      "mutants": 0,
+      "starter_kills": 0
+    }
+  ],
+  "tasks_accepted": [
+    "toolz__functoolz.is_arity",
+    "toolz__functoolz.juxt.__init__",
+    "toolz__functoolz.curry.__signature__",
+    "toolz__itertoolz.groupby",
+    "toolz__itertoolz.isiterable",
+    "toolz__itertoolz._get",
+    "toolz__functoolz.Compose.__eq__",
+    "toolz__functoolz.thread_last",
+    "toolz__functoolz.apply",
+    "toolz__itertoolz.interpose",
+    "toolz__functoolz.curry._should_curry",
+    "toolz__functoolz.curry.__reduce__",
+    "toolz__itertoolz.partition_all",
+    "toolz__functoolz.has_varargs",
+    "toolz__functoolz.Compose._combined_annotations",
+    "toolz__functoolz.pipe",
+    "toolz__itertoolz.iterate",
+    "toolz__functoolz.excepts.__call__",
+    "toolz__functoolz.memoize",
+    "toolz__functoolz.num_required_args",
+    "toolz__functoolz._check_sigspec",
+    "toolz__functoolz.Compose.__init__",
+    "toolz__itertoolz.random_sample",
+    "toolz__functoolz._restore_curry",
+    "toolz__itertoolz.reduceby",
+    "toolz__itertoolz.topk",
+    "toolz__itertoolz.partition",
+    "toolz__recipes.countby",
+    "toolz__itertoolz._merge_sorted_binary",
+    "toolz__itertoolz.nth",
+    "toolz__functoolz.excepts.__doc__",
+    "toolz__itertoolz.tail",
+    "toolz__functoolz.curry.__call__",
+    "toolz__functoolz.Compose.__name__",
+    "toolz__itertoolz.join",
+    "toolz__itertoolz.isdistinct",
+    "toolz__itertoolz.frequencies",
+    "toolz__itertoolz.unique",
+    "toolz__functoolz.compose",
+    "toolz__itertoolz.accumulate",
+    "toolz__itertoolz.getter",
+    "toolz__itertoolz.interleave",
+    "toolz__functoolz.has_keywords",
+    "toolz__itertoolz.peekn",
+    "toolz__functoolz.is_partial_args",
+    "toolz__functoolz.Compose.__call__",
+    "toolz__itertoolz.pluck",
+    "toolz__functoolz.excepts.__name__",
+    "toolz__itertoolz.count",
+    "toolz__itertoolz.second",
+    "toolz__functoolz.excepts.__init__",
+    "toolz__functoolz.Compose.__doc__",
+    "toolz__itertoolz.diff",
+    "toolz__itertoolz.get",
+    "toolz__dicttoolz.get_in",
+    "toolz__functoolz.curry.__get__",
+    "toolz__itertoolz.merge_sorted",
+    "toolz__functoolz.thread_first",
+    "toolz__itertoolz.peek",
+    "toolz__itertoolz._merge_sorted_binary_key",
+    "toolz__functoolz.Compose.__signature__",
+    "toolz__functoolz.is_valid_args",
+    "toolz__fixbug__functoolz.is_arity",
+    "toolz__fixbug__functoolz.juxt.__init__",
+    "toolz__fixbug__functoolz.curry.__signature__",
+    "toolz__fixbug__itertoolz.groupby",
+    "toolz__fixbug__itertoolz.isiterable",
+    "toolz__fixbug__functoolz.Compose.__eq__",
+    "toolz__fixbug__functoolz.thread_last",
+    "toolz__fixbug__functoolz.apply",
+    "toolz__fixbug__functoolz.curry._should_curry",
+    "toolz__fixbug__functoolz.curry.__reduce__",
+    "toolz__fixbug__functoolz.has_varargs",
+    "toolz__fixbug__functoolz.Compose._combined_annotations",
+    "toolz__fixbug__functoolz.InstanceProperty.__get__",
+    "toolz__fixbug__itertoolz.iterate",
+    "toolz__fixbug__functoolz.memoize",
+    "toolz__fixbug__dicttoolz._get_factory",
+    "toolz__fixbug__utils.raises",
+    "toolz__fixbug__functoolz.num_required_args",
+    "toolz__fixbug__functoolz._check_sigspec",
+    "toolz__fixbug__functoolz.Compose.__init__",
+    "toolz__fixbug__itertoolz.random_sample",
+    "toolz__fixbug__itertoolz.reduceby",
+    "toolz__fixbug__itertoolz.topk",
+    "toolz__fixbug__itertoolz.partition",
+    "toolz__fixbug__recipes.countby",
+    "toolz__fixbug__itertoolz._merge_sorted_binary",
+    "toolz__fixbug__itertoolz.tail",
+    "toolz__fixbug__functoolz.Compose.__name__",
+    "toolz__fixbug__itertoolz.join",
+    "toolz__fixbug__itertoolz.isdistinct",
+    "toolz__fixbug__itertoolz.frequencies",
+    "toolz__fixbug__itertoolz.unique",
+    "toolz__fixbug__functoolz.compose",
+    "toolz__fixbug__itertoolz.accumulate",
+    "toolz__fixbug__itertoolz.getter",
+    "toolz__fixbug__itertoolz.interleave",
+    "toolz__fixbug__functoolz.has_keywords",
+    "toolz__fixbug__functoolz.is_partial_args",
+    "toolz__fixbug__itertoolz.pluck",
+    "toolz__fixbug__itertoolz.count",
+    "toolz__fixbug__functoolz.Compose.__doc__",
+    "toolz__fixbug__itertoolz.diff",
+    "toolz__fixbug__itertoolz.get",
+    "toolz__fixbug__functoolz.curry.__get__",
+    "toolz__fixbug__itertoolz.merge_sorted",
+    "toolz__fixbug__functoolz.thread_first",
+    "toolz__fixbug__itertoolz._merge_sorted_binary_key",
+    "toolz__fixbug__functoolz.Compose.__signature__",
+    "toolz__fixbug__functoolz.is_valid_args",
+    "toolz__tests__functoolz.juxt.__init__",
+    "toolz__tests__functoolz.curry.__signature__",
+    "toolz__tests__itertoolz.isiterable",
+    "toolz__tests__functoolz.Compose.__eq__",
+    "toolz__tests__functoolz.thread_last",
+    "toolz__tests__functoolz.apply",
+    "toolz__tests__functoolz.curry.__reduce__",
+    "toolz__tests__itertoolz.partition_all",
+    "toolz__tests__functoolz.Compose._combined_annotations",
+    "toolz__tests__functoolz.memoize",
+    "toolz__tests__functoolz.Compose.__init__",
+    "toolz__tests__itertoolz.reduceby",
+    "toolz__tests__itertoolz.topk",
+    "toolz__tests__itertoolz.partition",
+    "toolz__tests__itertoolz._merge_sorted_binary",
+    "toolz__tests__itertoolz.join",
+    "toolz__tests__itertoolz.isdistinct",
+    "toolz__tests__itertoolz.unique",
+    "toolz__tests__functoolz.compose",
+    "toolz__tests__itertoolz.getter",
+    "toolz__tests__functoolz.Compose.__doc__",
+    "toolz__tests__itertoolz.diff",
+    "toolz__tests__itertoolz.get",
+    "toolz__tests__itertoolz.merge_sorted",
+    "toolz__tests__functoolz.thread_first",
+    "toolz__tests__itertoolz._merge_sorted_binary_key",
+    "toolz__tests__functoolz.Compose.__signature__"
+  ]
+}

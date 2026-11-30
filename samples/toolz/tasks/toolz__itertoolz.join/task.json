@@ -1,0 +1,38 @@
+{
+  "id": "toolz__itertoolz.join",
+  "type": "implement_feature",
+  "difficulty": "hard",
+  "docstring_given": true,
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "file": "toolz/itertoolz.py",
+  "symbol": "join",
+  "symbol_kind": "function",
+  "lines_removed": 42,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "toolz/tests/test_itertoolz.py::test_join",
+    "toolz/tests/test_itertoolz.py::test_join_double_repeats",
+    "toolz/tests/test_itertoolz.py::test_join_missing_element",
+    "toolz/tests/test_itertoolz.py::test_key_as_getter",
+    "toolz/tests/test_itertoolz.py::test_left_outer_join",
+    "toolz/tests/test_itertoolz.py::test_outer_join",
+    "toolz/tests/test_itertoolz.py::test_right_outer_join"
+  ],
+  "PASS_TO_PASS_count": 180,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 7,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

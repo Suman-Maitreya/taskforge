@@ -1,0 +1,13 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -1000,9 +1000,7 @@
+     >>> list(seq)
+     [0, 1, 2, 3, 4]
+     """
+-    iterator = iter(seq)
+-    item = next(iterator)
+-    return item, itertools.chain((item,), iterator)
++    raise NotImplementedError("TODO: implement peek")
+ 
+ 
+ def peekn(n, seq):

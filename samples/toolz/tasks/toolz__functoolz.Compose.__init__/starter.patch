@@ -1,0 +1,13 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -496,9 +496,7 @@
+     __slots__ = 'first', 'funcs'
+ 
+     def __init__(self, funcs):
+-        funcs = tuple(reversed(funcs))
+-        self.first = funcs[0]
+-        self.funcs = funcs[1:]
++        raise NotImplementedError("TODO: implement Compose.__init__")
+ 
+     def __call__(self, *args, **kwargs):
+         ret = self.first(*args, **kwargs)

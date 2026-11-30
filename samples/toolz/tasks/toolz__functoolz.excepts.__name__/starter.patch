@@ -1,0 +1,19 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -903,15 +903,7 @@
+ 
+     @property
+     def __name__(self):
+-        exc = self.exc
+-        try:
+-            if isinstance(exc, tuple):
+-                exc_name = '_or_'.join(map(attrgetter('__name__'), exc))
+-            else:
+-                exc_name = exc.__name__
+-            return f'{self.func.__name__}_excepting_{exc_name}'
+-        except AttributeError:
+-            return 'excepting'
++        raise NotImplementedError("TODO: implement excepts.__name__")
+ 
+ 
+ def _check_sigspec(sigspec, func, builtin_func, *builtin_args):

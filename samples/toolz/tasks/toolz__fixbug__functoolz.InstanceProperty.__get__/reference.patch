@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -157,7 +157,7 @@
+         property.__init__(self, fget=fget, fset=fset, fdel=fdel, doc=doc)
+ 
+     def __get__(self, obj, type=None):
+-        if obj is not None:
++        if obj is None:
+             return self.classval
+         return property.__get__(self, obj, type)
+ 

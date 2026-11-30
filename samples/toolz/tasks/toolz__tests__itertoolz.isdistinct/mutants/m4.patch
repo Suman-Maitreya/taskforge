@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -301,7 +301,7 @@
+         seen = set()
+         seen_add = seen.add
+         for item in seq:
+-            if item in seen:
++            if item not in seen:
+                 return False
+             seen_add(item)
+         return True

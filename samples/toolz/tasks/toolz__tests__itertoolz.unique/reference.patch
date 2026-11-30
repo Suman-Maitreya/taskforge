@@ -1,0 +1,15 @@
+--- a/toolz/tests/test_itertoolz.py
++++ b/toolz/tests/test_itertoolz.py
+@@ -99,6 +99,12 @@
+     assert ''.join(interleave(('ABC', '1'))) == 'A1BC'
+ 
+ 
++def test_unique():
++    assert tuple(unique((1, 2, 3))) == (1, 2, 3)
++    assert tuple(unique((1, 2, 1, 3))) == (1, 2, 3)
++    assert tuple(unique((1, 2, 3), key=iseven)) == (1, 2)
++
++
+ def test_isiterable():
+     # objects that have a __iter__() or __getitem__() method are iterable
+     # https://docs.python.org/3/library/functions.html#iter

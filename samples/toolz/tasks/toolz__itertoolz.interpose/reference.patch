@@ -1,0 +1,16 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -525,7 +525,12 @@
+     >>> list(interpose("a", []))
+     []
+     """
+-    raise NotImplementedError("TODO: implement interpose")
++    inposed = concat(zip(itertools.repeat(el), seq))
++    try:
++        next(inposed)
++    except StopIteration:
++        return iter([])
++    return inposed
+ 
+ 
+ def frequencies(seq):

@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -727,7 +727,7 @@
+     for item in it:
+         yield prev
+         prev = item
+-    if prev[-1] is no_pad:
++    if prev[-1] is not no_pad:
+         try:
+             # If seq defines __len__, then
+             # we can quickly calculate where no_pad starts

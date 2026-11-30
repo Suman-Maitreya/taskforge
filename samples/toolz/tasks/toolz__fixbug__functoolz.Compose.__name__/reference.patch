@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -536,7 +536,7 @@
+     def __name__(self):
+         try:
+             return '_of_'.join(
+-                f.__name__ for f in reversed((self.first,) - self.funcs)
++                f.__name__ for f in reversed((self.first,) + self.funcs)
+             )
+         except AttributeError:
+             return type(self).__name__

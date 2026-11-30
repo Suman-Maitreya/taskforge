@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -40,7 +40,7 @@
+     """
+     if not func_and_args:
+         raise TypeError('func argument is required')
+-    func, args = func_and_args[0], func_and_args[1:]
++    func, args = func_and_args[1], func_and_args[1:]
+     return func(*args, **kwargs)
+ 
+ 

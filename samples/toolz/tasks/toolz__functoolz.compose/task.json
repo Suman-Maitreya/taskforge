@@ -1,0 +1,38 @@
+{
+  "id": "toolz__functoolz.compose",
+  "type": "implement_feature",
+  "difficulty": "easy",
+  "docstring_given": true,
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "file": "toolz/functoolz.py",
+  "symbol": "compose",
+  "symbol_kind": "function",
+  "lines_removed": 6,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "toolz/tests/test_functoolz.py::test_complement",
+    "toolz/tests/test_functoolz.py::test_compose",
+    "toolz/tests/test_functoolz.py::test_compose_annotations",
+    "toolz/tests/test_functoolz.py::test_compose_left",
+    "toolz/tests/test_functoolz.py::test_compose_metadata",
+    "toolz/tests/test_serialization.py::test_complement",
+    "toolz/tests/test_serialization.py::test_compose"
+  ],
+  "PASS_TO_PASS_count": 180,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 7,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

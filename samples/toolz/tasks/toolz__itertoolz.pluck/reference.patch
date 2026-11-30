@@ -1,0 +1,17 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -792,7 +792,13 @@
+         get
+         map
+     """
+-    raise NotImplementedError("TODO: implement pluck")
++    if default == no_default:
++        get = getter(ind)
++        return map(get, seqs)
++    elif isinstance(ind, list):
++        return (tuple(_get(item, seq, default) for item in ind)
++                for seq in seqs)
++    return (_get(ind, seq, default) for seq in seqs)
+ 
+ 
+ def getter(index):

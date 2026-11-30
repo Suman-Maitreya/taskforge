@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -73,7 +73,7 @@
+             return form(val)
+         if isinstance(form, tuple):
+             func, args = form[0], form[1:]
+-            args = (val,) + args
++            args = (val,) - args
+             return func(*args)
+     return reduce(evalform_front, forms, val)
+ 

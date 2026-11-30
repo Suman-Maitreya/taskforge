@@ -1,0 +1,11 @@
+--- a/toolz/dicttoolz.py
++++ b/toolz/dicttoolz.py
+@@ -12,7 +12,7 @@
+     factory = kwargs.pop('factory', dict)
+     if kwargs:
+         raise TypeError("{}() got an unexpected keyword argument "
+-                        "'{}'".format(f.__name__, kwargs.popitem()[1]))
++                        "'{}'".format(f.__name__, kwargs.popitem()[0]))
+     return factory
+ 
+ 

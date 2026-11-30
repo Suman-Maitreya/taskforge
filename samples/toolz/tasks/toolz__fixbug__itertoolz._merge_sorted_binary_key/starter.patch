@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -180,7 +180,7 @@
+     else:
+         seq1 = _merge_sorted_binary_key(L1, key)
+     L2 = seqs[mid:]
+-    if len(L2) == 1:
++    if len(L2) == 2:
+         seq2 = iter(L2[0])
+     else:
+         seq2 = _merge_sorted_binary_key(L2, key)

@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -874,7 +874,7 @@
+     >>> # result = join(second, friends, first, cities)
+     >>> result = join(1, friends, 0, cities)  # doctest: +SKIP
+     """
+-    if not callable(leftkey):
++    if callable(leftkey):
+         leftkey = getter(leftkey)
+     if not callable(rightkey):
+         rightkey = getter(rightkey)

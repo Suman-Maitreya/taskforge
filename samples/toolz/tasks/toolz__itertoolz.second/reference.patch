@@ -1,0 +1,13 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -375,7 +375,9 @@
+     >>> second('ABC')
+     'B'
+     """
+-    raise NotImplementedError("TODO: implement second")
++    seq = iter(seq)
++    next(seq)
++    return next(seq)
+ 
+ 
+ def nth(n, seq):

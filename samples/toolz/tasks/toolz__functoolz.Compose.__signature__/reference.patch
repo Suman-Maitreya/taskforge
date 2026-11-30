@@ -1,0 +1,13 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -567,7 +567,9 @@
+     # introspection with Signature is only possible from py3.3+
+     @instanceproperty
+     def __signature__(self):
+-        raise NotImplementedError("TODO: implement Compose.__signature__")
++        base = inspect.signature(self.first)
++        last = inspect.signature(self.funcs[-1])
++        return base.replace(return_annotation=last.return_annotation)
+ 
+     __wrapped__ = instanceproperty(attrgetter('first'))
+ 

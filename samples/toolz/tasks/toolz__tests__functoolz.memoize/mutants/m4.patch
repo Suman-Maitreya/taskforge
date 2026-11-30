@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -445,7 +445,7 @@
+         elif may_have_kwargs:
+             def key(args, kwargs):
+                 return (
+-                    args or None,
++                    args and None,
+                     frozenset(kwargs.items()) if kwargs else None,
+                 )
+         else:

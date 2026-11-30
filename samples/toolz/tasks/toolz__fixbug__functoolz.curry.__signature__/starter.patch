@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -237,7 +237,7 @@
+         sig = inspect.signature(self.func)
+         args = self.args or ()
+         keywords = self.keywords or {}
+-        if is_partial_args(self.func, args, keywords, sig) is False:
++        if is_partial_args(self.func, args, keywords, sig) is True:
+             raise TypeError('curry object has incorrect arguments')
+ 
+         params = list(sig.parameters.values())

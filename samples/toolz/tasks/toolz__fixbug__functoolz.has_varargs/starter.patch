@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -969,7 +969,7 @@
+     sigspec, rv = _check_sigspec(sigspec, func, _sigs._has_varargs, func)
+     if sigspec is None:
+         return rv
+-    return any(p.kind == p.VAR_POSITIONAL
++    return any(p.kind != p.VAR_POSITIONAL
+                for p in sigspec.parameters.values())
+ 
+ 

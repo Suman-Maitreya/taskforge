@@ -1,0 +1,13 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -1018,7 +1018,9 @@
+     >>> list(seq)
+     [0, 1, 2, 3, 4]
+     """
+-    raise NotImplementedError("TODO: implement peekn")
++    iterator = iter(seq)
++    peeked = tuple(take(n, iterator))
++    return peeked, itertools.chain(iter(peeked), iterator)
+ 
+ 
+ def random_sample(prob, seq, random_state=None):

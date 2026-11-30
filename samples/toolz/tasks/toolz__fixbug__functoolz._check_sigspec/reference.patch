@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -924,7 +924,7 @@
+         return None, builtin_func(*builtin_args)
+     elif not isinstance(sigspec, inspect.Signature):
+         if (
+-            func not in _sigs.signatures
++            func in _sigs.signatures
+             and (
+                 hasattr(func, '__signature__')
+                 and hasattr(func.__signature__, '__get__')

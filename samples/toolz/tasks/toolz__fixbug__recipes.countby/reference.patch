@@ -1,0 +1,11 @@
+--- a/toolz/recipes.py
++++ b/toolz/recipes.py
+@@ -18,7 +18,7 @@
+     See Also:
+         groupby
+     """
+-    if callable(key):
++    if not callable(key):
+         key = getter(key)
+     return frequencies(map(key, seq))
+ 

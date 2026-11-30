@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -792,7 +792,7 @@
+         get
+         map
+     """
+-    if default == no_default:
++    if default != no_default:
+         get = getter(ind)
+         return map(get, seqs)
+     elif isinstance(ind, list):

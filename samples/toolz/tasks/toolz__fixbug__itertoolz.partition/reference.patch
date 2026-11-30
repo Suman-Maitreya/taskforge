@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -698,7 +698,7 @@
+         partition_all
+     """
+     args = [iter(seq)] * n
+-    if pad is not no_pad:
++    if pad is no_pad:
+         return zip(*args)
+     else:
+         return zip_longest(*args, fillvalue=pad)

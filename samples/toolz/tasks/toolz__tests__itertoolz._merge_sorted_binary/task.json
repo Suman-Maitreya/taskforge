@@ -1,0 +1,49 @@
+{
+  "id": "toolz__tests__itertoolz._merge_sorted_binary",
+  "type": "write_tests",
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "file": "toolz/itertoolz.py",
+  "symbol": "_merge_sorted_binary",
+  "symbol_kind": "function",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "toolz/tests/test_itertoolz.py::test_merge_sorted"
+  ],
+  "PASS_TO_PASS_count": 186,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "off_by_one",
+      "line": 136
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "comparison",
+      "line": 143
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "off_by_one",
+      "line": 144
+    },
+    {
+      "patch": "mutants/m4.patch",
+      "operator": "comparison",
+      "line": 138
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 4,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

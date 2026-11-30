@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -590,7 +590,7 @@
+         String annotations are returned as-is; ``typing.get_type_hints``
+         evaluates them in the namespace of the first function.
+         """
+-        if annotation_format is None:
++        if annotation_format is not None:
+             kwargs = {}
+             lazy = False
+         else:

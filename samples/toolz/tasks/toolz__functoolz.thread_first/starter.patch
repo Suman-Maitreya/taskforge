@@ -1,0 +1,18 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -68,14 +68,7 @@
+     See Also:
+         thread_last
+     """
+-    def evalform_front(val, form):
+-        if callable(form):
+-            return form(val)
+-        if isinstance(form, tuple):
+-            func, args = form[0], form[1:]
+-            args = (val,) + args
+-            return func(*args)
+-    return reduce(evalform_front, forms, val)
++    raise NotImplementedError("TODO: implement thread_first")
+ 
+ 
+ def thread_last(val, *forms):

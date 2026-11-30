@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -433,7 +433,7 @@
+     try:
+         may_have_kwargs = has_keywords(func) is not False
+         # Is unary function (single arg, no variadic argument or keywords)?
+-        is_unary = is_arity(1, func)
++        is_unary = is_arity(2, func)
+     except TypeError:  # pragma: no cover
+         may_have_kwargs = True
+         is_unary = False

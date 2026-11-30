@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -462,7 +462,7 @@
+         else:
+             raise
+     except (KeyError, IndexError):  # we know `ind` is not a list
+-        if default != no_default:
++        if default == no_default:
+             raise
+         else:
+             return default

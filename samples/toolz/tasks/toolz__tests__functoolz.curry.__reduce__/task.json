@@ -1,0 +1,53 @@
+{
+  "id": "toolz__tests__functoolz.curry.__reduce__",
+  "type": "write_tests",
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "file": "toolz/functoolz.py",
+  "symbol": "curry.__reduce__",
+  "symbol_kind": "method",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "toolz/tests/test_serialization.py::test_curried_bad_qualname",
+    "toolz/tests/test_serialization.py::test_curried_exceptions",
+    "toolz/tests/test_serialization.py::test_curried_qualname",
+    "toolz/tests/test_serialization.py::test_curry",
+    "toolz/tests/test_serialization.py::test_flip"
+  ],
+  "PASS_TO_PASS_count": 182,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "identity",
+      "line": 352
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "identity",
+      "line": 367
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "membership",
+      "line": 373
+    },
+    {
+      "patch": "mutants/m4.patch",
+      "operator": "boolean",
+      "line": 366
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 4,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

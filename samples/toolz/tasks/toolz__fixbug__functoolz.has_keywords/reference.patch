@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -978,7 +978,7 @@
+     if sigspec is None:
+         return rv
+     return any(p.default is not p.empty
+-               and p.kind in (p.KEYWORD_ONLY, p.VAR_KEYWORD)
++               or p.kind in (p.KEYWORD_ONLY, p.VAR_KEYWORD)
+                for p in sigspec.parameters.values())
+ 
+ 

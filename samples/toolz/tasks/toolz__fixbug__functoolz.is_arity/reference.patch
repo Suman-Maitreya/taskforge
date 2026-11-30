@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -1026,7 +1026,7 @@
+         return rv
+     num = num_required_args(func, sigspec)
+     if num is not None:
+-        num = num != n
++        num = num == n
+         if not num:
+             return False
+     varargs = has_varargs(func, sigspec)

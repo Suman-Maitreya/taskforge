@@ -1,0 +1,39 @@
+{
+  "id": "toolz__tests__functoolz.Compose.__eq__",
+  "type": "write_tests",
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "file": "toolz/functoolz.py",
+  "symbol": "Compose.__eq__",
+  "symbol_kind": "method",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "toolz/tests/test_functoolz.py::test_compose_metadata"
+  ],
+  "PASS_TO_PASS_count": 186,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "comparison",
+      "line": 550
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "comparison",
+      "line": 550
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 2,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

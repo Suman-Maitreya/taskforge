@@ -1,0 +1,49 @@
+{
+  "id": "toolz__tests__itertoolz.isdistinct",
+  "type": "write_tests",
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "file": "toolz/itertoolz.py",
+  "symbol": "isdistinct",
+  "symbol_kind": "function",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "toolz/tests/test_itertoolz.py::test_isdistinct"
+  ],
+  "PASS_TO_PASS_count": 186,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "identity",
+      "line": 300
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "comparison",
+      "line": 309
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "constant",
+      "line": 307
+    },
+    {
+      "patch": "mutants/m4.patch",
+      "operator": "membership",
+      "line": 304
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 4,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -256,7 +256,7 @@
+     seen_add = seen.add
+     if key is None:
+         for item in seq:
+-            if item not in seen:
++            if item in seen:
+                 seen_add(item)
+                 yield item
+     else:  # calculate key

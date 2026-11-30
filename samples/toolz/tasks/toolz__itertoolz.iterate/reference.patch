@@ -1,0 +1,13 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -654,7 +654,9 @@
+     >>> next(powers_of_two)
+     8
+     """
+-    raise NotImplementedError("TODO: implement iterate")
++    while True:
++        yield x
++        x = func(x)
+ 
+ 
+ def sliding_window(n, seq):

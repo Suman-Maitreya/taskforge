@@ -1,0 +1,15 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -277,11 +277,7 @@
+     >>> isiterable(5)
+     False
+     """
+-    try:
+-        iter(x)
+-        return True
+-    except TypeError:
+-        return False
++    raise NotImplementedError("TODO: implement isiterable")
+ 
+ 
+ def isdistinct(seq):

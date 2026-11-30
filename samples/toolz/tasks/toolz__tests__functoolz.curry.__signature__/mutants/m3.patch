@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -257,7 +257,7 @@
+             elif kind == param.VAR_POSITIONAL:
+                 if kwonly:
+                     continue
+-            elif param.name in keywords:
++            elif param.name not in keywords:
+                 default = keywords[param.name]
+                 kind = param.KEYWORD_ONLY
+                 kwonly = True

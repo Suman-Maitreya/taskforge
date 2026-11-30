@@ -1,0 +1,39 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -871,7 +871,35 @@
+ 
+     @instanceproperty(classval=__doc__)
+     def __doc__(self):
+-        raise NotImplementedError("TODO: implement excepts.__doc__")
++        from textwrap import dedent
++
++        exc = self.exc
++        try:
++            if isinstance(exc, tuple):
++                exc_name = '(%s)' % ', '.join(
++                    map(attrgetter('__name__'), exc),
++                )
++            else:
++                exc_name = exc.__name__
++
++            return dedent(
++                """\
++                A wrapper around {inst.func.__name__!r} that will except:
++                {exc}
++                and handle any exceptions with {inst.handler.__name__!r}.
++
++                Docs for {inst.func.__name__!r}:
++                {inst.func.__doc__}
++
++                Docs for {inst.handler.__name__!r}:
++                {inst.handler.__doc__}
++                """
++            ).format(
++                inst=self,
++                exc=exc_name,
++            )
++        except AttributeError:
++            return type(self).__doc__
+ 
+     @property
+     def __name__(self):

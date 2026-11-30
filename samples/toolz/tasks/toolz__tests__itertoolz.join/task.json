@@ -1,0 +1,55 @@
+{
+  "id": "toolz__tests__itertoolz.join",
+  "type": "write_tests",
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "file": "toolz/itertoolz.py",
+  "symbol": "join",
+  "symbol_kind": "function",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "toolz/tests/test_itertoolz.py::test_join",
+    "toolz/tests/test_itertoolz.py::test_join_double_repeats",
+    "toolz/tests/test_itertoolz.py::test_join_missing_element",
+    "toolz/tests/test_itertoolz.py::test_key_as_getter",
+    "toolz/tests/test_itertoolz.py::test_left_outer_join",
+    "toolz/tests/test_itertoolz.py::test_outer_join",
+    "toolz/tests/test_itertoolz.py::test_right_outer_join"
+  ],
+  "PASS_TO_PASS_count": 180,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "negation",
+      "line": 877
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "comparison",
+      "line": 884
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "negation",
+      "line": 879
+    },
+    {
+      "patch": "mutants/m4.patch",
+      "operator": "comparison",
+      "line": 884
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 4,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

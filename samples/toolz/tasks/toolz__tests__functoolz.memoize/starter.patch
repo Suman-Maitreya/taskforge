@@ -1,0 +1,200 @@
+--- a/toolz/tests/test_curried_doctests.py
++++ b/toolz/tests/test_curried_doctests.py
+@@ -1,11 +1,2 @@
+ import doctest
+ import toolz
+-
+-
+-def test_doctests():
+-    toolz.__test__ = {}
+-    for name, func in vars(toolz).items():
+-        if isinstance(func, toolz.curry):
+-            toolz.__test__[name] = func.func
+-    assert doctest.testmod(toolz).failed == 0
+-    del toolz.__test__
+--- a/toolz/tests/test_functoolz.py
++++ b/toolz/tests/test_functoolz.py
+@@ -66,131 +66,6 @@
+     assert list(thread_last([1, 2, 3], (map, inc), (filter, iseven))) == [2, 4]
+     assert list(thread_last([1, 2, 3], (map, inc), (filter, isodd))) == [3]
+     assert thread_last(2, (add, 5), double) == 14
+-
+-
+-def test_memoize():
+-    fn_calls = [0]  # Storage for side effects
+-
+-    def f(x, y):
+-        """ A docstring """
+-        fn_calls[0] += 1
+-        return x + y
+-    mf = memoize(f)
+-
+-    assert mf(2, 3) is mf(2, 3)
+-    assert fn_calls == [1]  # function was only called once
+-    assert mf.__doc__ == f.__doc__
+-    assert raises(TypeError, lambda: mf(1, {}))
+-
+-
+-def test_memoize_kwargs():
+-    fn_calls = [0]  # Storage for side effects
+-
+-    def f(x, y=0):
+-        return x + y
+-
+-    mf = memoize(f)
+-
+-    assert mf(1) == f(1)
+-    assert mf(1, 2) == f(1, 2)
+-    assert mf(1, y=2) == f(1, y=2)
+-    assert mf(1, y=3) == f(1, y=3)
+-
+-
+-def test_memoize_curried():
+-    @curry
+-    def f(x, y=0):
+-        return x + y
+-
+-    f2 = f(y=1)
+-    fm2 = memoize(f2)
+-
+-    assert fm2(3) == f2(3)
+-    assert fm2(3) == f2(3)
+-
+-
+-def test_memoize_partial():
+-    def f(x, y=0):
+-        return x + y
+-
+-    f2 = partial(f, y=1)
+-    fm2 = memoize(f2)
+-
+-    assert fm2(3) == f2(3)
+-    assert fm2(3) == f2(3)
+-
+-
+-def test_memoize_key_signature():
+-    # Single argument should not be tupled as a key.  No keywords.
+-    mf = memoize(lambda x: False, cache={1: True})
+-    assert mf(1) is True
+-    assert mf(2) is False
+-
+-    # Single argument must be tupled if signature has varargs.  No keywords.
+-    mf = memoize(lambda x, *args: False, cache={(1,): True, (1, 2): 2})
+-    assert mf(1) is True
+-    assert mf(2) is False
+-    assert mf(1, 1) is False
+-    assert mf(1, 2) == 2
+-    assert mf((1, 2)) is False
+-
+-    # More than one argument is always tupled.  No keywords.
+-    mf = memoize(lambda x, y: False, cache={(1, 2): True})
+-    assert mf(1, 2) is True
+-    assert mf(1, 3) is False
+-    assert raises(TypeError, lambda: mf((1, 2)))
+-
+-    # Nullary function (no inputs) uses empty tuple as the key
+-    mf = memoize(lambda: False, cache={(): True})
+-    assert mf() is True
+-
+-    # Single argument must be tupled if there are keyword arguments, because
+-    # keyword arguments may be passed as unnamed args.
+-    mf = memoize(lambda x, y=0: False,
+-                 cache={((1,), frozenset((('y', 2),))): 2,
+-                        ((1, 2), None): 3})
+-    assert mf(1, y=2) == 2
+-    assert mf(1, 2) == 3
+-    assert mf(2, y=2) is False
+-    assert mf(2, 2) is False
+-    assert mf(1) is False
+-    assert mf((1, 2)) is False
+-
+-    # Keyword-only signatures must still have an "args" tuple.
+-    mf = memoize(lambda x=0: False, cache={(None, frozenset((('x', 1),))): 1,
+-                                           ((1,), None): 2})
+-    assert mf() is False
+-    assert mf(x=1) == 1
+-    assert mf(1) == 2
+-
+-
+-def test_memoize_curry_cache():
+-    @memoize(cache={1: True})
+-    def f(x):
+-        return False
+-
+-    assert f(1) is True
+-    assert f(2) is False
+-
+-
+-def test_memoize_key():
+-    @memoize(key=lambda args, kwargs: args[0])
+-    def f(x, y, *args, **kwargs):
+-        return x + y
+-
+-    assert f(1, 2) == 3
+-    assert f(1, 3) == 3
+-
+-
+-def test_memoize_wrapped():
+-
+-    def foo():
+-        """
+-        Docstring
+-        """
+-        pass
+-    memoized_foo = memoize(foo)
+-    assert memoized_foo.__wrapped__ is foo
+ 
+ 
+ def test_curry_simple():
+@@ -417,51 +292,6 @@
+     # we want this to be of type curry
+     assert isinstance(a.addmethod, curry)
+     assert isinstance(A.addmethod, curry)
+-
+-
+-def test_memoize_on_classmethods():
+-    class A:
+-        BASE = 10
+-        HASH = 10
+-
+-        def __init__(self, base):
+-            self.BASE = base
+-
+-        @memoize
+-        def addmethod(self, x, y):
+-            return self.BASE + x + y
+-
+-        @classmethod
+-        @memoize
+-        def addclass(cls, x, y):
+-            return cls.BASE + x + y
+-
+-        @staticmethod
+-        @memoize
+-        def addstatic(x, y):
+-            return x + y
+-
+-        def __hash__(self):
+-            return self.HASH
+-
+-    a = A(100)
+-    assert a.addmethod(3, 4) == 107
+-    assert A.addmethod(a, 3, 4) == 107
+-
+-    a.BASE = 200
+-    assert a.addmethod(3, 4) == 107
+-    a.HASH = 200
+-    assert a.addmethod(3, 4) == 207
+-
+-    assert a.addclass(3, 4) == 17
+-    assert A.addclass(3, 4) == 17
+-    A.BASE = 20
+-    assert A.addclass(3, 4) == 17
+-    A.HASH = 20  # hashing of class is handled by metaclass
+-    assert A.addclass(3, 4) == 17  # hence, != 27
+-
+-    assert a.addstatic(3, 4) == 7
+-    assert A.addstatic(3, 4) == 7
+ 
+ 
+ def test_curry_call():

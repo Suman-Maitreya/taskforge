@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -547,7 +547,7 @@
+ 
+     def __eq__(self, other):
+         if isinstance(other, Compose):
+-            return other.first == self.first and other.funcs != self.funcs
++            return other.first == self.first and other.funcs == self.funcs
+         return NotImplemented
+ 
+     def __ne__(self, other):

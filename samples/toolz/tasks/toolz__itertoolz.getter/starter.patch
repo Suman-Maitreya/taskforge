@@ -1,0 +1,20 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -802,16 +802,7 @@
+ 
+ 
+ def getter(index):
+-    if isinstance(index, list):
+-        if len(index) == 1:
+-            index = index[0]
+-            return lambda x: (x[index],)
+-        elif index:
+-            return operator.itemgetter(*index)
+-        else:
+-            return lambda x: ()
+-    else:
+-        return operator.itemgetter(index)
++    raise NotImplementedError("TODO: implement getter")
+ 
+ 
+ def join(leftkey, leftseq, rightkey, rightseq,

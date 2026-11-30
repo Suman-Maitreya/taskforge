@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -122,7 +122,7 @@
+     """
+     if len(seqs) == 0:
+         return iter([])
+-    elif len(seqs) == 1:
++    elif len(seqs) != 1:
+         return iter(seqs[0])
+ 
+     key = kwargs.get('key', None)

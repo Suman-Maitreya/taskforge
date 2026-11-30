@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -757,7 +757,7 @@
+ 
+     def __init__(self, *funcs):
+         if len(funcs) == 1 and not callable(funcs[0]):
+-            funcs = funcs[0]
++            funcs = funcs[1]
+         self.funcs = tuple(funcs)
+ 
+     def __call__(self, *args, **kwargs):

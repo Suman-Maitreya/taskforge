@@ -1,0 +1,45 @@
+{
+  "id": "toolz__tests__functoolz.Compose.__init__",
+  "type": "write_tests",
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "file": "toolz/functoolz.py",
+  "symbol": "Compose.__init__",
+  "symbol_kind": "method",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "toolz/tests/test_functoolz.py::test_complement",
+    "toolz/tests/test_functoolz.py::test_compose",
+    "toolz/tests/test_functoolz.py::test_compose_annotations",
+    "toolz/tests/test_functoolz.py::test_compose_left",
+    "toolz/tests/test_functoolz.py::test_compose_metadata",
+    "toolz/tests/test_serialization.py::test_complement",
+    "toolz/tests/test_serialization.py::test_compose"
+  ],
+  "PASS_TO_PASS_count": 180,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "off_by_one",
+      "line": 500
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "off_by_one",
+      "line": 501
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 2,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

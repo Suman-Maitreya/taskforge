@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -315,7 +315,7 @@
+             kwargs = dict(self.keywords, **kwargs)
+         if self._sigspec is None:
+             sigspec = self._sigspec = _sigs.signature_or_spec(func)
+-            self._has_unknown_args = has_varargs(func, sigspec) is False
++            self._has_unknown_args = has_varargs(func, sigspec) is not False
+         else:
+             sigspec = self._sigspec
+ 

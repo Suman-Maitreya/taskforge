@@ -1,0 +1,13 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -982,9 +982,7 @@
+     See also:
+         heapq.nlargest
+     """
+-    if key is not None and not callable(key):
+-        key = getter(key)
+-    return tuple(heapq.nlargest(k, seq, key=key))
++    raise NotImplementedError("TODO: implement topk")
+ 
+ 
+ def peek(seq):

@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -449,7 +449,7 @@
+     except TypeError:  # `ind` may be a list
+         if isinstance(ind, list):
+             if default == no_default:
+-                if len(ind) > 1:
++                if len(ind) >= 1:
+                     return operator.itemgetter(*ind)(seq)
+                 elif ind:
+                     return seq[ind[0]],

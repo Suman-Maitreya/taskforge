@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -341,7 +341,7 @@
+         return self._partial(*args, **kwargs)
+ 
+     def __get__(self, instance, owner):
+-        if instance is None:
++        if instance is not None:
+             return self
+         return curry(self, instance)
+ 

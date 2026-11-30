@@ -1,0 +1,15 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -697,7 +697,11 @@
+     See Also:
+         partition_all
+     """
+-    raise NotImplementedError("TODO: implement partition")
++    args = [iter(seq)] * n
++    if pad is no_pad:
++        return zip(*args)
++    else:
++        return zip_longest(*args, fillvalue=pad)
+ 
+ 
+ def partition_all(n, seq):

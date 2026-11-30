@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -892,7 +892,7 @@
+         # Right Join
+         for item in rightseq:
+             key = rightkey(item)
+-            if key not in d:
++            if key in d:
+                 for left_match in d[key]:
+                     yield (left_match, item)
+             else:

@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -1002,7 +1002,7 @@
+     try:
+         sigspec.bind_partial(*args, **kwargs)
+     except TypeError:
+-        return True
++        return False
+     return True
+ 
+ 

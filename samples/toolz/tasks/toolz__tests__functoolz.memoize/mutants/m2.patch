@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -441,7 +441,7 @@
+     if key is None:
+         if is_unary:
+             def key(args, kwargs):
+-                return args[0]
++                return args[1]
+         elif may_have_kwargs:
+             def key(args, kwargs):
+                 return (

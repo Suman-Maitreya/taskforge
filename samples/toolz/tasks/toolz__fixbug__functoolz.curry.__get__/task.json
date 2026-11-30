@@ -1,0 +1,38 @@
+{
+  "id": "toolz__fixbug__functoolz.curry.__get__",
+  "type": "fix_bug",
+  "difficulty": "easy",
+  "docstring_given": false,
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "file": "toolz/functoolz.py",
+  "symbol": "curry.__get__",
+  "symbol_kind": "method",
+  "lines_removed": 3,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "toolz/tests/test_functoolz.py::test_curry_on_classmethods",
+    "toolz/tests/test_serialization.py::test_curried_qualname"
+  ],
+  "PASS_TO_PASS_count": 185,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 2,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7,
+  "bug": {
+    "operator": "identity",
+    "line": 344,
+    "mutants_tried": 1
+  }
+}

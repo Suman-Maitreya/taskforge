@@ -1,0 +1,13 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -716,7 +716,9 @@
+         thread_first
+         thread_last
+     """
+-    raise NotImplementedError("TODO: implement pipe")
++    for func in funcs:
++        data = func(data)
++    return data
+ 
+ 
+ def complement(func):

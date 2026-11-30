@@ -1,0 +1,16 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -974,12 +974,7 @@
+ 
+ 
+ def has_keywords(func, sigspec=None):
+-    sigspec, rv = _check_sigspec(sigspec, func, _sigs._has_keywords, func)
+-    if sigspec is None:
+-        return rv
+-    return any(p.default is not p.empty
+-               or p.kind in (p.KEYWORD_ONLY, p.VAR_KEYWORD)
+-               for p in sigspec.parameters.values())
++    raise NotImplementedError("TODO: implement has_keywords")
+ 
+ 
+ def is_valid_args(func, args, kwargs, sigspec=None):

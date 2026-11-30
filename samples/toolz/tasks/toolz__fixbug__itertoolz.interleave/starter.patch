@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -229,7 +229,7 @@
+     Returns a lazy iterator
+     """
+     iters = itertools.cycle(map(iter, seqs))
+-    while True:
++    while False:
+         try:
+             for itr in iters:
+                 yield next(itr)

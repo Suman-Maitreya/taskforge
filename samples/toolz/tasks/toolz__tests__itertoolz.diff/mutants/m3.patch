@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -945,7 +945,7 @@
+     """
+     N = len(seqs)
+     if N == 1 and isinstance(seqs[0], list):
+-        seqs = seqs[0]
++        seqs = seqs[1]
+         N = len(seqs)
+     if N < 2:
+         raise TypeError('Too few sequences given (min 2 required)')

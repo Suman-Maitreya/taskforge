@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -364,7 +364,7 @@
+                     break
+                 attrs.append(attr)
+             if isinstance(obj, curry) and obj.func is func:
+-                is_decorated = obj is self
++                is_decorated = obj is not self
+                 qualname = '.'.join(attrs)
+                 func = f'{modname}:{qualname}'
+ 

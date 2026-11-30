@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -517,7 +517,7 @@
+         def composed_doc(*fs):
+             """Generate a docstring for the composition of fs.
+             """
+-            if not fs:
++            if fs:
+                 # Argument name for the docstring.
+                 return '*args, **kwargs'
+ 

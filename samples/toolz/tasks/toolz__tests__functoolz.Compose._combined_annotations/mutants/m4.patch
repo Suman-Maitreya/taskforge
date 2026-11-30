@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -617,7 +617,7 @@
+ 
+         annotations = annotations_of(self.first)
+         annotations.pop('return', None)
+-        last = self.funcs[-1] if self.funcs else self.first
++        last = self.funcs[+1] if self.funcs else self.first
+         last_annotations = annotations_of(last)
+         if 'return' in last_annotations:
+             annotations['return'] = last_annotations['return']

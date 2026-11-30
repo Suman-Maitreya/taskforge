@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -55,7 +55,7 @@
+         itertools.accumulate :  In standard itertools for Python 3.2+
+     """
+     seq = iter(seq)
+-    if initial == no_default:
++    if initial != no_default:
+         try:
+             result = next(seq)
+         except StopIteration:

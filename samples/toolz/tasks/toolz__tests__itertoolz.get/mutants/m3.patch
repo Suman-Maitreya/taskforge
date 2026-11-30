@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -457,7 +457,7 @@
+                     return ()
+             else:
+                 return tuple(_get(i, seq, default) for i in ind)
+-        elif default != no_default:
++        elif default == no_default:
+             return default
+         else:
+             raise

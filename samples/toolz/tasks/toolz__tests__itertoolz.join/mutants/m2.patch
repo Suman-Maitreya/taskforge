@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -881,7 +881,7 @@
+ 
+     d = groupby(leftkey, leftseq)
+ 
+-    if left_default == no_default and right_default == no_default:
++    if left_default == no_default and right_default != no_default:
+         # Inner Join
+         for item in rightseq:
+             key = rightkey(item)

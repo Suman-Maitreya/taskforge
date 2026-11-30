@@ -1,0 +1,42 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -590,38 +590,7 @@
+         String annotations are returned as-is; ``typing.get_type_hints``
+         evaluates them in the namespace of the first function.
+         """
+-        if annotation_format is None:
+-            kwargs = {}
+-            lazy = False
+-        else:
+-            kwargs = {'annotation_format': annotation_format}
+-            lazy = annotation_format != annotationlib.Format.VALUE
+-
+-        def annotations_of(func):
+-            if isinstance(func, Compose):
+-                return func._combined_annotations(annotation_format)
+-            try:
+-                sig = inspect.signature(func, **kwargs)
+-            except (TypeError, ValueError):
+-                return {}
+-            except NameError:
+-                if not lazy:
+-                    raise
+-                return {}
+-            rv = {name: param.annotation
+-                  for name, param in sig.parameters.items()
+-                  if param.annotation is not param.empty}
+-            if sig.return_annotation is not sig.empty:
+-                rv['return'] = sig.return_annotation
+-            return rv
+-
+-        annotations = annotations_of(self.first)
+-        annotations.pop('return', None)
+-        last = self.funcs[-1] if self.funcs else self.first
+-        last_annotations = annotations_of(last)
+-        if 'return' in last_annotations:
+-            annotations['return'] = last_annotations['return']
+-        return annotations
++        raise NotImplementedError("TODO: implement Compose._combined_annotations")
+ 
+     # Lets ``typing.get_type_hints`` and ``inspect.get_annotations`` see the
+     # same types as ``__signature__``.

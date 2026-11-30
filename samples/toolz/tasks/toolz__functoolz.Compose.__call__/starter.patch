@@ -1,0 +1,14 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -501,10 +501,7 @@
+         self.funcs = funcs[1:]
+ 
+     def __call__(self, *args, **kwargs):
+-        ret = self.first(*args, **kwargs)
+-        for f in self.funcs:
+-            ret = f(ret)
+-        return ret
++        raise NotImplementedError("TODO: implement Compose.__call__")
+ 
+     def __getstate__(self):
+         return self.first, self.funcs

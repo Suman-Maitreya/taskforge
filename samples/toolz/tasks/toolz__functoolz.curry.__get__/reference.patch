@@ -1,0 +1,13 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -341,7 +341,9 @@
+         return self._partial(*args, **kwargs)
+ 
+     def __get__(self, instance, owner):
+-        raise NotImplementedError("TODO: implement curry.__get__")
++        if instance is None:
++            return self
++        return curry(self, instance)
+ 
+     def __reduce__(self):
+         func = self.func

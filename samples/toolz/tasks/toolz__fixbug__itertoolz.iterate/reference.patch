@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -654,7 +654,7 @@
+     >>> next(powers_of_two)
+     8
+     """
+-    while False:
++    while True:
+         yield x
+         x = func(x)
+ 

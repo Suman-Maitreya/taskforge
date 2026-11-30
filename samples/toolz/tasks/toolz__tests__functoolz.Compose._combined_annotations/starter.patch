@@ -1,0 +1,168 @@
+--- a/toolz/tests/test_functoolz.py
++++ b/toolz/tests/test_functoolz.py
+@@ -575,165 +575,6 @@
+         assert compose(*compose_args)(*args, **kw) == expected
+ 
+ 
+-def test_compose_metadata():
+-
+-    # Define two functions with different names
+-    def f(a):
+-        return a
+-
+-    def g(a):
+-        return a
+-
+-    composed = compose(f, g)
+-    assert composed.__name__ == 'f_of_g'
+-    assert composed.__doc__ == 'lambda *args, **kwargs: f(g(*args, **kwargs))'
+-
+-    # Create an object with no __name__.
+-    h = object()
+-
+-    composed = compose(f, h)
+-    assert composed.__name__ == 'Compose'
+-    assert composed.__doc__ == 'A composition of functions'
+-
+-    assert repr(composed) == f'Compose({f!r}, {h!r})'
+-
+-    assert composed == compose(f, h)
+-    assert composed == AlwaysEquals()
+-    assert not composed == compose(h, f)
+-    assert not composed == object()
+-    assert not composed == NeverEquals()
+-
+-    assert composed != compose(h, f)
+-    assert composed != NeverEquals()
+-    assert composed != object()
+-    assert not composed != compose(f, h)
+-    assert not composed != AlwaysEquals()
+-
+-    assert hash(composed) == hash(compose(f, h))
+-    assert hash(composed) != hash(compose(h, f))
+-
+-    bindable = compose(str, lambda x: x*2, lambda x, y=0: int(x) + y)
+-
+-    class MyClass:
+-
+-        def __int__(self):
+-            return 8
+-
+-        my_method = bindable
+-        my_static_method = staticmethod(bindable)
+-
+-    assert MyClass.my_method(3) == '6'
+-    assert MyClass.my_method(3, y=2) == '10'
+-    assert MyClass.my_static_method(2) == '4'
+-    assert MyClass().my_method() == '16'
+-    assert MyClass().my_method(y=3) == '22'
+-    assert MyClass().my_static_method(0) == '0'
+-    assert MyClass().my_static_method(0, 1) == '2'
+-
+-    assert compose(f, h).__wrapped__ is h
+-    if hasattr(toolz, 'sandbox'):  # only test this with Python version (i.e., not Cython)
+-        assert compose(f, h).__class__.__wrapped__ is None
+-
+-    # __signature__ is python3 only
+-
+-    def myfunc(a, b, c, *d, **e):
+-        return 4
+-
+-    def otherfunc(f):
+-        return f'result: {f}'
+-
+-    # set annotations compatibly with python2 syntax
+-    myfunc.__annotations__ = {
+-        'a': int,
+-        'b': str,
+-        'c': float,
+-        'd': int,
+-        'e': bool,
+-        'return': int,
+-    }
+-    otherfunc.__annotations__ = {'f': int, 'return': str}
+-
+-    composed = compose(otherfunc, myfunc)
+-    sig = inspect.signature(composed)
+-    assert sig.parameters == inspect.signature(myfunc).parameters
+-    assert sig.return_annotation == str
+-
+-    class MyClass:
+-        method = composed
+-
+-    assert len(inspect.signature(MyClass().method).parameters) == 4
+-
+-
+-def test_compose_annotations():
+-    # Parameter annotations come from the first function applied and the
+-    # return annotation from the last one: the same view as __signature__.
+-    def f(x: int) -> str:
+-        return str(x)
+-
+-    def g(y: str) -> float:
+-        return float(len(y))
+-
+-    def h(z):
+-        return z
+-
+-    class A:
+-        attr: bytes  # class annotations are not part of the signature
+-
+-        def __init__(self, a: int):
+-            pass
+-
+-        def method(self, m: int) -> str:
+-            return str(m)
+-
+-    assert compose(g, f).__annotations__ == {'x': int, 'return': float}
+-    assert compose(h, f).__annotations__ == {'x': int}
+-    assert compose(f, h).__annotations__ == {'return': str}
+-    assert compose(h, h).__annotations__ == {}
+-    assert compose(h, g, f).__annotations__ == {'x': int}
+-    assert compose(g, f, h).__annotations__ == {'return': float}
+-    # callables without a signature contribute nothing
+-    assert compose(str, object()).__annotations__ == {}
+-    assert compose(str, f).__annotations__ == {'x': int}
+-    assert compose(g, len).__annotations__ == {'return': float}
+-
+-    # consistent with the synthesized signature
+-    for c in [compose(g, f), compose(g, partial(f)), compose(g, curry(f)),
+-              compose(g, A(0).method), compose(g, A), compose(f, A),
+-              compose(compose(g, f), compose(f, h))]:
+-        sig = inspect.signature(c)
+-        expected = {k: p.annotation for k, p in sig.parameters.items()
+-                    if p.annotation is not p.empty}
+-        if sig.return_annotation is not sig.empty:
+-            expected['return'] = sig.return_annotation
+-        assert c.__annotations__ == expected
+-        assert typing.get_type_hints(c) == expected
+-
+-    assert compose(g, A).__annotations__ == {'a': int, 'return': float}
+-    assert compose(g, A(0).method).__annotations__ == {
+-        'm': int, 'return': float}
+-
+-    # the class itself still has ordinary (empty) annotations
+-    assert typing.get_type_hints(Compose) == {}
+-    if hasattr(inspect, 'get_annotations'):  # Python >= 3.10
+-        assert inspect.get_annotations(Compose) == {}
+-
+-    # functools.wraps copies the annotations
+-    def wrapper(*args, **kwargs):
+-        pass
+-
+-    wrapped = functools.wraps(compose(g, f))(wrapper)
+-    assert wrapped.__annotations__ == {'x': int, 'return': float}
+-
+-    # string annotations (PEP 563) are kept as-is and resolved by typing
+-    ns = {}
+-    exec('from __future__ import annotations\n'
+-         'def s(x: int) -> str: return str(x)', ns)
+-    assert compose(g, ns['s']).__annotations__ == {'x': 'int', 'return': float}
+-    assert compose(ns['s'], f).__annotations__ == {'x': int, 'return': 'str'}
+-    assert typing.get_type_hints(compose(g, ns['s'])) == {'x': int,
+-                                                          'return': float}
+-
+-
+ @pytest.mark.skipif(sys.version_info < (3, 14),
+                     reason='annotationlib is new in Python 3.14')
+ def test_compose_annotations_formats():

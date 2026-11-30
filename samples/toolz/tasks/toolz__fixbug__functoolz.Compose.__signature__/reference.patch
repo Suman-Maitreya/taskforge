@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -568,7 +568,7 @@
+     @instanceproperty
+     def __signature__(self):
+         base = inspect.signature(self.first)
+-        last = inspect.signature(self.funcs[+1])
++        last = inspect.signature(self.funcs[-1])
+         return base.replace(return_annotation=last.return_annotation)
+ 
+     __wrapped__ = instanceproperty(attrgetter('first'))

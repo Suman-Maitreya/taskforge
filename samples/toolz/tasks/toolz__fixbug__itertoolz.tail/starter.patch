@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -333,7 +333,7 @@
+         take
+     """
+     try:
+-        return seq[-n:]
++        return seq[+n:]
+     except (TypeError, KeyError):
+         return tuple(collections.deque(seq, n))
+ 

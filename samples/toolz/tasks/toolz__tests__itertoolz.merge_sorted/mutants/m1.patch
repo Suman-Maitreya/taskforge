@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -126,7 +126,7 @@
+         return iter(seqs[0])
+ 
+     key = kwargs.get('key', None)
+-    if key is None:
++    if key is not None:
+         return _merge_sorted_binary(seqs)
+     else:
+         return _merge_sorted_binary_key(seqs, key)

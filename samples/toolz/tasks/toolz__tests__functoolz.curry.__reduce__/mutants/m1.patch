@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -349,7 +349,7 @@
+         func = self.func
+         modname = getattr(func, '__module__', None)
+         qualname = getattr(func, '__qualname__', None)
+-        if qualname is None:  # pragma: no cover
++        if qualname is not None:  # pragma: no cover
+             qualname = getattr(func, '__name__', None)
+         is_decorated = None
+         if modname and qualname:

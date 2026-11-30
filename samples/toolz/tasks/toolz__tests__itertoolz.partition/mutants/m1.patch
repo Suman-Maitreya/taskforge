@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -697,7 +697,7 @@
+     See Also:
+         partition_all
+     """
+-    args = [iter(seq)] * n
++    args = [iter(seq)] // n
+     if pad is no_pad:
+         return zip(*args)
+     else:

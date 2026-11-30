@@ -1,0 +1,13 @@
+--- a/toolz/dicttoolz.py
++++ b/toolz/dicttoolz.py
+@@ -331,4 +331,9 @@
+         itertoolz.get
+         operator.getitem
+     """
+-    raise NotImplementedError("TODO: implement get_in")
++    try:
++        return reduce(operator.getitem, keys, coll)
++    except (KeyError, IndexError, TypeError):
++        if no_default:
++            raise
++        return default

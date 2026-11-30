@@ -1,0 +1,34 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -309,30 +309,7 @@
+             raise
+ 
+     def _should_curry(self, args, kwargs, exc=None):
+-        func = self.func
+-        args = self.args + args
+-        if self.keywords:
+-            kwargs = dict(self.keywords, **kwargs)
+-        if self._sigspec is None:
+-            sigspec = self._sigspec = _sigs.signature_or_spec(func)
+-            self._has_unknown_args = has_varargs(func, sigspec) is not False
+-        else:
+-            sigspec = self._sigspec
+-
+-        if is_partial_args(func, args, kwargs, sigspec) is False:
+-            # Nothing can make the call valid
+-            return False
+-        elif self._has_unknown_args:
+-            # The call may be valid and raised a TypeError, but we curry
+-            # anyway because the function may have `*args`.  This is useful
+-            # for decorators with signature `func(*args, **kwargs)`.
+-            return True
+-        elif not is_valid_args(func, args, kwargs, sigspec):
+-            # Adding more arguments may make the call valid
+-            return True
+-        else:
+-            # There was a genuine TypeError
+-            return False
++        raise NotImplementedError("TODO: implement curry._should_curry")
+ 
+     def bind(self, *args, **kwargs):
+         return type(self)(self, *args, **kwargs)

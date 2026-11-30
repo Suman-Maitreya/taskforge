@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -521,7 +521,7 @@
+                 # Argument name for the docstring.
+                 return '*args, **kwargs'
+ 
+-            return f'{fs[0].__name__}({composed_doc(*fs[1:])})'
++            return f'{fs[0].__name__}({composed_doc(*fs[2:])})'
+ 
+         try:
+             return (

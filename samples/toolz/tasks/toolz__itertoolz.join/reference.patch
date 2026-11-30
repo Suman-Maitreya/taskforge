@@ -1,0 +1,60 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -874,7 +874,56 @@
+     >>> # result = join(second, friends, first, cities)
+     >>> result = join(1, friends, 0, cities)  # doctest: +SKIP
+     """
+-    raise NotImplementedError("TODO: implement join")
++    if not callable(leftkey):
++        leftkey = getter(leftkey)
++    if not callable(rightkey):
++        rightkey = getter(rightkey)
++
++    d = groupby(leftkey, leftseq)
++
++    if left_default == no_default and right_default == no_default:
++        # Inner Join
++        for item in rightseq:
++            key = rightkey(item)
++            if key in d:
++                for left_match in d[key]:
++                    yield (left_match, item)
++    elif left_default != no_default and right_default == no_default:
++        # Right Join
++        for item in rightseq:
++            key = rightkey(item)
++            if key in d:
++                for left_match in d[key]:
++                    yield (left_match, item)
++            else:
++                yield (left_default, item)
++    elif right_default != no_default:
++        seen_keys = set()
++        seen = seen_keys.add
++
++        if left_default == no_default:
++            # Left Join
++            for item in rightseq:
++                key = rightkey(item)
++                seen(key)
++                if key in d:
++                    for left_match in d[key]:
++                        yield (left_match, item)
++        else:
++            # Full Join
++            for item in rightseq:
++                key = rightkey(item)
++                seen(key)
++                if key in d:
++                    for left_match in d[key]:
++                        yield (left_match, item)
++                else:
++                    yield (left_default, item)
++
++        for key, matches in d.items():
++            if key not in seen_keys:
++                for match in matches:
++                    yield (match, right_default)
+ 
+ 
+ def diff(*seqs, **kwargs):

@@ -1,0 +1,13 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -859,7 +859,9 @@
+     1
+     """
+     def __init__(self, exc, func, handler=return_none):
+-        raise NotImplementedError("TODO: implement excepts.__init__")
++        self.exc = exc
++        self.func = func
++        self.handler = handler
+ 
+     def __call__(self, *args, **kwargs):
+         try:

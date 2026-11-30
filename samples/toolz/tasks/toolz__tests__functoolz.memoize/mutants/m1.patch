@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -427,7 +427,7 @@
+     ...         print('Calculating %s + %s' % (x, y))
+     ...     return x + y
+     """
+-    if cache is None:
++    if cache is not None:
+         cache = {}
+ 
+     try:

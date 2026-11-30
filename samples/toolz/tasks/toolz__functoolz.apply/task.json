@@ -1,0 +1,32 @@
+{
+  "id": "toolz__functoolz.apply",
+  "type": "implement_feature",
+  "difficulty": "easy",
+  "docstring_given": true,
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "file": "toolz/functoolz.py",
+  "symbol": "apply",
+  "symbol_kind": "function",
+  "lines_removed": 4,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "toolz/tests/test_functoolz.py::test_apply"
+  ],
+  "PASS_TO_PASS_count": 186,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 1,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

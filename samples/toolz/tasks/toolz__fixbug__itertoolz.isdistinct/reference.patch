@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -297,7 +297,7 @@
+     >>> isdistinct("World")
+     True
+     """
+-    if iter(seq) is not seq:
++    if iter(seq) is seq:
+         seen = set()
+         seen_add = seen.add
+         for item in seq:

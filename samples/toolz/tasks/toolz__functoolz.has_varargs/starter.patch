@@ -1,0 +1,15 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -966,11 +966,7 @@
+ 
+ 
+ def has_varargs(func, sigspec=None):
+-    sigspec, rv = _check_sigspec(sigspec, func, _sigs._has_varargs, func)
+-    if sigspec is None:
+-        return rv
+-    return any(p.kind == p.VAR_POSITIONAL
+-               for p in sigspec.parameters.values())
++    raise NotImplementedError("TODO: implement has_varargs")
+ 
+ 
+ def has_keywords(func, sigspec=None):

@@ -1,0 +1,49 @@
+{
+  "id": "toolz__tests__itertoolz.partition_all",
+  "type": "write_tests",
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "file": "toolz/itertoolz.py",
+  "symbol": "partition_all",
+  "symbol_kind": "function",
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "removed_tests": [
+    "toolz/tests/test_itertoolz.py::test_partition_all"
+  ],
+  "PASS_TO_PASS_count": 186,
+  "mutants": [
+    {
+      "patch": "mutants/m1.patch",
+      "operator": "off_by_one",
+      "line": 735
+    },
+    {
+      "patch": "mutants/m2.patch",
+      "operator": "boolean",
+      "line": 735
+    },
+    {
+      "patch": "mutants/m3.patch",
+      "operator": "identity",
+      "line": 730
+    },
+    {
+      "patch": "mutants/m4.patch",
+      "operator": "identity",
+      "line": 735
+    }
+  ],
+  "validation": {
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "mutants_caught_by_reference": 4,
+    "mutants_caught_without_removed_tests": 0
+  },
+  "seed": 7
+}

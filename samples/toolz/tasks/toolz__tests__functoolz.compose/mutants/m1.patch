@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -667,7 +667,7 @@
+         compose_left
+         pipe
+     """
+-    if not funcs:
++    if funcs:
+         return identity
+     if len(funcs) == 1:
+         return funcs[0]

@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -669,7 +669,7 @@
+     """
+     if not funcs:
+         return identity
+-    if len(funcs) != 1:
++    if len(funcs) == 1:
+         return funcs[0]
+     else:
+         return Compose(funcs)

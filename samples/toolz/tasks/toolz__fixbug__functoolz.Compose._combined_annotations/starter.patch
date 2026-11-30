@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -611,7 +611,7 @@
+             rv = {name: param.annotation
+                   for name, param in sig.parameters.items()
+                   if param.annotation is not param.empty}
+-            if sig.return_annotation is not sig.empty:
++            if sig.return_annotation is sig.empty:
+                 rv['return'] = sig.return_annotation
+             return rv
+ 

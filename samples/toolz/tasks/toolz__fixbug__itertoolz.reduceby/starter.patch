@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -611,7 +611,7 @@
+      False: set([1, 3])}
+     """
+     is_no_default = init == no_default
+-    if not is_no_default and not callable(init):
++    if not is_no_default or not callable(init):
+         _init = init
+         init = lambda: _init
+     if not callable(key):

@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -252,7 +252,7 @@
+         for param in params[skip:]:
+             kind = param.kind
+             default = param.default
+-            if kind == param.VAR_KEYWORD:
++            if kind != param.VAR_KEYWORD:
+                 pass
+             elif kind == param.VAR_POSITIONAL:
+                 if kwonly:

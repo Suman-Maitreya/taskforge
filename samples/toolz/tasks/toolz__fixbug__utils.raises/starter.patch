@@ -1,0 +1,11 @@
+--- a/toolz/utils.py
++++ b/toolz/utils.py
+@@ -1,7 +1,7 @@
+ def raises(err, lamda):
+     try:
+         lamda()
+-        return False
++        return True
+     except err:
+         return True
+ 

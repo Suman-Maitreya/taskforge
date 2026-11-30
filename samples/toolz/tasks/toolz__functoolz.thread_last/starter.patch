@@ -1,0 +1,18 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -107,14 +107,7 @@
+     See Also:
+         thread_first
+     """
+-    def evalform_back(val, form):
+-        if callable(form):
+-            return form(val)
+-        if isinstance(form, tuple):
+-            func, args = form[0], form[1:]
+-            args = args + (val,)
+-            return func(*args)
+-    return reduce(evalform_back, forms, val)
++    raise NotImplementedError("TODO: implement thread_last")
+ 
+ 
+ def instanceproperty(fget=None, fset=None, fdel=None, doc=None, classval=None):

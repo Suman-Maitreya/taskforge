@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -279,7 +279,7 @@
+     """
+     try:
+         iter(x)
+-        return True
++        return False
+     except TypeError:
+         return False
+ 

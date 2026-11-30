@@ -1,0 +1,14 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -332,10 +332,7 @@
+         drop
+         take
+     """
+-    try:
+-        return seq[-n:]
+-    except (TypeError, KeyError):
+-        return tuple(collections.deque(seq, n))
++    raise NotImplementedError("TODO: implement tail")
+ 
+ 
+ def drop(n, seq):

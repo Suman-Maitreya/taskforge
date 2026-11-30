@@ -1,0 +1,36 @@
+{
+  "id": "toolz__functoolz.curry.__reduce__",
+  "type": "implement_feature",
+  "difficulty": "hard",
+  "docstring_given": false,
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "file": "toolz/functoolz.py",
+  "symbol": "curry.__reduce__",
+  "symbol_kind": "method",
+  "lines_removed": 26,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "toolz/tests/test_serialization.py::test_curried_bad_qualname",
+    "toolz/tests/test_serialization.py::test_curried_exceptions",
+    "toolz/tests/test_serialization.py::test_curried_qualname",
+    "toolz/tests/test_serialization.py::test_curry",
+    "toolz/tests/test_serialization.py::test_flip"
+  ],
+  "PASS_TO_PASS_count": 182,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 5,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7
+}

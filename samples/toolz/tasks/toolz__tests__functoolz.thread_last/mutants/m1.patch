@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -111,7 +111,7 @@
+         if callable(form):
+             return form(val)
+         if isinstance(form, tuple):
+-            func, args = form[0], form[1:]
++            func, args = form[1], form[1:]
+             args = args + (val,)
+             return func(*args)
+     return reduce(evalform_back, forms, val)

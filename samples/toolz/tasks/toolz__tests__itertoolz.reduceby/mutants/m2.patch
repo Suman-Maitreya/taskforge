@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -619,7 +619,7 @@
+     d = {}
+     for item in seq:
+         k = key(item)
+-        if k not in d:
++        if k in d:
+             if is_no_default:
+                 d[k] = item
+                 continue

@@ -1,0 +1,32 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -444,28 +444,7 @@
+     See Also:
+         pluck
+     """
+-    try:
+-        return seq[ind]
+-    except TypeError:  # `ind` may be a list
+-        if isinstance(ind, list):
+-            if default == no_default:
+-                if len(ind) > 1:
+-                    return operator.itemgetter(*ind)(seq)
+-                elif ind:
+-                    return seq[ind[0]],
+-                else:
+-                    return ()
+-            else:
+-                return tuple(_get(i, seq, default) for i in ind)
+-        elif default != no_default:
+-            return default
+-        else:
+-            raise
+-    except (KeyError, IndexError):  # we know `ind` is not a list
+-        if default == no_default:
+-            raise
+-        else:
+-            return default
++    raise NotImplementedError("TODO: implement get")
+ 
+ 
+ def concat(seqs):

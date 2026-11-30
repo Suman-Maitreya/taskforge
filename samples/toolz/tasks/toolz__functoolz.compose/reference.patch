@@ -1,0 +1,16 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -667,7 +667,12 @@
+         compose_left
+         pipe
+     """
+-    raise NotImplementedError("TODO: implement compose")
++    if not funcs:
++        return identity
++    if len(funcs) == 1:
++        return funcs[0]
++    else:
++        return Compose(funcs)
+ 
+ 
+ def compose_left(*funcs):

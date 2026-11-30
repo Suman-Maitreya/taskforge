@@ -1,0 +1,14 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -386,7 +386,10 @@
+     >>> nth(1, 'ABC')
+     'B'
+     """
+-    raise NotImplementedError("TODO: implement nth")
++    if isinstance(seq, (tuple, list, Sequence)):
++        return seq[n]
++    else:
++        return next(itertools.islice(seq, n, None))
+ 
+ 
+ def last(seq):

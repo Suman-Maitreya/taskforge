@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -135,7 +135,7 @@
+ def _merge_sorted_binary(seqs):
+     mid = len(seqs) // 2
+     L1 = seqs[:mid]
+-    if len(L1) == 1:
++    if len(L1) != 1:
+         seq1 = iter(L1[0])
+     else:
+         seq1 = _merge_sorted_binary(L1)

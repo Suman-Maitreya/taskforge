@@ -1,0 +1,17 @@
+--- a/toolz/tests/test_functoolz.py
++++ b/toolz/tests/test_functoolz.py
+@@ -52,14 +52,6 @@
+     assert apply(double, 5) == 10
+     assert tuple(map(apply, [double, inc, double], [10, 500, 8000])) == (20, 501, 16000)
+     assert raises(TypeError, apply)
+-
+-
+-def test_thread_first():
+-    assert thread_first(2) == 2
+-    assert thread_first(2, inc) == 3
+-    assert thread_first(2, inc, inc) == 4
+-    assert thread_first(2, double, inc) == 5
+-    assert thread_first(2, (add, 5), double) == 14
+ 
+ 
+ def test_thread_last():

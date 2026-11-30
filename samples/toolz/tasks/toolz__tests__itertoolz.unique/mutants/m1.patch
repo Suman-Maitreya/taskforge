@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -254,7 +254,7 @@
+     """
+     seen = set()
+     seen_add = seen.add
+-    if key is None:
++    if key is not None:
+         for item in seq:
+             if item not in seen:
+                 seen_add(item)

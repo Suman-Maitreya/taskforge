@@ -1,0 +1,41 @@
+{
+  "id": "toolz__fixbug__functoolz.is_arity",
+  "type": "fix_bug",
+  "difficulty": "hard",
+  "docstring_given": true,
+  "target": {
+    "name": "toolz",
+    "version": "1.2.0",
+    "sdist_sha256": "9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490"
+  },
+  "file": "toolz/functoolz.py",
+  "symbol": "is_arity",
+  "symbol_kind": "function",
+  "lines_removed": 17,
+  "requirement_file": "requirement.md",
+  "requirement_source": "template",
+  "requirement_leak_check": null,
+  "starter_patch": "starter.patch",
+  "reference_patch": "reference.patch",
+  "FAIL_TO_PASS": [
+    "toolz/tests/test_functoolz.py::test_memoize_curry_cache",
+    "toolz/tests/test_functoolz.py::test_memoize_key_signature",
+    "toolz/tests/test_inspect_args.py::test_introspect_curry_py3",
+    "toolz/tests/test_inspect_args.py::test_is_arity",
+    "toolz/tests/test_signatures.py::test_for_coverage"
+  ],
+  "PASS_TO_PASS_count": 182,
+  "validation": {
+    "starter_runs": 2,
+    "starter_failures_each_run": 5,
+    "reference_runs": 3,
+    "reference_passes": 3,
+    "collateral_failures": 0
+  },
+  "seed": 7,
+  "bug": {
+    "operator": "comparison",
+    "line": 1029,
+    "mutants_tried": 1
+  }
+}

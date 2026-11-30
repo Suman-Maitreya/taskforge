@@ -1,0 +1,14 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -405,7 +405,10 @@
+ 
+ 
+ def _get(ind, seq, default):
+-    raise NotImplementedError("TODO: implement _get")
++    try:
++        return seq[ind]
++    except (KeyError, IndexError):
++        return default
+ 
+ 
+ def get(ind, seq, default=no_default):

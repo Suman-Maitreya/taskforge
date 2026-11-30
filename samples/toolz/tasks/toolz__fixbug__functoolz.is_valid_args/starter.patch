@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -985,7 +985,7 @@
+ def is_valid_args(func, args, kwargs, sigspec=None):
+     sigspec, rv = _check_sigspec(sigspec, func, _sigs._is_valid_args,
+                                  func, args, kwargs)
+-    if sigspec is None:
++    if sigspec is not None:
+         return rv
+     try:
+         sigspec.bind(*args, **kwargs)

@@ -1,0 +1,14 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -864,7 +864,10 @@
+         self.handler = handler
+ 
+     def __call__(self, *args, **kwargs):
+-        raise NotImplementedError("TODO: implement excepts.__call__")
++        try:
++            return self.func(*args, **kwargs)
++        except self.exc as e:
++            return self.handler(e)
+ 
+     @instanceproperty(classval=__doc__)
+     def __doc__(self):

@@ -1,0 +1,13 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -756,7 +756,9 @@
+     __slots__ = ['funcs']
+ 
+     def __init__(self, *funcs):
+-        raise NotImplementedError("TODO: implement juxt.__init__")
++        if len(funcs) == 1 and not callable(funcs[0]):
++            funcs = funcs[0]
++        self.funcs = tuple(funcs)
+ 
+     def __call__(self, *args, **kwargs):
+         return tuple(func(*args, **kwargs) for func in self.funcs)

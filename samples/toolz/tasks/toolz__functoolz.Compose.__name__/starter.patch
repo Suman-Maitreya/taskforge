@@ -1,0 +1,16 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -534,12 +534,7 @@
+ 
+     @property
+     def __name__(self):
+-        try:
+-            return '_of_'.join(
+-                f.__name__ for f in reversed((self.first,) + self.funcs)
+-            )
+-        except AttributeError:
+-            return type(self).__name__
++        raise NotImplementedError("TODO: implement Compose.__name__")
+ 
+     def __repr__(self):
+         return '{.__class__.__name__}{!r}'.format(

@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -306,7 +306,7 @@
+             seen_add(item)
+         return True
+     else:
+-        return len(seq) == len(set(seq))
++        return len(seq) != len(set(seq))
+ 
+ 
+ def take(n, seq):

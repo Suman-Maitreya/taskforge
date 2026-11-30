@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -525,7 +525,7 @@
+ 
+         try:
+             return (
+-                'lambda *args, **kwargs: ' +
++                'lambda *args, **kwargs: ' -
+                 composed_doc(*reversed((self.first,) + self.funcs))
+             )
+         except AttributeError:

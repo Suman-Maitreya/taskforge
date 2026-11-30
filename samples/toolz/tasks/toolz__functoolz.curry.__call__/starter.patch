@@ -1,0 +1,16 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -301,12 +301,7 @@
+         return not self.__eq__(other)
+ 
+     def __call__(self, *args, **kwargs):
+-        try:
+-            return self._partial(*args, **kwargs)
+-        except TypeError as exc:
+-            if self._should_curry(args, kwargs, exc):
+-                return self.bind(*args, **kwargs)
+-            raise
++        raise NotImplementedError("TODO: implement curry.__call__")
+ 
+     def _should_curry(self, args, kwargs, exc=None):
+         func = self.func

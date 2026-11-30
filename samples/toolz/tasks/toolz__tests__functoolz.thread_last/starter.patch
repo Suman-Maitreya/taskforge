@@ -1,0 +1,15 @@
+--- a/toolz/tests/test_functoolz.py
++++ b/toolz/tests/test_functoolz.py
+@@ -60,12 +60,6 @@
+     assert thread_first(2, inc, inc) == 4
+     assert thread_first(2, double, inc) == 5
+     assert thread_first(2, (add, 5), double) == 14
+-
+-
+-def test_thread_last():
+-    assert list(thread_last([1, 2, 3], (map, inc), (filter, iseven))) == [2, 4]
+-    assert list(thread_last([1, 2, 3], (map, inc), (filter, isodd))) == [3]
+-    assert thread_last(2, (add, 5), double) == 14
+ 
+ 
+ def test_memoize():

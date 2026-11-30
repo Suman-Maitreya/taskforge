@@ -1,0 +1,231 @@
+--- a/toolz/tests/test_functoolz.py
++++ b/toolz/tests/test_functoolz.py
+@@ -95,18 +95,6 @@
+     assert mf(1, 2) == f(1, 2)
+     assert mf(1, y=2) == f(1, y=2)
+     assert mf(1, y=3) == f(1, y=3)
+-
+-
+-def test_memoize_curried():
+-    @curry
+-    def f(x, y=0):
+-        return x + y
+-
+-    f2 = f(y=1)
+-    fm2 = memoize(f2)
+-
+-    assert fm2(3) == f2(3)
+-    assert fm2(3) == f2(3)
+ 
+ 
+ def test_memoize_partial():
+@@ -664,76 +652,6 @@
+     assert len(inspect.signature(MyClass().method).parameters) == 4
+ 
+ 
+-def test_compose_annotations():
+-    # Parameter annotations come from the first function applied and the
+-    # return annotation from the last one: the same view as __signature__.
+-    def f(x: int) -> str:
+-        return str(x)
+-
+-    def g(y: str) -> float:
+-        return float(len(y))
+-
+-    def h(z):
+-        return z
+-
+-    class A:
+-        attr: bytes  # class annotations are not part of the signature
+-
+-        def __init__(self, a: int):
+-            pass
+-
+-        def method(self, m: int) -> str:
+-            return str(m)
+-
+-    assert compose(g, f).__annotations__ == {'x': int, 'return': float}
+-    assert compose(h, f).__annotations__ == {'x': int}
+-    assert compose(f, h).__annotations__ == {'return': str}
+-    assert compose(h, h).__annotations__ == {}
+-    assert compose(h, g, f).__annotations__ == {'x': int}
+-    assert compose(g, f, h).__annotations__ == {'return': float}
+-    # callables without a signature contribute nothing
+-    assert compose(str, object()).__annotations__ == {}
+-    assert compose(str, f).__annotations__ == {'x': int}
+-    assert compose(g, len).__annotations__ == {'return': float}
+-
+-    # consistent with the synthesized signature
+-    for c in [compose(g, f), compose(g, partial(f)), compose(g, curry(f)),
+-              compose(g, A(0).method), compose(g, A), compose(f, A),
+-              compose(compose(g, f), compose(f, h))]:
+-        sig = inspect.signature(c)
+-        expected = {k: p.annotation for k, p in sig.parameters.items()
+-                    if p.annotation is not p.empty}
+-        if sig.return_annotation is not sig.empty:
+-            expected['return'] = sig.return_annotation
+-        assert c.__annotations__ == expected
+-        assert typing.get_type_hints(c) == expected
+-
+-    assert compose(g, A).__annotations__ == {'a': int, 'return': float}
+-    assert compose(g, A(0).method).__annotations__ == {
+-        'm': int, 'return': float}
+-
+-    # the class itself still has ordinary (empty) annotations
+-    assert typing.get_type_hints(Compose) == {}
+-    if hasattr(inspect, 'get_annotations'):  # Python >= 3.10
+-        assert inspect.get_annotations(Compose) == {}
+-
+-    # functools.wraps copies the annotations
+-    def wrapper(*args, **kwargs):
+-        pass
+-
+-    wrapped = functools.wraps(compose(g, f))(wrapper)
+-    assert wrapped.__annotations__ == {'x': int, 'return': float}
+-
+-    # string annotations (PEP 563) are kept as-is and resolved by typing
+-    ns = {}
+-    exec('from __future__ import annotations\n'
+-         'def s(x: int) -> str: return str(x)', ns)
+-    assert compose(g, ns['s']).__annotations__ == {'x': 'int', 'return': float}
+-    assert compose(ns['s'], f).__annotations__ == {'x': int, 'return': 'str'}
+-    assert typing.get_type_hints(compose(g, ns['s'])) == {'x': int,
+-                                                          'return': float}
+-
+-
+ @pytest.mark.skipif(sys.version_info < (3, 14),
+                     reason='annotationlib is new in Python 3.14')
+ def test_compose_annotations_formats():
+--- a/toolz/tests/test_inspect_args.py
++++ b/toolz/tests/test_inspect_args.py
+@@ -311,130 +311,6 @@
+     assert is_arity(2, range) is None
+ 
+ 
+-def test_introspect_curry_valid_py3(check_valid=is_valid_args, incomplete=False):
+-    orig_check_valid = check_valid
+-    check_valid = lambda _func, *args, **kwargs: orig_check_valid(_func, args, kwargs)
+-
+-    f = toolz.curry(make_func('x, y, z=0'))
+-    assert check_valid(f)
+-    assert check_valid(f, 1)
+-    assert check_valid(f, 1, 2)
+-    assert check_valid(f, 1, 2, 3)
+-    assert check_valid(f, 1, 2, 3, 4) is False
+-    assert check_valid(f, invalid_keyword=True) is False
+-    assert check_valid(f(1))
+-    assert check_valid(f(1), 2)
+-    assert check_valid(f(1), 2, 3)
+-    assert check_valid(f(1), 2, 3, 4) is False
+-    assert check_valid(f(1), x=2) is False
+-    assert check_valid(f(1), y=2)
+-    assert check_valid(f(x=1), 2) is False
+-    assert check_valid(f(x=1), y=2)
+-    assert check_valid(f(y=2), 1)
+-    assert check_valid(f(y=2), 1, z=3)
+-    assert check_valid(f(y=2), 1, 3) is False
+-
+-    f = toolz.curry(make_func('x, y, z=0'), 1, x=1)
+-    assert check_valid(f) is False
+-    assert check_valid(f, z=3) is False
+-
+-    f = toolz.curry(make_func('x, y, *args, z'))
+-    assert check_valid(f)
+-    assert check_valid(f, 0)
+-    assert check_valid(f(1), 0)
+-    assert check_valid(f(1, 2), 0)
+-    assert check_valid(f(1, 2, 3), 0)
+-    assert check_valid(f(1, 2, 3, 4), 0)
+-    assert check_valid(f(1, 2, 3, 4), z=4)
+-    assert check_valid(f(x=1))
+-    assert check_valid(f(x=1), 1) is False
+-    assert check_valid(f(x=1), y=2)
+-
+-
+-def test_introspect_curry_partial_py3():
+-    test_introspect_curry_valid_py3(check_valid=is_partial_args, incomplete=True)
+-
+-
+-def test_introspect_curry_py3():
+-    f = toolz.curry(make_func(''))
+-    assert num_required_args(f) == 0
+-    assert is_arity(0, f)
+-    assert has_varargs(f) is False
+-    assert has_keywords(f) is False
+-
+-    f = toolz.curry(make_func('x'))
+-    assert num_required_args(f) == 0
+-    assert is_arity(0, f) is False
+-    assert is_arity(1, f) is False
+-    assert has_varargs(f) is False
+-    assert has_keywords(f)  # A side-effect of being curried
+-
+-    f = toolz.curry(make_func('x, y, z=0'))
+-    assert num_required_args(f) == 0
+-    assert is_arity(0, f) is False
+-    assert is_arity(1, f) is False
+-    assert is_arity(2, f) is False
+-    assert is_arity(3, f) is False
+-    assert has_varargs(f) is False
+-    assert has_keywords(f)
+-
+-    f = toolz.curry(make_func('*args, **kwargs'))
+-    assert num_required_args(f) == 0
+-    assert has_varargs(f)
+-    assert has_keywords(f)
+-
+-
+-def test_introspect_builtin_modules():
+-    mods = [builtins, functools, itertools, operator, toolz,
+-            toolz.functoolz, toolz.itertoolz, toolz.dicttoolz, toolz.recipes]
+-
+-    denylist = set()
+-
+-    def add_denylist(mod, attr):
+-        if hasattr(mod, attr):
+-            denylist.add(getattr(mod, attr))
+-
+-    add_denylist(builtins, 'basestring')
+-    add_denylist(builtins, 'NoneType')
+-    add_denylist(builtins, '__metaclass__')
+-    add_denylist(builtins, 'sequenceiterator')
+-
+-    def is_missing(modname, name, func):
+-        if name.startswith('_') and not name.startswith('__'):
+-            return False
+-        if name.startswith('__pyx_unpickle_') or name.endswith('_cython__'):
+-            return False
+-        try:
+-            if issubclass(func, BaseException):
+-                return False
+-        except TypeError:
+-            pass
+-        try:
+-            return (callable(func)
+-                    and func.__module__ is not None
+-                    and modname in func.__module__
+-                    and is_partial_args(func, (), {}) is not True
+-                    and func not in denylist)
+-        except AttributeError:
+-            return False
+-
+-    missing = {}
+-    for mod in mods:
+-        modname = mod.__name__
+-        for name, func in vars(mod).items():
+-            if is_missing(modname, name, func):
+-                if modname not in missing:
+-                    missing[modname] = []
+-                missing[modname].append(name)
+-    if missing:
+-        messages = []
+-        for modname, names in sorted(missing.items()):
+-            msg = '{}:\n    {}'.format(modname, '\n    '.join(sorted(names)))
+-            messages.append(msg)
+-        message = 'Missing introspection for the following callables:\n\n'
+-        raise AssertionError(message + '\n\n'.join(messages))
+-
+-
+ def test_inspect_signature_property():
+ 
+     # By adding AddX to our signature registry, we can inspect the class
