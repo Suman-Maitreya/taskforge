@@ -22,6 +22,18 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--types", default="implement,bugfix,tests",
                    help="task types to make, comma separated: implement, bugfix, tests")
 
+    f = sub.add_parser("features", help="generate new-feature tasks for a repository, as Harbor tasks")
+    f.add_argument("--repo", default="repos/click.json", help="repository spec (JSON)")
+    f.add_argument("--out", default=None, help="output folder (default: out/<repo name>-features)")
+    f.add_argument("-n", type=int, default=5, help="number of tasks to produce")
+    f.add_argument("--seed", type=int, default=7)
+    f.add_argument("--model", default=None, help="Gemini model (default: GEMINI_MODEL or automatic)")
+    f.add_argument("--workdir", default=".cache/repos", help="where the repository is cloned")
+    f.add_argument("--harbor", default="harbor", help="Harbor CLI to run nop/oracle checks with")
+    f.add_argument("--no-harbor", action="store_true", help="skip Docker and Harbor (local checks only)")
+    f.add_argument("--repairs", type=int, default=2, help="repair rounds per feature")
+    f.add_argument("--max-candidates", type=int, default=18)
+
     v = sub.add_parser("verify", help="check a solution patch against a task")
     v.add_argument("task_dir")
     v.add_argument("--target", default="targets/tinydb")
@@ -45,6 +57,17 @@ def main(argv: list[str] | None = None) -> int:
         build(args.target, out, seed=args.seed, limit=args.limit,
               hide_docstrings=args.hide_docstrings, requirements=args.requirements,
               model=args.model, types=tuple(t.strip() for t in args.types.split(",") if t.strip()))
+    elif args.cmd == "features":
+        from .factory.pipeline import build_features
+        from .factory.repo import RepoSpec
+        from .llm import Gemini
+        name = RepoSpec.load(args.repo).name
+        llm = Gemini(model=args.model)
+        if llm.api_key:
+            llm.resolve_model()
+        build_features(args.repo, args.out or f"out/{name}-features", n=args.n, seed=args.seed,
+                       workdir=args.workdir, llm=llm, harbor=None if args.no_harbor else args.harbor,
+                       repairs=args.repairs, max_candidates=args.max_candidates)
     elif args.cmd == "verify":
         from .verify import verify
         res = verify(args.task_dir, args.target, args.solution)

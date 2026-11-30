@@ -9,3 +9,4 @@ venv/
 out/
 *.egg-info/
 !targets/toolz/toolz.egg-info/
+.cache/

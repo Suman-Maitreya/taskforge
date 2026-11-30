@@ -1,0 +1,31 @@
+{
+  "name": "click",
+  "url": "https://github.com/pallets/click.git",
+  "tag": "8.5.1",
+  "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "license": "BSD-3-Clause",
+  "language": "python",
+  "package_dir": "src/click",
+  "pythonpath": ["src"],
+  "tests": "tests",
+  "docker_base": "python:3.12",
+  "install": "pip install --no-cache-dir -e . pytest==8.4.1",
+  "areas": [
+    {"id": "types", "files": ["src/click/types.py"],
+     "focus": "parameter types: new options on existing types (Path, File, Choice, IntRange, DateTime, Tuple) or a new ParamType"},
+    {"id": "options", "files": ["src/click/core.py", "src/click/decorators.py"],
+     "focus": "options and arguments: how Option/Argument parse, validate, prompt for or default their values"},
+    {"id": "help", "files": ["src/click/formatting.py", "src/click/core.py"],
+     "focus": "help output: how commands, options and epilogs are formatted in --help"},
+    {"id": "groups", "files": ["src/click/core.py", "src/click/decorators.py"],
+     "focus": "command groups: how subcommands are registered, listed, resolved, aliased or chained"},
+    {"id": "testing", "files": ["src/click/testing.py"],
+     "focus": "the CliRunner test helper and its Result object"},
+    {"id": "termui", "files": ["src/click/termui.py", "src/click/utils.py"],
+     "focus": "terminal helpers: echo, style, secho, confirm, prompt, progress bars"},
+    {"id": "errors", "files": ["src/click/exceptions.py"],
+     "focus": "exceptions and error messages: UsageError, BadParameter and how they are shown"},
+    {"id": "completion", "files": ["src/click/shell_completion.py"],
+     "focus": "shell completion: completion items, sources and how candidates are produced"}
+  ]
+}
