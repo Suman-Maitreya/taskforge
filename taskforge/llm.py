@@ -140,7 +140,9 @@ class Gemini:
     def _http(self, body: dict) -> dict:
         if not self.api_key:
             raise LLMError("GEMINI_API_KEY is not set (put it in .env)")
-        busy_waits = [5, 10, 20]  # Google asks clients to back off on 429/503
+        # Google asks clients to back off on 429/503. GEMINI_BUSY_WAITS (seconds, comma separated)
+        # makes a run more patient when the free tier is busy, e.g. "30,60,120,240".
+        busy_waits = [float(x) for x in os.environ.get("GEMINI_BUSY_WAITS", "5,10,20").split(",") if x.strip()]
         attempt = 0
         while True:
             req = urllib.request.Request(
@@ -160,14 +162,15 @@ class Gemini:
                     attempt = 0
                     continue
                 if e.code in (429, 500, 503):
-                    if attempt < len(busy_waits):
+                    daily = e.code == 429 and "per day" in detail.lower().replace("perday", "per day")
+                    if attempt < len(busy_waits) and not daily:  # a daily quota does not come back by waiting
                         time.sleep(busy_waits[attempt])
                         attempt += 1
                         continue
-                    if self._fallback(f"is overloaded (HTTP {e.code})"):
+                    if self._fallback(f"is overloaded (HTTP {e.code}: {detail[:120]})"):
                         attempt = 0
                         continue
-                    self._dead = (f"Gemini is overloaded (HTTP {e.code}); using templates for the rest "
+                    self._dead = (f"Gemini is overloaded (HTTP {e.code}: {detail[:120]}); using templates for the rest "
                                   "of this run. Re-run later: finished answers are cached.")
                     raise LLMError(self._dead) from None
                 raise LLMError(f"Gemini HTTP {e.code}: {detail}") from None
