@@ -116,3 +116,12 @@ def test_report_renders_sample(tmp_path):
     page = render(str(out), compare=str(src))
     assert "identical, every file has the same SHA-256" in page
     assert page.count('<details class="task"') == len(list((out / "tasks").iterdir()))
+
+
+def test_run_tests_marks_a_hanging_suite_as_timed_out(tmp_path):
+    from taskforge.runner import TIMEOUT_NODE, run_tests
+    (tmp_path / "test_hang.py").write_text("import time\n\ndef test_hang():\n    time.sleep(30)\n")
+    run = run_tests(tmp_path, ["test_hang.py"], timeout=3)
+    assert run.timed_out
+    assert TIMEOUT_NODE in run.failed()
+    assert not run.passed()

@@ -28,6 +28,9 @@ class Baseline:
         with workspace(target.root) as ws:
             for _ in range(runs):
                 results.append(run_tests(ws, [target.tests]))
+                if results[-1].timed_out:
+                    raise RuntimeError("the unchanged test suite timed out; raise "
+                                       "TASKFORGE_TEST_TIMEOUT (seconds) and try again")
         always = set.intersection(*(r.passed() for r in results))
         ever_pass = set.union(*(r.passed() for r in results))
         seen = set.union(*(set(r.outcomes) for r in results))
@@ -61,7 +64,10 @@ def validate(target: Target, base: Baseline, cand: Candidate, original: str, sta
     if starter_files[rel] != starter:
         return Verdict(False, f"starter patch does not reproduce the {what}")
     with workspace(target.root, starter_files) as ws:
-        starter_runs = [run_tests(ws, [target.tests]) for _ in range(2)]
+        first = run_tests(ws, [target.tests])
+        if first.timed_out:
+            return Verdict(False, f"tests hang with this {what}", starter_runs=1)
+        starter_runs = [first, run_tests(ws, [target.tests])]
     failed_every = set.intersection(*(r.failed() for r in starter_runs)) & base.stable_pass
     failed_any = set.union(*(r.failed() for r in starter_runs)) & base.stable_pass
     f2p = sorted(failed_every)

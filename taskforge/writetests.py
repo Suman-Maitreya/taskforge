@@ -127,7 +127,8 @@ def build_test_task(target: Target, base: Baseline, cand: Candidate, fail_to_pas
     chosen: list[Mutation] = []
     for m in muts[:MUTANTS_PER_TASK * 3]:
         with workspace(target.root, {cand.file: apply_mutation(src, m)}) as ws:
-            if run_tests(ws, removed).failed():
+            run = run_tests(ws, removed)
+            if run.failed() and not run.timed_out:  # a hanging mutant would stall grading
                 chosen.append(m)
         if len(chosen) == MUTANTS_PER_TASK:
             break
