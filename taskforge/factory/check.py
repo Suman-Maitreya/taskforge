@@ -52,14 +52,18 @@ class CheckResult:
         return self.mutants_killed / self.mutants_total if self.mutants_total else 0.0
 
 
-def measure_baseline(root: Path, tests: str, pythonpath: list[str], runs: int = 3) -> Baseline:
+def measure_baseline(root: Path, tests: str, pythonpath: list[str], runs: int = 3,
+                     python: str | None = None) -> Baseline:
     results = []
     with workspace(root) as ws:
         for _ in range(runs):
-            r = run_tests(ws, [tests], pythonpath=pythonpath)
+            r = run_tests(ws, [tests], pythonpath=pythonpath, python=python)
             if r.timed_out:
                 raise RuntimeError("the unchanged test suite timed out")
             results.append(r.passed())
+            if not results[-1]:
+                raise RuntimeError("no test passes on the unchanged repository; is the test "
+                                   "environment set up? pytest said:\n" + r.output[-1500:])
     return Baseline(stable_pass=set.intersection(*results), runs=runs)
 
 
@@ -100,7 +104,8 @@ def feature_mutants(before: str, after: str) -> list[Mutation]:
 
 
 def check_feature(root: Path, base: Baseline, tests: str, pythonpath: list[str],
-                  changes: dict[str, str], test_module: str, seed: str, repeats: int = 3) -> CheckResult:
+                  changes: dict[str, str], test_module: str, seed: str, repeats: int = 3,
+                  python: str | None = None) -> CheckResult:
     # 0. The test module must at least be valid Python.
     try:
         compile(test_module, TEST_PATH, "exec")
@@ -109,7 +114,7 @@ def check_feature(root: Path, base: Baseline, tests: str, pythonpath: list[str],
 
     # 1. Before: untouched code + new tests. Enough new tests must fail; old ones must pass.
     with workspace(root, {TEST_PATH: test_module}) as ws:
-        before = run_tests(ws, [TEST_PATH], pythonpath=pythonpath)
+        before = run_tests(ws, [TEST_PATH], pythonpath=pythonpath, python=python)
     new_before = _new_ids(before.outcomes)
     if not new_before:
         return CheckResult(False, "before", "no tests were collected from the test module",
@@ -126,7 +131,7 @@ def check_feature(root: Path, base: Baseline, tests: str, pythonpath: list[str],
     passes, last_problem = 0, ""
     with workspace(root, {**changes, TEST_PATH: test_module}) as ws:
         for _ in range(repeats):
-            r = run_tests(ws, [tests], pythonpath=pythonpath)
+            r = run_tests(ws, [tests], pythonpath=pythonpath, python=python)
             got = r.passed()
             missing_new = [t for t in f2p + passing_before if t not in got]
             broken_old = sorted(base.stable_pass - got)
@@ -159,7 +164,7 @@ def check_feature(root: Path, base: Baseline, tests: str, pythonpath: list[str],
     for rel, m in muts:
         mutated = {**changes, rel: apply_mutation(changes[rel], m), TEST_PATH: test_module}
         with workspace(root, mutated) as ws:
-            r = run_tests(ws, [TEST_PATH], pythonpath=pythonpath, timeout=60)
+            r = run_tests(ws, [TEST_PATH], pythonpath=pythonpath, timeout=60, python=python)
         label = f"{rel}:{m.line} {m.old!r}->{m.new!r}"
         labels.append(label)
         if r.failed():

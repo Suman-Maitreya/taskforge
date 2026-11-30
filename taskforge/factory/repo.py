@@ -59,6 +59,24 @@ def checkout(spec: RepoSpec, root: Path) -> Path:
     return root
 
 
+def test_python(spec: RepoSpec, root: Path, venv_dir: Path) -> str:
+    """A virtual environment with the repository installed (editable) and pytest.
+
+    Its own metadata must be installed: click's tests read importlib.metadata.version("click"),
+    so putting src/ on the path is not enough."""
+    import os
+    import sys
+    py = venv_dir / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    marker = venv_dir / f".installed-{spec.commit[:12]}"
+    if not marker.is_file():
+        if not py.is_file():
+            subprocess.run([sys.executable, "-m", "venv", str(venv_dir)], check=True)
+        pip = [str(py), "-m", "pip", "install", "-q", "--disable-pip-version-check"]
+        subprocess.run(pip + ["-e", str(root), "pytest==8.4.1"], check=True)
+        marker.write_text(spec.commit)
+    return str(py)
+
+
 def defined_names(source: str) -> set[str]:
     """Names a module defines: functions and classes, and qualified ``Owner.name`` entries for
     every parameter, method and attribute (``self.x = ...`` or a class-level annotation)."""

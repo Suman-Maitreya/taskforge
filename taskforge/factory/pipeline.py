@@ -17,7 +17,7 @@ from .edits import EditError, apply_edits, parse_edits
 from .generate import (TEST_PATH, FeatureSpec, Implementation, implement, propose, repair,
                        template_instruction, write_instruction)
 from .harbor import docker_baseline, harbor_run, solution_patch, write_task
-from .repo import RepoSpec, checkout, exists_upstream
+from .repo import RepoSpec, checkout, exists_upstream, test_python
 
 SIMILARITY_LIMIT = 0.35
 
@@ -52,8 +52,9 @@ def build_features(repo_file: str, out: str, n: int = 5, seed: int = 7, workdir:
     log(f"[1/6] Checking out {spec.name} {spec.tag} ({spec.commit[:12]}) ...")
     root = checkout(spec, Path(workdir) / spec.name)
 
-    log("[2/6] Measuring the local baseline (3 runs of the full suite) ...")
-    base = measure_baseline(root, spec.tests, spec.pythonpath)
+    log("[2/6] Setting up a test environment and measuring the baseline (3 runs of the full suite) ...")
+    python = test_python(spec, root, Path(workdir).parent / "venvs" / spec.name)
+    base = measure_baseline(root, spec.tests, spec.pythonpath, python=python)
     log(f"      {len(base.stable_pass)} tests pass in all 3 runs")
 
     env_pass, env_total = set(), 0
@@ -93,7 +94,7 @@ def build_features(repo_file: str, out: str, n: int = 5, seed: int = 7, workdir:
                 feat = queue.pop(0)
                 tried += 1
                 rec = _try_feature(llm, spec, root, base, env_pass, feat, accepted, tasks_dir, out_dir,
-                                   seed, harbor, repairs, log)
+                                   seed, harbor, repairs, log, python)
                 candidates.append(rec)
                 if rec["accepted"]:
                     accepted.append(feat)
@@ -130,7 +131,7 @@ def build_features(repo_file: str, out: str, n: int = 5, seed: int = 7, workdir:
 
 
 def _try_feature(llm, spec, root, base, env_pass, feat: FeatureSpec, accepted, tasks_dir, out_dir,
-                 seed, harbor, repairs, log) -> dict:
+                 seed, harbor, repairs, log, python=None) -> dict:
     tid = f"{spec.name}__{feat.slug}"
     rec = {"id": tid, "area": feat.area, "title": feat.title, "spec": feat.as_dict(), "accepted": False,
            "attempts": 0, "stage": "", "reason": ""}
@@ -167,7 +168,7 @@ def _try_feature(llm, spec, root, base, env_pass, feat: FeatureSpec, accepted, t
             problem = "No library files were changed."
             continue
         check = check_feature(root, base, spec.tests, spec.pythonpath, changes, impl.test_module,
-                              seed=f"{seed}:{tid}")
+                              seed=f"{seed}:{tid}", python=python)
         if check.ok:
             break
         problem = f"{check.reason}\n{check.detail}"

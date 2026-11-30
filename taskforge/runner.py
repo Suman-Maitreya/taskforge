@@ -44,7 +44,7 @@ def default_timeout() -> int:
 
 
 def run_tests(ws: Path, selectors: list[str] | None = None, timeout: int | None = None,
-              pythonpath: list[str] | None = None) -> TestRun:
+              pythonpath: list[str] | None = None, python: str | None = None) -> TestRun:
     """Run pytest in ``ws`` (optionally only ``selectors``) and return per-test outcomes.
 
     A run that takes longer than ``timeout`` seconds is stopped. It comes back with
@@ -53,7 +53,7 @@ def run_tests(ws: Path, selectors: list[str] | None = None, timeout: int | None 
     fd, report = tempfile.mkstemp(suffix=".jsonl", prefix="taskforge-report-")
     os.close(fd)
     try:
-        cmd = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+        cmd = [python or sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
                "-p", "taskforge._pytest_report", *(selectors or [])]
         try:
             env = _env({"TASKFORGE_REPORT": report})
