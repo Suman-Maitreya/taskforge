@@ -105,3 +105,14 @@ def test_multi_file_patch_with_removed_dash_lines():
 def test_patch_creates_new_file():
     patch = "--- /dev/null\n+++ b/new.py\n@@ -0,0 +1,2 @@\n+a\n+b\n"
     assert apply_patch({}, patch) == {"new.py": "a\nb\n"}
+
+
+def test_report_renders_sample(tmp_path):
+    import shutil
+    from taskforge.report import render
+    src = Path(__file__).resolve().parent.parent / "samples" / "shopapp"
+    out = tmp_path / "out"
+    shutil.copytree(src, out)
+    page = render(str(out), compare=str(src))
+    assert "identical, every file has the same SHA-256" in page
+    assert page.count('<details class="task"') == len(list((out / "tasks").iterdir()))

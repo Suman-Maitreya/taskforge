@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-EXCLUDE = {"manifest.json", "run_log.json"}
+EXCLUDE = {"manifest.json", "run_log.json", "report.html"}  # report is derived from the rest
 
 
 def build_manifest(out_dir: Path) -> dict:

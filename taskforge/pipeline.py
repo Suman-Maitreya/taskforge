@@ -181,6 +181,9 @@ def build(target_dir: str, out_dir: str, seed: int = 7, limit: int | None = None
     n_tests = sum(r["accepted"] for r in test_results)
     if "implement" not in types:
         n_impl = 0
+    from .report import write_report
+    write_report(str(out))
+    log(f"      Evidence report: {out / 'report.html'}")
     log(f"Done: {len(accepted)} tasks ({n_impl} implement-feature, {n_bug} fix-bug, "
         f"{n_tests} write-tests) "
         f"from {len(order)} candidates. Manifest digest {man['digest'][:16]}")

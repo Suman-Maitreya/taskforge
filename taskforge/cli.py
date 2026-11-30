@@ -29,6 +29,11 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("models", help="list the Gemini models your key can use")
 
+    r = sub.add_parser("report", help="write an HTML evidence report for an output folder")
+    r.add_argument("out_dir")
+    r.add_argument("--compare", default=None, help="another output folder to check is identical")
+    r.add_argument("--html", default=None, help="where to write it (default: OUT_DIR/report.html)")
+
     m = sub.add_parser("manifest", help="recompute an output folder's hash manifest")
     m.add_argument("out_dir")
 
@@ -50,6 +55,9 @@ def main(argv: list[str] | None = None) -> int:
         names = Gemini().list_models()
         print("\n".join(names))
         print(f"\nTaskForge would pick: {pick_model(names)} (override with GEMINI_MODEL in .env)")
+    elif args.cmd == "report":
+        from .report import write_report
+        print(write_report(args.out_dir, args.compare, args.html))
     elif args.cmd == "manifest":
         from pathlib import Path
         from .manifest import build_manifest
