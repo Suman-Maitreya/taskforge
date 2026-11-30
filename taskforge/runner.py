@@ -43,18 +43,24 @@ def default_timeout() -> int:
     return int(os.environ.get("TASKFORGE_TEST_TIMEOUT", "120"))
 
 
-def run_tests(ws: Path, selectors: list[str] | None = None, timeout: int | None = None) -> TestRun:
+def run_tests(ws: Path, selectors: list[str] | None = None, timeout: int | None = None,
+              pythonpath: list[str] | None = None) -> TestRun:
     """Run pytest in ``ws`` (optionally only ``selectors``) and return per-test outcomes.
 
     A run that takes longer than ``timeout`` seconds is stopped. It comes back with
-    ``timed_out`` set and a synthetic failed entry, so it never counts as passing."""
+    ``timed_out`` set and a synthetic failed entry, so it never counts as passing.
+    ``pythonpath`` lists folders inside ``ws`` (such as ``src``) to import from first."""
     fd, report = tempfile.mkstemp(suffix=".jsonl", prefix="taskforge-report-")
     os.close(fd)
     try:
         cmd = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
                "-p", "taskforge._pytest_report", *(selectors or [])]
         try:
-            proc = subprocess.run(cmd, cwd=ws, env=_env({"TASKFORGE_REPORT": report}),
+            env = _env({"TASKFORGE_REPORT": report})
+            if pythonpath:
+                env["PYTHONPATH"] = os.pathsep.join([str(ws / p) for p in pythonpath]
+                                                    + [env["PYTHONPATH"]])
+            proc = subprocess.run(cmd, cwd=ws, env=env,
                                   capture_output=True, text=True,
                                   timeout=timeout or default_timeout())
             run = TestRun(returncode=proc.returncode,
