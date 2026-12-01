@@ -34,6 +34,12 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--repairs", type=int, default=2, help="repair rounds per feature")
     f.add_argument("--max-candidates", type=int, default=18)
 
+    h = sub.add_parser("harbor-check", help="Harbor-check the tasks of a --no-harbor features run")
+    h.add_argument("out_dir")
+    h.add_argument("--repo", default="repos/click.json", help="repository spec (JSON)")
+    h.add_argument("--harbor", default="harbor", help="Harbor CLI to run nop/oracle checks with")
+    h.add_argument("--workdir", default=".cache/repos", help="where the repository is cloned")
+
     v = sub.add_parser("verify", help="check a solution patch against a task")
     v.add_argument("task_dir")
     v.add_argument("--target", default="targets/tinydb")
@@ -57,6 +63,10 @@ def main(argv: list[str] | None = None) -> int:
         build(args.target, out, seed=args.seed, limit=args.limit,
               hide_docstrings=args.hide_docstrings, requirements=args.requirements,
               model=args.model, types=tuple(t.strip() for t in args.types.split(",") if t.strip()))
+    elif args.cmd == "harbor-check":
+        from .factory.finish import harbor_check
+        results = harbor_check(args.out_dir, args.repo, args.harbor, args.workdir)
+        return 0 if results and all(results.values()) else 1
     elif args.cmd == "features":
         from .factory.pipeline import build_features
         from .factory.repo import RepoSpec
