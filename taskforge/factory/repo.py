@@ -66,11 +66,13 @@ def test_python(spec: RepoSpec, root: Path, venv_dir: Path) -> str:
     so putting src/ on the path is not enough."""
     import os
     import sys
+    venv_dir = Path(venv_dir).resolve()  # tests run with another cwd, so the path must be absolute
     py = venv_dir / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     marker = venv_dir / f".installed-{spec.commit[:12]}"
-    if not marker.is_file():
-        if not py.is_file():
-            subprocess.run([sys.executable, "-m", "venv", str(venv_dir)], check=True)
+    if not py.is_file() or not marker.is_file():
+        if not py.is_file():  # missing or half-built: start again
+            marker.unlink(missing_ok=True)
+            subprocess.run([sys.executable, "-m", "venv", "--clear", str(venv_dir)], check=True)
         pip = [str(py), "-m", "pip", "install", "-q", "--disable-pip-version-check"]
         subprocess.run(pip + ["-e", str(root), "pytest==8.4.1"], check=True)
         marker.write_text(spec.commit)
