@@ -198,15 +198,30 @@ class Gemini:
                 self._dead = str(e)  # bad key or model: stop calling, use templates for the rest
             raise
 
-    def _cache_path(self, prompt: str, system: str, settings: str = "") -> Path:
+    def _cache_path(self, prompt: str, system: str, settings: str = "", model: str | None = None) -> Path:
         # settings is empty for the defaults, so older cache entries stay valid
-        key = hashlib.sha256(f"{self.model}\n{system}\n{prompt}{settings}".encode()).hexdigest()[:24]
-        return self.cache_dir / f"{key}.json"
+        model = model or self.model
+        key = hashlib.sha256(f"{model}\n{system}\n{prompt}{settings}".encode()).hexdigest()[:24]
+        return self.cache_dir.parent / model / f"{key}.json"
+
+    def _cached_elsewhere(self, prompt: str, system: str, settings: str) -> Path | None:
+        """A replay without a key: the recording run may have fallen back to another model
+        part-way, so look for the answer under every model that has a cache directory."""
+        if not self.cache_dir.parent.is_dir():
+            return None
+        for d in sorted(self.cache_dir.parent.iterdir()):
+            if d.is_dir() and d.name != self.model:
+                p = self._cache_path(prompt, system, settings, d.name)
+                if p.is_file():
+                    return p
+        return None
 
     def _generate(self, prompt: str, system: str = "", max_tokens: int = 2048,
                   json_mode: bool = False) -> str:
         settings = "" if (max_tokens, json_mode) == (2048, False) else f"\n[{max_tokens},{json_mode}]"
         cached = self._cache_path(prompt, system, settings)
+        if not cached.is_file() and not self.api_key:
+            cached = self._cached_elsewhere(prompt, system, settings) or cached
         if cached.is_file():
             self.cache_hits += 1
             return json.loads(cached.read_text(encoding="utf-8"))["text"]

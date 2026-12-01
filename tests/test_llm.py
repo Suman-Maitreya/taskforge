@@ -150,3 +150,13 @@ def test_overload_everywhere_gives_up_after_two_fallbacks(monkeypatch, tmp_path)
             pass
     assert len(seen) == 3 * 4  # three models, 4 tries each, then stop for the run
     assert "overloaded" in g._dead
+
+
+def test_replay_finds_answers_recorded_after_a_fallback(tmp_path):
+    rec = Gemini(model="b", cache_dir=tmp_path, api_key="k", transport=lambda body: {
+        "candidates": [{"content": {"parts": [{"text": "from b"}]}}]})
+    rec.min_interval = 0
+    assert rec.generate("p", json_mode=True, max_tokens=4096) == "from b"
+    replay = Gemini(model="a", cache_dir=tmp_path, api_key="")
+    assert replay.generate("p", json_mode=True, max_tokens=4096) == "from b"
+    assert replay.cache_hits == 1
