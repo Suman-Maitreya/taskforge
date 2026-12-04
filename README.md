@@ -2,216 +2,156 @@
 
 A coding task factory for the Innodata AI Hackathon, Track 1 (Coding Task Factory).
 
-TaskForge takes a well-tested codebase and makes three kinds of coding task from it:
+TaskForge takes a real repository at a pinned release commit and produces **new-feature coding
+tasks** for AI agents, packaged for Harbor 0.25.
+Each task asks for behaviour the repository does not have yet, ships with a reference
+implementation and new tests, and is kept only after it has been proven to work:
 
-- **Implement a feature:** a working function is cut out and must be written again.
-- **Fix a bug:** a small, realistic bug (like `<` written as `<=`) is injected into a working
-  function and must be found and fixed.
-- **Write tests:** the tests for a function are deleted and must be written again. They are
-  graded by mutation testing: they must pass on the real code and catch hidden bugs.
+- the new tests **fail** on the untouched repository (Harbor's `nop` agent scores **0.0**),
+- the reference solution makes them **pass**, 3 runs out of 3, with **no regression** in the
+  existing suite (Harbor's `oracle` agent scores **1.0**),
+- the tests are strong enough to catch **at least 60% of mutants** of the reference solution, and
+- the feature really is new (checked against the code at the base commit and on upstream's
+  default branch) and different from every other accepted task.
 
-In both, the original code is the reference solution, and the project's own tests that break
-become the task's tests. Every task is validated by actually running those tests before it
-is kept.
+Target repository: **pallets/click 8.5.1**, commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`.
+Five validated sample tasks are in [`samples/click-features/`](samples/click-features).
 
 ## How it works
 
-1. **Map tests to code.** Run the target's suite once under `coverage` with per-test contexts,
-   so every source line knows which tests execute it.
-2. **Mine candidates.** Walk the syntax tree for functions and methods with a real body and at
-   least one test that executes it. Every skipped function is recorded with a reason.
-3. **Measure a baseline.** Run the full suite 3 times. Only tests that pass all 3 times are used.
-4. **Remove.** Replace the body with `raise NotImplementedError`, keeping the signature (and,
-   by default, the docstring). This is the task's starting state, stored as `starter.patch`.
-   For a fix-bug task, one token in the body is changed instead: a comparison, `and`/`or`,
-   `+`/`-`, `True`/`False`, `is`/`is not`, `in`/`not in`, a dropped `not`, or a constant
-   off by one. The mutant is picked by the seed, and up to 2 are tried per function.
-5. **Validate.** A task is kept only if:
-   - the starting state fails the same tests on 2 of 2 runs (these become `FAIL_TO_PASS`),
-   - no test outside the feature's linked tests breaks (otherwise it is "core code"),
-   - `reference.patch` restores the original file exactly, and
-   - the restored code passes all `FAIL_TO_PASS` and `PASS_TO_PASS` tests 3 of 3 times.
-   For a write-tests task, the tests that fail without the feature are deleted from the
-   test files (at most 15, in at most 2 files). Up to 4 hidden mutants of the feature that
-   those tests caught are stored for grading. The task is kept only if the rest of the
-   suite still passes, does *not* already catch every mutant, and the deleted tests put back
-   pass 3 of 3 times and catch all of them.
-6. **Write the requirement.** A fix-bug task gets a bug report: the function, the failing
-   tests and the acceptance criteria, never the faulty line. For implement-feature tasks,
-   the requirement comes by default from a template (signature, docstring, tests). With
-   `--requirements gemini`, Gemini writes a ticket from the signature, docstring, removed code
-   and the failing tests. A leak check rejects any ticket that has a code block, copies a line
-   of the removed code, or shares over 15% of its 6-token sequences; rejected tickets fall
-   back to the template. Responses are cached in `cache/gemini/` by prompt hash, so reruns
-   are byte-identical and cost nothing.
-7. **Package.** Each task folder holds `task.json`, `requirement.md`, `starter.patch` and
-   `reference.patch` (write-tests tasks also hold their hidden `mutants/`). The run writes
-   `summary.json`, a SHA-256 `manifest.json` and `report.html`.
-8. **Report.** `report.html` is one self-contained page of evidence: how each task was
-   validated, what was rejected and why, task variety (files, difficulty, bug kinds) and the
-   manifest digest. With `--compare` it also checks a second run is byte-identical.
+```
+ repos/click.json ──► checkout at base commit ──► baseline: full suite 3x (local) and 3x in the task image
+                                                     │
+   for each area of click (types, options, help, groups, testing, termui, errors, completion):
+                                                     ▼
+ 1 PROPOSE    Gemini reads the area's source and proposes 3 new features (rules, exact names, new identifiers)
+ 2 NOVELTY    reject if any new identifier already exists (AST of the package at HEAD and origin/HEAD)
+ 3 VARIETY    reject if too similar to an accepted task (word overlap > 0.35)
+ 4 IMPLEMENT  Gemini writes find/replace edits to src/ and a new pytest module
+ 5 CHECK      locally, in a venv with click installed:
+                • >= 3 new tests fail before the change            (fail_to_pass)
+                • all of them pass 3/3 after it, existing suite still green
+                • up to 10 mutants of the added code; >= 60% must be caught
+ 6 REPAIR     on failure, the exact problem goes back to Gemini (up to 2 rounds)
+ 7 INSTRUCT   Gemini writes instruction.md; a leak check rejects text that reveals the solution
+ 8 PACKAGE    Harbor task: instruction.md, task.toml, environment/Dockerfile, solution/, tests/
+ 9 HARBOR     harbor run -a nop  → must be 0.0;  harbor run -a oracle → must be 1.0
+```
+
+Everything a run decides is written down: `summary.json` lists every candidate with the stage
+and reason it was dropped, and `manifest.json` holds a SHA-256 of every output file.
+
+**Repeatable and cheap to rerun.** Every Gemini answer is cached by a hash of its prompt in
+`cache/gemini/`. A rerun with the same seed replays those answers without a key or any API call.
+If Gemini is overloaded, TaskForge waits and retries, then falls back to another Flash model.
+
+**Generation and validation can run on different machines.** Generation needs a Gemini key;
+Harbor needs Docker. `features --no-harbor` makes the tasks, and `harbor-check` validates them
+later on any machine with Docker (this is how the samples were made: generated on a Windows
+laptop, validated on Linux).
+
+## What a task looks like
+
+```
+click__dl-col-spacing-config/
+  instruction.md          the only file the agent sees: the feature request and its exact rules
+  task.toml               repository, base_commit (full hash), licence, difficulty, counts
+  environment/Dockerfile  click cloned at base_commit and installed with pytest
+  solution/solve.sh       applies solution/solution.patch (the reference implementation)
+  tests/test.sh           runs the suite in the container and grades it (grade.py)
+  tests/test_feature.py   the new tests
+  tests/fail_to_pass.json tests that must go from failing to passing
+  tests/pass_to_pass.json existing tests (and new guard tests) that must keep passing
+  validation.json         local checks, mutation results, Harbor rewards
+```
+
+Reward is 1.0 only if every fail-to-pass test passes and every pass-to-pass test still passes.
 
 ## Setup
 
-Python 3.10 or newer (developed on 3.13).
+Python 3.10 or newer, git, and for Harbor validation Docker and Harbor 0.25.
 
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
+pip install "harbor==0.25.*"        # only where Harbor checks will run
 ```
 
-### Or with Docker
-
-```bash
-docker build -t taskforge .          # also runs TaskForge's own tests
-docker run --rm -v "$PWD/out:/app/out" taskforge build --target targets/shopapp
-docker run --rm -v "$PWD/out:/app/out" taskforge build --target targets/tinydb
-```
-
-On Windows PowerShell use `-v "${PWD}/out:/app/out"`. Output lands in `out/` on your machine.
-Checked on 30 Nov 2026: the shop app build inside the container gave the same digest
-(`a8a8cae254412ec1...`) as the checked-in sample.
-
-### Gemini key (optional)
-
-Copy `.env.example` to `.env` and put your key after `GEMINI_API_KEY=`. `.env` is ignored by
-git; never put the key in `.env.example`. A free key comes from
-https://aistudio.google.com/apikey. TaskForge picks the newest Gemini Flash model your key can
-use if its default is retired; `python -m taskforge models` lists them, and `GEMINI_MODEL` in
-`.env` picks one yourself.
-
-Without a key, everything works and requirements come from the built-in template.
+**Gemini key.** Copy `.env.example` to `.env` and put your key after `GEMINI_API_KEY=`
+(free keys: https://aistudio.google.com/apikey). `.env` is ignored by git. Without a key,
+runs replay cached answers only.
 
 ## Usage
 
 ```bash
-# Generate and validate tasks from the bundled TinyDB 4.8.2 target (about 10 minutes)
-python -m taskforge build --target targets/tinydb --seed 7
+# Generate tasks and validate them with Harbor, all on one machine (needs key + Docker)
+python -m taskforge features -n 5 --out out/click-features
 
-# Requirements written by Gemini instead of the template (needs a key, see below)
-python -m taskforge build --requirements gemini --out out/tinydb-gemini
+# Generate only (needs the key, not Docker) ...
+python -m taskforge features -n 6 --no-harbor --out out/click-features
+# ... then validate those tasks with Harbor on a machine with Docker
+python -m taskforge harbor-check out/click-features
 
-# The second target: a shop app with discount codes, tax and shipping (about 5 minutes)
-python -m taskforge build --target targets/shopapp
+# Check one sample task by hand
+harbor run -p samples/click-features/tasks/click__dl-col-spacing-config -a nop    -k 1 -o /tmp/h -y
+harbor run -p samples/click-features/tasks/click__dl-col-spacing-config -a oracle -k 1 -o /tmp/h -y
 
-# The third target: toolz 1.2.0, a real functional-programming library (about 10 minutes)
-python -m taskforge build --target targets/toolz
-
-# Only some task types (implement, bugfix, tests)
-python -m taskforge build --types implement
-python -m taskforge build --types bugfix,tests
-
-# Harder variant: docstrings removed too
-python -m taskforge build --out out/tinydb-nodoc --hide-docstrings
-
-# Grade a solution patch against a task (defaults to the reference solution)
-python -m taskforge verify out/tinydb/tasks/tinydb__table.Table.remove
-python -m taskforge verify out/tinydb/tasks/tinydb__table.Table.remove --solution my_fix.patch
-
-# Grade tests someone wrote for a write-tests task: reports how many hidden bugs they catch
-python -m taskforge verify out/shopapp/tasks/shopapp__tests__money.split_evenly --target targets/shopapp --solution my_tests.patch
-
-# Evidence report for an output folder, optionally checking a rerun is identical
-python -m taskforge report out/tinydb --compare out/tinydb-rerun
-
-# Run TaskForge's own unit tests
+# TaskForge's own unit tests
 python -m pytest
 ```
 
-## Current results (TinyDB 4.8.2, seed 7)
+Useful options: `--seed` (default 7), `--max-candidates` (default 18), `--repairs` (default 2),
+`--model` (a Gemini model id). For a slow free-tier key: `GEMINI_MIN_INTERVAL=10` spaces calls
+out, `GEMINI_BUSY_WAITS=30,60,120` sets the back-off when the API is busy.
 
-- 204 stable tests in the target suite, 0 flaky, 0 failing in the environment.
-- 50 candidate features found, 64 functions skipped (too small, untested or abstract).
-- **91 tasks accepted** in about 10 minutes:
-  - **42 implement-feature** tasks; 8 dropped as core code (removing them breaks unrelated
-    tests). 21 easy, 19 medium, 2 hard; 1 to 92 failing tests per task.
-  - **39 fix-bug** tasks; 9 functions have no token worth mutating and 2 bugs broke
-    unrelated tests. Bugs: 9 comparison, 8 `is`/`is not`, 5 `True`/`False`,
-    5 `in`/`not in`, 4 `and`/`or`, 3 off-by-one, 3 dropped `not`, 2 arithmetic.
-    25 easy, 10 medium, 4 hard.
-  - **10 write-tests** tasks, each with 2 to 4 hidden mutants that the rest of the suite
-    misses. 24 functions had fewer than 2 catchable mutants and 8 had tests too many or
-    too spread out to remove cleanly.
-- **Repeatable:** a fresh clone in a new virtual environment and a Docker container both
-  reproduced the checked-in shop app sample digest exactly (30 Nov 2026). Earlier, runs on two different machines (Linux cloud on Python 3.13, and a Windows
-  laptop) produced byte-identical output, checked on 28 Nov 2026 for implement-feature tasks.
-  The current sample digest (all three types, template requirements) is `44e9679310d5fe0d...`.
+## Results
 
-### Second target: shop app (seed 7)
+From one generation run (15 candidates) plus Harbor validation:
 
-`targets/shopapp` is a small online-shop library (catalog, inventory, cart, discount codes,
-tax, shipping, checkout; 123 tests) that echoes the hackathon's "add discount codes to a
-shopping app" example. It was written for this project, unlike TinyDB, to show the factory
-working on a different domain with **no changes to TaskForge's code**.
+| Task | Area | Fail-to-pass | Mutants caught | nop | oracle |
+|---|---|---|---|---|---|
+| Add epilog support to `UsageError` | errors | 4 | 4/4 (by hand) | 0.0 | 1.0 |
+| Priority-based sorting for completion items | completion | 3 | 3/3 | 0.0 | 1.0 |
+| Metadata filtering in `ShellComplete` | completion | 4 | 4/4 | 0.0 | 1.0 |
+| Configurable column spacing in help lists | help | 4 | 4/5 | 0.0 | 1.0 |
+| `env_file` support for `CliRunner.invoke` | testing | 4 | 4/5 | 0.0 | 1.0 |
 
-- 29 candidate features, 22 functions skipped.
-- **70 tasks accepted** in about 5 minutes: 27 implement-feature, 24 fix-bug and 19
-  write-tests (none of whose hidden mutants the remaining suite catches). Examples:
-  implement `CodeBook.validate` (is a discount code usable on this cart today?),
-  `best_combination` (stack codes or pick the best single one), `bogo_discount`; fix an
-  inverted category check in `bogo_discount`.
-- 1 injected bug survived every test (`best_combination`, 2 mutants tried): a real gap in
-  the shop app's tests that the factory found and reported instead of shipping a task.
-- Two runs gave the same digest `a8a8cae254412ec1...`.
+What the checks threw away, from the same run:
 
-### Third target: toolz 1.2.0 (seed 7)
+- 3 proposals were **not new** (`ShellComplete.source_vars`, `Command.format_help` and
+  `ClickException.exit_code` already exist upstream).
+- 2 reference changes **broke tests** on Windows and were dropped there (one of them passed on
+  Linux and is task 3 above).
+- 6 were lost to Gemini being overloaded (HTTP 503); they are cached for the next run.
 
-`targets/toolz` is [toolz](https://github.com/pytoolz/toolz), a widely used library of
-functional helpers (`groupby`, `merge_sorted`, `curry`, `compose`, `get_in` and so on),
-vendored unchanged from its PyPI sdist (SHA-256 in `TARGET.json`) with its own 187-test
-suite. Again, **no changes to the factory** beyond the target's `TARGET.json`.
+The task image passes 2,410 of click's 2,459 tests 3 times out of 3. The rest are skipped or
+need a pager (`less`) the image does not have, so they are left out of pass-to-pass instead of
+making every task fail.
 
-- 79 candidate features, 43 functions skipped.
-- **138 tasks accepted** in about 10 minutes: 62 implement-feature, 49 fix-bug and 27
-  write-tests. 43 easy, 41 medium, 27 hard. Bugs: 10 off-by-one, 9 `is`/`is not`,
-  8 comparison, 6 constant, 5 `and`/`or`, 5 dropped `not`, 3 arithmetic, 3 `in`/`not in`.
-- One injected bug in `partition_all` made the tests loop forever. The runner stops a run
-  after a time limit (`TASKFORGE_TEST_TIMEOUT`, default 120 seconds) and rejects the
-  candidate as "tests hang", so a task never ships with a bug that would hang a grader.
-- 3 injected bugs survived toolz's own suite (`curry.__init__`, `_restore_curry`,
-  `dissoc`): real gaps in the upstream tests, reported instead of shipped.
-- One test is skipped on Python before 3.14; it is excluded from the baseline.
-- Two runs gave the same digest `97f99e01025ccc67...`.
+## Models and tools
 
-Sample output for all three targets is in [`samples/`](samples). Open
-[`samples/tinydb/report.html`](samples/tinydb/report.html),
-[`samples/shopapp/report.html`](samples/shopapp/report.html) or
-[`samples/toolz/report.html`](samples/toolz/report.html) in a browser for the evidence
-report; each confirms a second, separate run was byte-identical.
-
-## Adding your own codebase
-
-Any Python project with a pytest suite works. Put it in `targets/<name>/` with a
-`TARGET.json` next to its package:
-
-```json
-{"name": "mylib", "version": "1.2.0", "package": "mylib", "tests": "tests",
- "exclude": ["mylib/_version.py", "mylib/vendored/*"]}
-```
-
-Then run `python -m taskforge build --target targets/<name>`. The suite must pass cleanly
-first; TaskForge checks this and stops if it does not. `exclude` takes exact paths or glob
-patterns for files that should not become tasks.
+- **Gemini** (Google, `gemini-3-flash-preview` with automatic fallback to other Gemini Flash
+  models) proposes the features, writes the reference implementation and tests, repairs them
+  and writes the instructions. All answers are cached in `cache/gemini/`.
+- **Claude Code** (Anthropic) was used as a coding assistant to build TaskForge itself.
+- **Harbor 0.25** and **Docker** run the nop and oracle validation. **pytest** runs every check.
 
 ## Layout
 
 ```
-taskforge/        the factory (target, testmap, candidates, remove, mutate, writetests, patching, validate,
-                  requirement, package, manifest, pipeline, verify, cli)
-targets/tinydb/   pinned copy of TinyDB 4.8.2 (MIT) with its tests and TARGET.json
-targets/shopapp/  the shop app target with its tests and TARGET.json
-targets/toolz/    pinned copy of toolz 1.2.0 (BSD-3-Clause) with its tests and TARGET.json
-samples/          example output, checked in
-tests/            TaskForge's own unit tests
+taskforge/factory/  the feature factory: repo (checkout, venv, novelty), generate (prompts),
+                    edits, check (baseline, fail/pass, mutants), harbor (packaging, Docker,
+                    Harbor runs), finish (harbor-check), pipeline
+taskforge/llm.py    Gemini client: caching, retries, model fallback
+repos/click.json    the target: repository, commit, test command, areas of the code
+samples/            click-features (the submission) and older practice output
+cache/gemini/       recorded Gemini answers
+tests/              TaskForge's own unit tests
+docs/               the earlier remove-and-restore mode on practice targets
 ```
-
-## Roadmap
-
-- Multi-function features.
 
 ## Credits
 
-TinyDB is by Markus Siemens and contributors, MIT licence (see `targets/tinydb/LICENSE`).
-toolz is copyright Matthew Rocklin and contributors, BSD-3-Clause
-licence (see `targets/toolz/LICENSE.txt`).
+click is by the Pallets team and contributors, BSD-3-Clause licence. Task packages include a
+patch against click under the same licence.
