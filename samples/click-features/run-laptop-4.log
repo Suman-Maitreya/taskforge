@@ -1,0 +1,27 @@
+[1/6] Checking out click 8.5.1 (cf19179e8e2f) ...
+[2/6] Setting up a test environment and measuring the baseline (3 runs of the full suite) ...
+      2356 tests pass in all 3 runs
+[3/6] Skipping the Docker/Harbor steps (--no-harbor)
+[4/6] Generating features until 6 pass every check ...
+      KEEP click__usage-error-epilog                                    f2p=4 mutants 0/0
+      drop click__completion-item-metadata-filtering                    after: the reference change does not pass every test
+      drop click__custom-shell-script-variables                         novelty: already exists upstream: ShellComplete.source (HEAD), ShellComplete.source_vars (HEAD)
+      KEEP click__completion-item-sort-priority                         f2p=3 mutants 3/3
+      drop click__custom-section-ordering                               novelty: already exists upstream: Command.format_help (HEAD)
+      KEEP click__dl-col-spacing-config                                 f2p=4 mutants 4/5
+      KEEP click__clirunner-env-file-support                            f2p=4 mutants 4/5
+      drop click__path-allowed-suffixes                                 after: the reference change does not pass every test
+      Gemini 'gemini-3-flash-preview' is overloaded (HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to); falling back to 'gemini-3.8-flash'.
+      Gemini 'gemini-3.8-flash' is overloaded (HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); falling back to 'gemini-3.7-flash'.
+      drop click__datetime-now-default-placeholder                      generate: model call failed: Gemini is overloaded (HTTP 503: This model is currently experiencing hi
+      drop click__choice-hidden-options                                 generate: model call failed: Gemini is overloaded (HTTP 503: This model is currently experiencing hi
+      [groups] could not get proposals: Gemini is overloaded (HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); using templates for the rest of this run. Re-run later: finished answers are cached.
+      [options] could not get proposals: Gemini is overloaded (HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); using templates for the rest of this run. Re-run later: finished answers are cached.
+      [termui] could not get proposals: Gemini is overloaded (HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); using templates for the rest of this run. Re-run later: finished answers are cached.
+      drop click__bad-parameter-suggestion-list                         generate: model call failed: Gemini is overloaded (HTTP 503: This model is currently experiencing hi
+      drop click__click-exception-exit-code-override                    novelty: already exists upstream: ClickException.exit_code (HEAD)
+      drop click__command-short-help-max-width                          generate: model call failed: Gemini is overloaded (HTTP 503: This model is currently experiencing hi
+      drop click__result-assert-exit-code                               generate: model call failed: Gemini is overloaded (HTTP 503: This model is currently experiencing hi
+      drop click__clirunner-mix-stderr-toggle                           generate: model call failed: Gemini is overloaded (HTTP 503: This model is currently experiencing hi
+[5/6] Writing summary and manifest ...
+[6/6] Done: 4 tasks from 15 candidates in 1704s. Manifest digest 6e3e5e5efe836c7a

@@ -1,0 +1,9 @@
+[1/3] Building the task environment image and measuring its baseline (3 runs) ...
+      2410 of 2459 tests pass in all 3 runs inside the image
+[2/3] Running Harbor's nop and oracle agents on every task ...
+      KEEP click__clirunner-env-file-support                            nop=0.0 oracle=1.0 p2p 2411->2411
+      KEEP click__completion-item-sort-priority                         nop=0.0 oracle=1.0 p2p 2413->2413
+      KEEP click__dl-col-spacing-config                                 nop=0.0 oracle=1.0 p2p 2411->2411
+      KEEP click__usage-error-epilog                                    nop=0.0 oracle=1.0 p2p 2411->2411
+[3/3] Updating summary and manifest ...
+Done: 4 of 4 tasks pass Harbor. Manifest digest f83182f9a0df2f11

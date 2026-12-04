@@ -1,0 +1,568 @@
+{
+ "taskforge_version": "0.1.0",
+ "repository": {
+  "name": "click",
+  "url": "https://github.com/pallets/click.git",
+  "tag": "8.5.1",
+  "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "license": "BSD-3-Clause"
+ },
+ "seed": 7,
+ "model": "gemini-3.7-flash",
+ "checks": {
+  "min_fail_to_pass": 3,
+  "mutants_per_task": 10,
+  "min_kill_rate": 0.6,
+  "reference_runs": 3,
+  "repairs": 2,
+  "harbor": true
+ },
+ "baseline": {
+  "local_stable_pass": 2356,
+  "image_stable_pass": 2410,
+  "image_tests_seen": 2459
+ },
+ "candidates": [
+  {
+   "id": "click__usage-error-epilog",
+   "area": "errors",
+   "title": "Add epilog support to UsageError for additional troubleshooting info",
+   "spec": {
+    "slug": "usage-error-epilog",
+    "title": "Add epilog support to UsageError for additional troubleshooting info",
+    "summary": "Users often want to provide specific troubleshooting links or contact info when a command is used incorrectly. This feature adds an optional 'epilog' attribute to UsageError that is printed after the error message and help hint.",
+    "behaviour": [
+     "UsageError and its subclasses (BadParameter, etc.) accept an optional 'epilog' string in their __init__.",
+     "If 'epilog' is provided, UsageError.show() prints it on a new line after the main error message.",
+     "The epilog is subject to the same color settings as the rest of the error output.",
+     "If 'epilog' is None (the default), the output remains identical to current behavior.",
+     "The epilog is stored as an attribute 'self.epilog' on the exception instance."
+    ],
+    "new_names": [
+     "UsageError.epilog"
+    ],
+    "files": [
+     "src/click/exceptions.py"
+    ],
+    "area": "errors",
+    "difficulty": "easy"
+   },
+   "accepted": true,
+   "attempts": 2,
+   "stage": "ok",
+   "reason": "ok",
+   "fail_to_pass": 4,
+   "mutants": 0,
+   "mutants_killed": 0,
+   "survivors": [],
+   "files_changed": [
+    "src/click/exceptions.py"
+   ],
+   "instruction_note": "model text rejected (contains a code block); template used",
+   "harbor": {
+    "nop": 0.0,
+    "oracle": 1.0,
+    "pass_to_pass": {
+     "before": 2411,
+     "after": 2411
+    }
+   }
+  },
+  {
+   "id": "click__completion-item-metadata-filtering",
+   "area": "completion",
+   "title": "Add metadata filtering to ShellComplete.get_completions",
+   "spec": {
+    "slug": "completion-item-metadata-filtering",
+    "title": "Add metadata filtering to ShellComplete.get_completions",
+    "summary": "Users often want to filter completion candidates based on custom metadata attached to CompletionItem objects before they are sent to the shell. This feature adds a hook to the ShellComplete class to allow subclasses or custom implementations to prune the completion list based on arbitrary logic.",
+    "behaviour": [
+     "Add a method `ShellComplete.filter_completions(completions, incomplete)` that returns a filtered list of `CompletionItem`.",
+     "The default implementation of `filter_completions` returns the list unchanged to maintain backward compatibility.",
+     "Update `ShellComplete.complete` to call `self.filter_completions(completions, incomplete)` after `get_completions` but before `format_completion`.",
+     "This allows users to implement logic like 'hide hidden commands' or 'filter by category' without overriding the complex `get_completions` logic."
+    ],
+    "new_names": [
+     "ShellComplete.filter_completions"
+    ],
+    "files": [
+     "src/click/shell_completion.py"
+    ],
+    "area": "completion",
+    "difficulty": "easy"
+   },
+   "accepted": false,
+   "attempts": 3,
+   "stage": "after",
+   "reason": "the reference change does not pass every test"
+  },
+  {
+   "id": "click__custom-shell-script-variables",
+   "area": "completion",
+   "title": "Allow custom variables in shell completion source templates",
+   "spec": {
+    "slug": "custom-shell-script-variables",
+    "title": "Allow custom variables in shell completion source templates",
+    "summary": "Developers sometimes need to inject custom shell-specific logic or variables into the generated completion script (e.g., setting a specific Zsh group name). This feature expands the `source_vars` mechanism to allow easy extension of the template context.",
+    "behaviour": [
+     "Modify `ShellComplete.source_vars` to accept `**kwargs` which are merged into the default dictionary.",
+     "Update `ShellComplete.source` to accept `**kwargs` and pass them to `source_vars`.",
+     "If a key in `kwargs` conflicts with a default key like `prog_name`, the value from `kwargs` takes precedence.",
+     "This enables users to call `comp.source(my_custom_var='value')` and use `%(my_custom_var)s` in a custom `source_template`."
+    ],
+    "new_names": [
+     "ShellComplete.source_vars",
+     "ShellComplete.source"
+    ],
+    "files": [
+     "src/click/shell_completion.py"
+    ],
+    "area": "completion",
+    "difficulty": "easy"
+   },
+   "accepted": false,
+   "attempts": 0,
+   "stage": "novelty",
+   "reason": "already exists upstream: ShellComplete.source (HEAD), ShellComplete.source_vars (HEAD)"
+  },
+  {
+   "id": "click__completion-item-sort-priority",
+   "area": "completion",
+   "title": "Support priority-based sorting for completion items",
+   "spec": {
+    "slug": "completion-item-sort-priority",
+    "title": "Support priority-based sorting for completion items",
+    "summary": "Currently, completions are usually returned in the order they are defined or alphabetically by the shell, which isn't always ideal for UX. This feature introduces a `priority` attribute to `CompletionItem` to allow Click to sort candidates before passing them to the shell.",
+    "behaviour": [
+     "Add an optional `priority: int | None = None` parameter to the `CompletionItem` constructor.",
+     "Store `priority` as a first-class attribute on `CompletionItem` (added to `__slots__`).",
+     "Modify `ShellComplete.complete` to sort the `completions` list before formatting.",
+     "The sorting logic must be: items with a higher `priority` value appear first; items with the same priority (or `None`) maintain their relative order (stable sort).",
+     "Default `priority` is `None`, which is treated as `0` for comparison purposes."
+    ],
+    "new_names": [
+     "CompletionItem.priority"
+    ],
+    "files": [
+     "src/click/shell_completion.py"
+    ],
+    "area": "completion",
+    "difficulty": "medium"
+   },
+   "accepted": true,
+   "attempts": 3,
+   "stage": "ok",
+   "reason": "ok",
+   "fail_to_pass": 3,
+   "mutants": 3,
+   "mutants_killed": 3,
+   "survivors": [],
+   "files_changed": [
+    "src/click/shell_completion.py"
+   ],
+   "instruction_note": "model text rejected (contains a code block); template used",
+   "harbor": {
+    "nop": 0.0,
+    "oracle": 1.0,
+    "pass_to_pass": {
+     "before": 2413,
+     "after": 2413
+    }
+   }
+  },
+  {
+   "id": "click__custom-section-ordering",
+   "area": "help",
+   "title": "Allow custom ordering of help sections",
+   "spec": {
+    "slug": "custom-section-ordering",
+    "title": "Allow custom ordering of help sections",
+    "summary": "Users currently cannot change the fixed order of help sections (Usage, Help Text, Arguments, Options, Commands, Epilog). This feature introduces a context setting to define a custom sequence for these sections.",
+    "behaviour": [
+     "Add a `help_section_order` parameter to `Context` and `Command.context_settings` that accepts a list of strings.",
+     "Valid section strings are: 'usage', 'help_text', 'arguments', 'options', 'commands', 'epilog'.",
+     "The `Command.format_help` method will iterate through `ctx.help_section_order` if provided, calling the corresponding format methods in that order.",
+     "If `help_section_order` is None (default), the existing hardcoded order is preserved for backwards compatibility.",
+     "If a section is omitted from the custom list, it will not be rendered in the help output."
+    ],
+    "new_names": [
+     "Context.help_section_order",
+     "Command.format_help"
+    ],
+    "files": [
+     "src/click/core.py"
+    ],
+    "area": "help",
+    "difficulty": "medium"
+   },
+   "accepted": false,
+   "attempts": 0,
+   "stage": "novelty",
+   "reason": "already exists upstream: Command.format_help (HEAD)"
+  },
+  {
+   "id": "click__dl-col-spacing-config",
+   "area": "help",
+   "title": "Expose column spacing configuration for definition lists",
+   "spec": {
+    "slug": "dl-col-spacing-config",
+    "title": "Expose column spacing configuration for definition lists",
+    "summary": "The spacing between the first column (options/commands) and the second column (descriptions) is currently hardcoded to 2. This feature allows users to customize this gap via the Context to improve readability for dense or sparse CLIs.",
+    "behaviour": [
+     "Add `help_column_spacing` to `Context` with a default value of 2.",
+     "Update `Context.make_formatter` to pass this value to the `HelpFormatter` constructor.",
+     "Add `col_spacing` as an attribute to `HelpFormatter`, initialized from the constructor.",
+     "Modify `HelpFormatter.write_dl` to use `self.col_spacing` instead of the hardcoded default value in its signature and logic.",
+     "Ensure `measure_table` logic remains compatible with variable spacing."
+    ],
+    "new_names": [
+     "Context.help_column_spacing",
+     "HelpFormatter.col_spacing"
+    ],
+    "files": [
+     "src/click/core.py",
+     "src/click/formatting.py"
+    ],
+    "area": "help",
+    "difficulty": "easy"
+   },
+   "accepted": true,
+   "attempts": 2,
+   "stage": "ok",
+   "reason": "ok",
+   "fail_to_pass": 4,
+   "mutants": 5,
+   "mutants_killed": 4,
+   "survivors": [
+    "src/click/formatting.py:133 '2'->'3'"
+   ],
+   "files_changed": [
+    "src/click/core.py",
+    "src/click/formatting.py"
+   ],
+   "instruction_note": "model text rejected (contains a code block); template used",
+   "harbor": {
+    "nop": 0.0,
+    "oracle": 1.0,
+    "pass_to_pass": {
+     "before": 2411,
+     "after": 2411
+    }
+   }
+  },
+  {
+   "id": "click__clirunner-env-file-support",
+   "area": "testing",
+   "title": "Add env_file support to CliRunner.invoke",
+   "spec": {
+    "slug": "clirunner-env-file-support",
+    "title": "Add env_file support to CliRunner.invoke",
+    "summary": "Users often need to test commands that rely on environment variables defined in a file (like .env). This feature allows passing a file path or file-like object to populate the environment for a specific invocation.",
+    "behaviour": [
+     "Add an 'env_file' parameter to CliRunner.invoke that accepts a path-like object or a text stream.",
+     "The file must be parsed as simple 'KEY=VALUE' pairs, ignoring lines starting with '#' and empty lines.",
+     "Values in 'env_file' are merged into the environment after the runner's default 'env' but before the 'env' parameter passed to 'invoke'.",
+     "If a line in the file does not contain an '=' character, it should be ignored or treated as an empty value.",
+     "The 'env_file' parameter defaults to None."
+    ],
+    "new_names": [
+     "CliRunner.invoke.env_file"
+    ],
+    "files": [
+     "src/click/testing.py"
+    ],
+    "area": "testing",
+    "difficulty": "easy"
+   },
+   "accepted": true,
+   "attempts": 1,
+   "stage": "ok",
+   "reason": "ok",
+   "fail_to_pass": 4,
+   "mutants": 5,
+   "mutants_killed": 4,
+   "survivors": [
+    "src/click/testing.py:409 '1'->'2'"
+   ],
+   "files_changed": [
+    "src/click/testing.py"
+   ],
+   "instruction_note": "model text rejected (contains a code block); template used",
+   "harbor": {
+    "nop": 0.0,
+    "oracle": 1.0,
+    "pass_to_pass": {
+     "before": 2411,
+     "after": 2411
+    }
+   }
+  },
+  {
+   "id": "click__path-allowed-suffixes",
+   "area": "types",
+   "title": "Add suffix validation to Path type",
+   "spec": {
+    "slug": "path-allowed-suffixes",
+    "title": "Add suffix validation to Path type",
+    "summary": "Users often need to restrict file inputs to specific extensions like '.json' or '.yaml'. This adds a 'suffixes' parameter to the Path type to validate file extensions during the conversion process.",
+    "behaviour": [
+     "Add a 'suffixes' parameter to 'click.Path.__init__', accepting an iterable of strings (e.g., ['.py', '.txt']).",
+     "If 'suffixes' is provided, 'convert' must check if the path ends with one of the allowed suffixes.",
+     "The check must be case-sensitive by default, matching standard filesystem behavior.",
+     "If the suffix does not match, 'fail' with the message: \"{name} {filename!r} does not have a valid suffix (allowed: {suffixes}).\"",
+     "The 'suffixes' list should be included in the 'to_info_dict' output for documentation generation.",
+     "Validation is skipped if the value is a dash ('-') and 'allow_dash' is True."
+    ],
+    "new_names": [
+     "Path.suffixes",
+     "PathInfoDict.suffixes"
+    ],
+    "files": [
+     "src/click/types.py"
+    ],
+    "area": "types",
+    "difficulty": "easy"
+   },
+   "accepted": false,
+   "attempts": 3,
+   "stage": "after",
+   "reason": "the reference change does not pass every test"
+  },
+  {
+   "id": "click__datetime-now-default-placeholder",
+   "area": "types",
+   "title": "Support 'now' and 'today' keywords in DateTime type",
+   "spec": {
+    "slug": "datetime-now-default-placeholder",
+    "title": "Support 'now' and 'today' keywords in DateTime type",
+    "summary": "CLI users frequently want to pass the current time without manually typing a full ISO string. This updates the DateTime type to optionally recognize 'now' and 'today' as special tokens that resolve to the current system time.",
+    "behaviour": [
+     "Add a 'map_now' boolean parameter to 'click.DateTime.__init__', defaulting to 'False'.",
+     "If 'map_now' is True, the 'convert' method should check if the input string (case-insensitive) is 'now' or 'today'.",
+     "If the input is 'now', return 'datetime.now()'.",
+     "If the input is 'today', return 'datetime.now()' replaced with hour/minute/second/microsecond at 0.",
+     "The 'get_metavar' should append '[now|today]' to the format string if 'map_now' is enabled.",
+     "This mapping occurs before attempting to match against 'self.formats'."
+    ],
+    "new_names": [
+     "DateTime.map_now"
+    ],
+    "files": [
+     "src/click/types.py"
+    ],
+    "area": "types",
+    "difficulty": "medium"
+   },
+   "accepted": false,
+   "attempts": 2,
+   "stage": "generate",
+   "reason": "model call failed: Gemini is overloaded (HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); using templates for the rest of this run. Re-run later: finished answers are cached."
+  },
+  {
+   "id": "click__choice-hidden-options",
+   "area": "types",
+   "title": "Support hidden choices in Choice type",
+   "spec": {
+    "slug": "choice-hidden-options",
+    "title": "Support hidden choices in Choice type",
+    "summary": "Developers sometimes want to support legacy or internal-only choice values without cluttering the help text or completion suggestions. This adds a 'hidden_choices' parameter to the Choice type to exclude specific values from help and shell completion.",
+    "behaviour": [
+     "Add a 'hidden_choices' parameter to 'click.Choice.__init__', accepting an iterable of values that must also exist in 'choices'.",
+     "Hidden choices must still be valid and convertible if explicitly passed by the user on the command line.",
+     "The 'get_metavar' and 'get_missing_message' methods must exclude hidden choices from the generated string of available options.",
+     "The 'shell_complete' method must not return 'CompletionItem' objects for values present in 'hidden_choices'.",
+     "The 'to_info_dict' should include a 'hidden_choices' key containing the tuple of hidden values."
+    ],
+    "new_names": [
+     "Choice.hidden_choices",
+     "ChoiceInfoDict.hidden_choices"
+    ],
+    "files": [
+     "src/click/types.py"
+    ],
+    "area": "types",
+    "difficulty": "medium"
+   },
+   "accepted": false,
+   "attempts": 1,
+   "stage": "generate",
+   "reason": "model call failed: Gemini is overloaded (HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); using templates for the rest of this run. Re-run later: finished answers are cached."
+  },
+  {
+   "id": "click__bad-parameter-suggestion-list",
+   "area": "errors",
+   "title": "Support 'did you mean' suggestions in BadParameter exceptions",
+   "spec": {
+    "slug": "bad-parameter-suggestion-list",
+    "title": "Support 'did you mean' suggestions in BadParameter exceptions",
+    "summary": "When a user provides a value that fails validation, developers often know the valid alternatives but cannot easily display them in the standard 'Did you mean...?' format used for commands. This adds a 'possibilities' argument to BadParameter to automatically format these suggestions.",
+    "behaviour": [
+     "BadParameter accepts an optional 'possibilities' sequence of strings in its __init__.",
+     "If 'possibilities' is provided, BadParameter.format_message() appends a formatted string using the internal _format_possibilities helper.",
+     "The suggestions are only appended if the 'possibilities' list is not empty.",
+     "The formatting follows the existing pattern: '(Did you mean one of: ...?)' for multiple items or 'Did you mean ...?' for one.",
+     "This behavior is integrated into the existing format_message logic so it works regardless of whether param_hint is present."
+    ],
+    "new_names": [
+     "BadParameter.possibilities"
+    ],
+    "files": [
+     "src/click/exceptions.py"
+    ],
+    "area": "errors",
+    "difficulty": "medium"
+   },
+   "accepted": false,
+   "attempts": 1,
+   "stage": "generate",
+   "reason": "model call failed: Gemini is overloaded (HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); using templates for the rest of this run. Re-run later: finished answers are cached."
+  },
+  {
+   "id": "click__click-exception-exit-code-override",
+   "area": "errors",
+   "title": "Allow overriding exit_code per-instance in ClickException",
+   "spec": {
+    "slug": "click-exception-exit-code-override",
+    "title": "Allow overriding exit_code per-instance in ClickException",
+    "summary": "Currently, exit codes are defined at the class level, making it difficult to return different codes for the same exception type based on runtime logic. This change allows passing a specific exit_code to the constructor of any ClickException.",
+    "behaviour": [
+     "ClickException.__init__ accepts an optional 'exit_code' integer argument.",
+     "If provided, this instance-level 'exit_code' overrides the class-level 'exit_code' attribute.",
+     "The default value for the constructor argument is None, which preserves the existing class-level default (usually 1 or 2).",
+     "All subclasses of ClickException (UsageError, FileError, etc.) are updated to pass this argument through their own constructors to super().",
+     "The 'exit_code' is stored as a public attribute on the instance."
+    ],
+    "new_names": [
+     "ClickException.exit_code"
+    ],
+    "files": [
+     "src/click/exceptions.py"
+    ],
+    "area": "errors",
+    "difficulty": "easy"
+   },
+   "accepted": false,
+   "attempts": 0,
+   "stage": "novelty",
+   "reason": "already exists upstream: ClickException.exit_code (HEAD)"
+  },
+  {
+   "id": "click__command-short-help-max-width",
+   "area": "help",
+   "title": "Configurable max width for command short help in group listings",
+   "spec": {
+    "slug": "command-short-help-max-width",
+    "title": "Configurable max width for command short help in group listings",
+    "summary": "The short help text for subcommands in a group listing is currently truncated at a hardcoded 45 characters. This feature allows developers to increase or decrease this limit to better fit their documentation style.",
+    "behaviour": [
+     "Add `short_help_width` to `Context` and `Group` classes, defaulting to 45.",
+     "Update `Group.format_commands` to retrieve `ctx.short_help_width` when calculating the `limit` for `cmd.get_short_help_str`.",
+     "Pass the configured width from the context down to `Command.get_short_help_str(limit=...)`.",
+     "If the context value is set to -1, truncation should be disabled entirely, allowing the full first line of help to be shown.",
+     "The default behavior must remain 45 characters if no configuration is provided."
+    ],
+    "new_names": [
+     "Context.short_help_width",
+     "Group.short_help_width"
+    ],
+    "files": [
+     "src/click/core.py"
+    ],
+    "area": "help",
+    "difficulty": "easy"
+   },
+   "accepted": false,
+   "attempts": 1,
+   "stage": "generate",
+   "reason": "model call failed: Gemini is overloaded (HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); using templates for the rest of this run. Re-run later: finished answers are cached."
+  },
+  {
+   "id": "click__result-assert-exit-code",
+   "area": "testing",
+   "title": "Add assert_exit_code helper to Result object",
+   "spec": {
+    "slug": "result-assert-exit-code",
+    "title": "Add assert_exit_code helper to Result object",
+    "summary": "Testing exit codes is the most common assertion after a CLI invocation, but standard assertions don't show the captured stderr on failure. This helper provides a descriptive error message including the output when the exit code doesn't match.",
+    "behaviour": [
+     "Add a method 'Result.assert_exit_code(code)' that compares 'self.exit_code' to the provided integer.",
+     "If the codes do not match, raise an AssertionError with a message formatted as: 'Exit code {self.exit_code} != {code}. Output:\\n{self.output}'.",
+     "If 'self.exception' is not None and the code mismatch occurs, the original exception traceback should be included in the assertion message if possible.",
+     "The method returns None on success to allow chaining or simple usage in tests."
+    ],
+    "new_names": [
+     "Result.assert_exit_code"
+    ],
+    "files": [
+     "src/click/testing.py"
+    ],
+    "area": "testing",
+    "difficulty": "easy"
+   },
+   "accepted": false,
+   "attempts": 1,
+   "stage": "generate",
+   "reason": "model call failed: Gemini is overloaded (HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); using templates for the rest of this run. Re-run later: finished answers are cached."
+  },
+  {
+   "id": "click__clirunner-mix-stderr-toggle",
+   "area": "testing",
+   "title": "Allow disabling stderr mixing in Result.output",
+   "spec": {
+    "slug": "clirunner-mix-stderr-toggle",
+    "title": "Allow disabling stderr mixing in Result.output",
+    "summary": "Since Click 8.2, 'Result.output' always mixes stdout and stderr, which can make it difficult to verify the exact visual order of stdout-only messages. This feature allows users to opt-out of mixing for specific invocations to get a 'clean' output view.",
+    "behaviour": [
+     "Add a boolean parameter 'mix_stderr' to CliRunner.invoke, defaulting to True to maintain backward compatibility.",
+     "If 'mix_stderr=False', the 'Result.output_bytes' (and consequently 'Result.output') will only contain the contents of the stdout stream.",
+     "The 'Result.stderr' and 'Result.stderr_bytes' properties must remain populated regardless of the 'mix_stderr' setting.",
+     "When 'mix_stderr=False', the 'StreamMixer' logic in 'isolation' should skip copying stderr writes to the shared output buffer."
+    ],
+    "new_names": [
+     "CliRunner.invoke.mix_stderr"
+    ],
+    "files": [
+     "src/click/testing.py"
+    ],
+    "area": "testing",
+    "difficulty": "medium"
+   },
+   "accepted": false,
+   "attempts": 1,
+   "stage": "generate",
+   "reason": "model call failed: Gemini is overloaded (HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.); using templates for the rest of this run. Re-run later: finished answers are cached."
+  }
+ ],
+ "tasks_accepted": [
+  "click__usage-error-epilog",
+  "click__completion-item-sort-priority",
+  "click__dl-col-spacing-config",
+  "click__clirunner-env-file-support"
+ ],
+ "similarity": [
+  [
+   1.0,
+   0.11,
+   0.07,
+   0.08
+  ],
+  [
+   0.11,
+   1.0,
+   0.1,
+   0.12
+  ],
+  [
+   0.07,
+   0.1,
+   1.0,
+   0.04
+  ],
+  [
+   0.08,
+   0.12,
+   0.04,
+   1.0
+  ]
+ ]
+}

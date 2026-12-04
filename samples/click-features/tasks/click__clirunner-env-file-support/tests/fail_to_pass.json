@@ -1,0 +1,6 @@
+[
+ "tests/test_taskforge_feature.py::test_env_file_no_equals",
+ "tests/test_taskforge_feature.py::test_env_file_path",
+ "tests/test_taskforge_feature.py::test_env_file_precedence",
+ "tests/test_taskforge_feature.py::test_env_file_stream"
+]

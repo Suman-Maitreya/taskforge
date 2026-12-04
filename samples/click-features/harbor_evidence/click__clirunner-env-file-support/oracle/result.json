@@ -1,0 +1,8 @@
+{
+ "task": "click__clirunner-env-file-support",
+ "agent": "oracle",
+ "reward": 1.0,
+ "started_at": "2026-12-01T09:44:38.181190Z",
+ "finished_at": "2026-12-01T09:44:58.770928Z",
+ "exception": null
+}

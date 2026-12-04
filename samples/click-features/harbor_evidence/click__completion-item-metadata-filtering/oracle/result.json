@@ -1,0 +1,8 @@
+{
+ "task": "click__completion-item-metadata-filtering",
+ "agent": "oracle",
+ "reward": 1.0,
+ "started_at": "2026-12-01T09:27:12.031441Z",
+ "finished_at": "2026-12-01T09:27:31.859807Z",
+ "exception": null
+}

@@ -1,0 +1,20 @@
+[1/6] Checking out click 8.5.1 (cf19179e8e2f) ...
+[2/6] Setting up a test environment and measuring the baseline (3 runs of the full suite) ...
+      2434 tests pass in all 3 runs
+[3/6] Building the task environment image and measuring its baseline (3 runs) ...
+      2410 of 2459 tests pass in all 3 runs inside the image (49 environment-dependent or skipped tests excluded)
+[4/6] Generating features until 6 pass every check ...
+      drop click__usage-error-epilog                                    generate: model call failed: GEMINI_API_KEY is not set (put it in .env)
+      drop click__bad-parameter-suggestion-list                         generate: model call failed: GEMINI_API_KEY is not set (put it in .env)
+      drop click__click-exception-exit-code-override                    novelty: already exists upstream: ClickException.exit_code (HEAD)
+      KEEP click__completion-item-metadata-filtering                    f2p=4 mutants 4/4 harbor nop=0.0 oracle=1.0
+      [help] could not get proposals: GEMINI_API_KEY is not set (put it in .env)
+      [testing] could not get proposals: GEMINI_API_KEY is not set (put it in .env)
+      [types] could not get proposals: GEMINI_API_KEY is not set (put it in .env)
+      [groups] could not get proposals: GEMINI_API_KEY is not set (put it in .env)
+      [options] could not get proposals: GEMINI_API_KEY is not set (put it in .env)
+      [termui] could not get proposals: GEMINI_API_KEY is not set (put it in .env)
+      drop click__custom-shell-source-variables                         generate: model call failed: GEMINI_API_KEY is not set (put it in .env)
+      KEEP click__completion-item-sort-priority                         f2p=4 mutants 2/2 harbor nop=0.0 oracle=1.0
+[5/6] Writing summary and manifest ...
+[6/6] Done: 2 tasks from 6 candidates in 253s. Manifest digest 7d229b0f3113da9c

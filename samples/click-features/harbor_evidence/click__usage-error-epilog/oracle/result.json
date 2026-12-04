@@ -1,0 +1,8 @@
+{
+ "task": "click__usage-error-epilog",
+ "agent": "oracle",
+ "reward": 1.0,
+ "started_at": "2026-12-01T09:47:10.718377Z",
+ "finished_at": "2026-12-01T09:47:31.450902Z",
+ "exception": null
+}

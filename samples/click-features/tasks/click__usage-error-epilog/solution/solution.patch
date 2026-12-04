@@ -1,0 +1,41 @@
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -78,11 +78,15 @@
+ 
+     ctx: Context | None
+     cmd: t.Final[Command | None]
+-
+-    def __init__(self, message: str, ctx: Context | None = None) -> None:
++    epilog: str | None
++
++    def __init__(
++        self, message: str, ctx: Context | None = None, epilog: str | None = None
++    ) -> None:
+         super().__init__(message)
+         self.ctx = ctx
+         self.cmd = self.ctx.command if self.ctx else None
++        self.epilog = epilog
+ 
+     def show(self, file: t.IO[t.Any] | None = None) -> None:
+         if file is None:
+@@ -109,6 +113,8 @@
+             file=file,
+             color=color,
+         )
++        if self.epilog:
++            echo(self.epilog, file=file, color=color)
+ 
+ 
+ class BadParameter(UsageError):
+@@ -138,8 +144,9 @@
+         ctx: Context | None = None,
+         param: Parameter | None = None,
+         param_hint: cabc.Sequence[str] | str | None = None,
+-    ) -> None:
+-        super().__init__(message, ctx)
++        epilog: str | None = None,
++    ) -> None:
++        super().__init__(message, ctx, epilog=epilog)
+         self.param = param
+         self.param_hint = param_hint
+ 

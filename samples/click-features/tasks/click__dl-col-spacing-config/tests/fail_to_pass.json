@@ -1,0 +1,6 @@
+[
+ "tests/test_taskforge_feature.py::test_custom_column_spacing_context",
+ "tests/test_taskforge_feature.py::test_custom_column_spacing_inheritance",
+ "tests/test_taskforge_feature.py::test_formatter_direct_usage",
+ "tests/test_taskforge_feature.py::test_measure_table_compatibility"
+]

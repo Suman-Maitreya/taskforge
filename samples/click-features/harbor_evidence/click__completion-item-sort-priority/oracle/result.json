@@ -1,0 +1,8 @@
+{
+ "task": "click__completion-item-sort-priority",
+ "agent": "oracle",
+ "reward": 1.0,
+ "started_at": "2026-12-01T09:45:28.768206Z",
+ "finished_at": "2026-12-01T09:45:49.628085Z",
+ "exception": null
+}

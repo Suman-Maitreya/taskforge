@@ -1,0 +1,241 @@
+{
+ "taskforge_version": "0.1.0",
+ "repository": {
+  "name": "click",
+  "url": "https://github.com/pallets/click.git",
+  "tag": "8.5.1",
+  "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "license": "BSD-3-Clause"
+ },
+ "seed": 7,
+ "model": "gemini-3-flash-preview",
+ "checks": {
+  "min_fail_to_pass": 3,
+  "mutants_per_task": 10,
+  "min_kill_rate": 0.6,
+  "reference_runs": 3,
+  "repairs": 2,
+  "harbor": true
+ },
+ "baseline": {
+  "local_stable_pass": 2434,
+  "image_stable_pass": 2410,
+  "image_tests_seen": 2459
+ },
+ "candidates": [
+  {
+   "id": "click__usage-error-epilog",
+   "area": "errors",
+   "title": "Add epilog support to UsageError for additional troubleshooting info",
+   "spec": {
+    "slug": "usage-error-epilog",
+    "title": "Add epilog support to UsageError for additional troubleshooting info",
+    "summary": "Users often want to provide specific troubleshooting links or contact info when a command is used incorrectly. This feature adds an optional 'epilog' attribute to UsageError that is printed after the error message and help hint.",
+    "behaviour": [
+     "UsageError and its subclasses (BadParameter, etc.) accept an optional 'epilog' string in their __init__.",
+     "If 'epilog' is provided, UsageError.show() prints it on a new line after the main error message.",
+     "The epilog is subject to the same color settings as the rest of the error output.",
+     "If 'epilog' is None (the default), the output remains identical to current behavior.",
+     "The epilog is stored as an attribute 'self.epilog' on the exception instance."
+    ],
+    "new_names": [
+     "UsageError.epilog"
+    ],
+    "files": [
+     "src/click/exceptions.py"
+    ],
+    "area": "errors",
+    "difficulty": "easy"
+   },
+   "accepted": false,
+   "attempts": 2,
+   "stage": "generate",
+   "reason": "model call failed: GEMINI_API_KEY is not set (put it in .env)"
+  },
+  {
+   "id": "click__bad-parameter-suggestion-list",
+   "area": "errors",
+   "title": "Support 'did you mean' suggestions in BadParameter exceptions",
+   "spec": {
+    "slug": "bad-parameter-suggestion-list",
+    "title": "Support 'did you mean' suggestions in BadParameter exceptions",
+    "summary": "When a user provides a value that fails validation, developers often know the valid alternatives but cannot easily display them in the standard 'Did you mean...?' format used for commands. This adds a 'possibilities' argument to BadParameter to automatically format these suggestions.",
+    "behaviour": [
+     "BadParameter accepts an optional 'possibilities' sequence of strings in its __init__.",
+     "If 'possibilities' is provided, BadParameter.format_message() appends a formatted string using the internal _format_possibilities helper.",
+     "The suggestions are only appended if the 'possibilities' list is not empty.",
+     "The formatting follows the existing pattern: '(Did you mean one of: ...?)' for multiple items or 'Did you mean ...?' for one.",
+     "This behavior is integrated into the existing format_message logic so it works regardless of whether param_hint is present."
+    ],
+    "new_names": [
+     "BadParameter.possibilities"
+    ],
+    "files": [
+     "src/click/exceptions.py"
+    ],
+    "area": "errors",
+    "difficulty": "medium"
+   },
+   "accepted": false,
+   "attempts": 2,
+   "stage": "generate",
+   "reason": "model call failed: GEMINI_API_KEY is not set (put it in .env)"
+  },
+  {
+   "id": "click__click-exception-exit-code-override",
+   "area": "errors",
+   "title": "Allow overriding exit_code per-instance in ClickException",
+   "spec": {
+    "slug": "click-exception-exit-code-override",
+    "title": "Allow overriding exit_code per-instance in ClickException",
+    "summary": "Currently, exit codes are defined at the class level, making it difficult to return different codes for the same exception type based on runtime logic. This change allows passing a specific exit_code to the constructor of any ClickException.",
+    "behaviour": [
+     "ClickException.__init__ accepts an optional 'exit_code' integer argument.",
+     "If provided, this instance-level 'exit_code' overrides the class-level 'exit_code' attribute.",
+     "The default value for the constructor argument is None, which preserves the existing class-level default (usually 1 or 2).",
+     "All subclasses of ClickException (UsageError, FileError, etc.) are updated to pass this argument through their own constructors to super().",
+     "The 'exit_code' is stored as a public attribute on the instance."
+    ],
+    "new_names": [
+     "ClickException.exit_code"
+    ],
+    "files": [
+     "src/click/exceptions.py"
+    ],
+    "area": "errors",
+    "difficulty": "easy"
+   },
+   "accepted": false,
+   "attempts": 0,
+   "stage": "novelty",
+   "reason": "already exists upstream: ClickException.exit_code (HEAD)"
+  },
+  {
+   "id": "click__completion-item-metadata-filtering",
+   "area": "completion",
+   "title": "Add metadata filtering to ShellComplete.get_completions",
+   "spec": {
+    "slug": "completion-item-metadata-filtering",
+    "title": "Add metadata filtering to ShellComplete.get_completions",
+    "summary": "Users often want to filter completion candidates based on custom metadata attached to CompletionItem objects before they are sent to the shell. This feature adds a hook to the ShellComplete class to allow subclasses or custom implementations to filter items based on their attributes.",
+    "behaviour": [
+     "Add a method `ShellComplete.filter_completions(completions, incomplete)` that returns a filtered list of `CompletionItem`.",
+     "The default implementation of `filter_completions` returns all items that start with the `incomplete` string (case-sensitive).",
+     "Update `ShellComplete.complete` to call `self.filter_completions` on the result of `self.get_completions` before formatting.",
+     "Allow `CompletionItem` to store a `hidden` boolean in `kwargs` which, if true, causes the default `filter_completions` to exclude it.",
+     "Ensure that if `incomplete` is empty, all non-hidden items are returned by default."
+    ],
+    "new_names": [
+     "ShellComplete.filter_completions"
+    ],
+    "files": [
+     "src/click/shell_completion.py"
+    ],
+    "area": "completion",
+    "difficulty": "easy"
+   },
+   "accepted": true,
+   "attempts": 1,
+   "stage": "ok",
+   "reason": "ok",
+   "fail_to_pass": 4,
+   "mutants": 4,
+   "mutants_killed": 4,
+   "survivors": [],
+   "files_changed": [
+    "src/click/shell_completion.py"
+   ],
+   "instruction_note": "model text rejected (model call failed: GEMINI_API_KEY is not set (put it in .env)); template used",
+   "harbor": {
+    "nop": 0.0,
+    "oracle": 1.0
+   }
+  },
+  {
+   "id": "click__custom-shell-source-variables",
+   "area": "completion",
+   "title": "Allow dynamic variables in shell completion source templates",
+   "spec": {
+    "slug": "custom-shell-source-variables",
+    "title": "Allow dynamic variables in shell completion source templates",
+    "summary": "Developers often need to inject custom environment variables or shell logic into the generated completion script (e.g., a custom cache path). This feature allows providing extra variables to the `source_template` via a new parameter in the `shell_complete` entry point.",
+    "behaviour": [
+     "Modify `shell_complete` function signature to accept an optional `extra_vars` mapping of type `dict[str, str] | None`.",
+     "Update `ShellComplete` constructor to store `extra_vars` (defaulting to an empty dict).",
+     "Update `ShellComplete.source_vars` to merge `self.extra_vars` into the returned dictionary.",
+     "If a key in `extra_vars` conflicts with built-in keys like `prog_name`, the `extra_vars` value takes precedence.",
+     "The `source` method remains unchanged but will now see the expanded dictionary from `source_vars`."
+    ],
+    "new_names": [
+     "shell_complete.extra_vars",
+     "ShellComplete.extra_vars"
+    ],
+    "files": [
+     "src/click/shell_completion.py"
+    ],
+    "area": "completion",
+    "difficulty": "medium"
+   },
+   "accepted": false,
+   "attempts": 2,
+   "stage": "generate",
+   "reason": "model call failed: GEMINI_API_KEY is not set (put it in .env)"
+  },
+  {
+   "id": "click__completion-item-sort-priority",
+   "area": "completion",
+   "title": "Support priority-based sorting for completion items",
+   "spec": {
+    "slug": "completion-item-sort-priority",
+    "title": "Support priority-based sorting for completion items",
+    "summary": "Currently, completions are usually sorted alphabetically by the shell, but developers may want to promote specific 'common' commands or options to the top. This feature introduces a `priority` attribute to `CompletionItem` that `ShellComplete` can use to reorder items before outputting them.",
+    "behaviour": [
+     "Add a `priority` parameter to `CompletionItem.__init__` with a default value of `0`.",
+     "Add a method `ShellComplete.sort_completions(completions)` that sorts items primarily by `priority` (descending) and secondarily by `value` (ascending).",
+     "Update `ShellComplete.complete` to call `self.sort_completions` after fetching and filtering items.",
+     "The `priority` attribute is stored in `CompletionItem.__slots__` for performance.",
+     "Ensure that existing shell scripts (like Bash's `nosort`) respect the order provided by the Python output."
+    ],
+    "new_names": [
+     "CompletionItem.priority",
+     "ShellComplete.sort_completions"
+    ],
+    "files": [
+     "src/click/shell_completion.py"
+    ],
+    "area": "completion",
+    "difficulty": "medium"
+   },
+   "accepted": true,
+   "attempts": 1,
+   "stage": "ok",
+   "reason": "ok",
+   "fail_to_pass": 4,
+   "mutants": 2,
+   "mutants_killed": 2,
+   "survivors": [],
+   "files_changed": [
+    "src/click/shell_completion.py"
+   ],
+   "instruction_note": "model text rejected (model call failed: GEMINI_API_KEY is not set (put it in .env)); template used",
+   "harbor": {
+    "nop": 0.0,
+    "oracle": 1.0
+   }
+  }
+ ],
+ "tasks_accepted": [
+  "click__completion-item-metadata-filtering",
+  "click__completion-item-sort-priority"
+ ],
+ "similarity": [
+  [
+   1.0,
+   0.18
+  ],
+  [
+   0.18,
+   1.0
+  ]
+ ]
+}

@@ -1,0 +1,6 @@
+[
+ "tests/test_taskforge_feature.py::test_complete_calls_filter",
+ "tests/test_taskforge_feature.py::test_filter_completions_empty_incomplete",
+ "tests/test_taskforge_feature.py::test_filter_completions_hidden",
+ "tests/test_taskforge_feature.py::test_filter_completions_prefix"
+]

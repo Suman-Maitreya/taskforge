@@ -1,0 +1,35 @@
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -83,18 +83,20 @@
+         shell support could use it.
+     """
+ 
+-    __slots__ = ("value", "type", "help", "_info")
++    __slots__ = ("value", "type", "help", "priority", "_info")
+ 
+     def __init__(
+         self,
+         value: _ValueT_co,
+         type: str = "plain",
+         help: str | None = None,
++        priority: int | None = None,
+         **kwargs: t.Any,
+     ) -> None:
+         self.value: _ValueT_co = value
+         self.type: str = type
+         self.help: str | None = help
++        self.priority: int | None = priority
+         self._info = kwargs
+ 
+     def __getattr__(self, name: str) -> t.Any:
+@@ -381,6 +383,10 @@
+         """
+         args, incomplete = self.get_completion_args()
+         completions = self.get_completions(args, incomplete)
++        completions.sort(
++            key=lambda item: item.priority if item.priority is not None else 0,
++            reverse=True,
++        )
+         out = [self.format_completion(item) for item in completions]
+         return "\n".join(out)
+ 
