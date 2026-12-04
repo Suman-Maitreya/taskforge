@@ -153,6 +153,7 @@ def test_overload_everywhere_gives_up_after_two_fallbacks(monkeypatch, tmp_path)
 
 
 def test_replay_finds_answers_recorded_after_a_fallback(tmp_path, monkeypatch):
+    monkeypatch.setattr("taskforge.llm.load_env", lambda *a, **k: None)  # .env would put the key back
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)  # replay must not reach the real API
     rec = Gemini(model="b", cache_dir=tmp_path, api_key="k", transport=lambda body: {
         "candidates": [{"content": {"parts": [{"text": "from b"}]}}]})
